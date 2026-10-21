@@ -358,6 +358,43 @@ export const projects: Project[] = [
       "https://i.imgur.com/HmLqec8.jpeg",
       "https://i.imgur.com/fUAhYBc.jpeg",
     ],
+  },{
+    id: "fraseologista",
+    image: "https://i.imgur.com/vcFPb0C.png",
+    platform: "Play Store",
+    icon: "https://i.imgur.com/9IYNKNW.png",
+    bannerImage: "https://i.imgur.com/vcFPb0C.png",
+    tags: ["Flutter", "Mobile Game", "Quiz", "UI/UX Design"],
+    accentColor: "#8b5cf6",
+    pt: {
+      title: "Fraseologista",
+      shortDescription:
+        "De onde vem essa frase? Teste seu conhecimento de cultura pop e literatura no quiz de frases que cabe no seu bolso.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "O Fraseologista é um quiz de frases famosas de filmes, séries, músicas, livros, quadrinhos, jogos, poemas e citações. Cada partida traz 5 frases, das mais fáceis às mais difíceis: o jogador escolhe a categoria e, se acertar, descobre a origem (qual filme, qual música, quem escreveu) para ganhar o dobro de pontos. Há bônus por velocidade, multiplicador de acertos seguidos, dicas, 5 vidas e um Desafio do Dia com as mesmas frases para todos os jogadores, com compartilhamento sem spoilers e sequência de dias. Com mais de 130 frases, estatísticas, efeitos sonoros, trilha, modo escuro e suporte offline, o app foi pensado para uma experiência divertida e rápida.",
+    },
+    en: {
+      title: "Fraseologista",
+      shortDescription:
+        "Where does that quote come from? Test your pop culture and literature knowledge in the quote quiz that fits in your pocket.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Fraseologista is a quiz of famous quotes from movies, TV shows, songs, books, comics, games, poems and sayings. Each match brings 5 quotes, from easiest to hardest: players pick the category and, if correct, discover the source (which movie, which song, who wrote it) to earn double points. It features speed bonuses, a streak multiplier, hints, 5 lives and a Daily Challenge with the same quotes for every player, spoiler-free sharing and a day streak. With over 130 quotes, stats, sound effects, a soundtrack, dark mode and offline support, the app was designed for a fun and quick experience.",
+    },
+    es: {
+      title: "Fraseologista",
+      shortDescription:
+        "¿De dónde viene esta frase? Pon a prueba tu conocimiento de cultura pop y literatura en el quiz de frases que cabe en tu bolsillo.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Fraseologista es un quiz de frases famosas de películas, series, canciones, libros, cómics, juegos, poemas y citas. Cada partida trae 5 frases, de las más fáciles a las más difíciles: el jugador elige la categoría y, si acierta, descubre el origen (qué película, qué canción, quién lo escribió) para ganar el doble de puntos. Incluye bonos por velocidad, multiplicador de aciertos seguidos, pistas, 5 vidas y un Desafío del Día con las mismas frases para todos los jugadores, con función de compartir sin spoilers y racha de días. Con más de 130 frases, estadísticas, efectos de sonido, banda sonora, modo oscuro y soporte sin conexión, la app fue pensada para una experiencia divertida y rápida.",
+    },
+    gallery: [
+      "https://i.imgur.com/XpMubC9.png",
+      "https://i.imgur.com/4nr3vFx.png",
+      "https://i.imgur.com/F03LH7T.png",
+    ],
   },
   {
     id: "adote-sua-patinha",

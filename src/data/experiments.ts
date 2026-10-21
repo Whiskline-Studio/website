@@ -43,27 +43,6 @@ export const experiments: Experiment[] = [
         link: "https://drive.google.com/file/d/1J6Uag9X3Ni4eKERESZu5d8RlgphS5IWa/view?usp=sharing",
     },
     {
-        id: "freseologista",
-        media: "https://i.imgur.com/2fJweji.png",
-        pt: {
-            title: "Freseologista",
-            description: "Um teste de jogo feito em Flutter onde você deve adivinhar de qual mídia vem uma frase.",
-            button: "Baixar na Play Store"
-        },
-        en: {
-            title: "Freseologist",
-            description: "A test game built with Flutter where you guess which type of media a phrase comes from.",
-            button: "Download on Play Store"
-        },
-        es: {
-            title: "Freseologista",
-            description: "Un juego de prueba hecho en Flutter donde debes adivinar de qué medio proviene una frase.",
-            button: "Descargar en Play Store"
-        },
-        tags: ["Flutter", "Prototype", "Mobile"],
-        link: "https://play.google.com/store/apps/details?id=app.fraseologista",
-    },
-    {
         id: "veterinario-ia",
         media: "https://i.imgur.com/2ZgoCIw.png",
         pt: {
