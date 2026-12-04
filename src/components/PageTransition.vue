@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import MascotCat from './MascotCat.vue';
-import { transitionPhase } from '../composables/usePageTransition';
+import { transitionPhase, transitionDir } from '../composables/usePageTransition';
 </script>
 
 <template>
-    <div v-if="transitionPhase !== 'idle'" class="pt" :class="`pt-${transitionPhase}`" aria-hidden="true">
+    <div v-if="transitionPhase !== 'idle'" class="pt" :class="[`pt-${transitionPhase}`, { back: transitionDir === 'back' }]" aria-hidden="true">
         <div class="trail"></div>
         <div class="runner">
-            <MascotCat mood="wide" :look-x="1" :look-y="0" class="cat" />
+            <div class="flip"><MascotCat mood="wide" :look-x="1" :look-y="0" class="cat" /></div>
         </div>
     </div>
 </template>
@@ -28,6 +28,13 @@ import { transitionPhase } from '../composables/usePageTransition';
 .runner { position: absolute; right: -4px; top: 50%; width: clamp(110px, 18vw, 190px); transform: translate(30%, -50%); }
 .cat { animation: run .26s ease-in-out infinite alternate; transform-origin: 50% 80%; }
 @keyframes run { from { transform: translateY(-5%) rotate(-5deg); } to { transform: translateY(5%) rotate(5deg); } }
+.pt.back { border-right: 0; border-left: 4px solid #43cb9c; box-shadow: -10px 0 60px rgba(67, 203, 156, .35); }
+.pt.back.pt-in { animation-name: cover-back; }
+.pt.back.pt-out { animation-name: uncover-back; }
+.back .runner { right: auto; left: -4px; transform: translate(-30%, -50%); }
+.back .flip { transform: scaleX(-1); }
+@keyframes cover-back { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes uncover-back { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 @keyframes cover { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes uncover { from { transform: translateX(0); } to { transform: translateX(100%); } }
 </style>

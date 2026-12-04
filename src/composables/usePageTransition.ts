@@ -2,13 +2,15 @@ import { ref } from 'vue';
 
 export type TransitionPhase = 'idle' | 'in' | 'out';
 export const transitionPhase = ref<TransitionPhase>('idle');
+export const transitionDir = ref<'forward' | 'back'>('forward');
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer = 0;
 
 // cobre a tela (o gato corre) e resolve quando ela estiver coberta
-export function coverScreen(): Promise<void> {
+export function coverScreen(dir: 'forward' | 'back' = 'forward'): Promise<void> {
     if (reduced()) return Promise.resolve();
+    transitionDir.value = dir;
     clearTimeout(timer);
     transitionPhase.value = 'in';
     return new Promise((r) => setTimeout(r, 520));

@@ -39,11 +39,18 @@ const router = createRouter({
     },
 });
 
+let lastPos: number | undefined = history.state?.position;
 router.beforeEach(async (to, from) => {
     if (from === START_LOCATION || to.path === from.path) return;
-    await coverScreen();
+    const pos: number | undefined = history.state?.position;
+    // ao voltar (botao voltar do navegador), o estado do historico ja aponta para uma posicao anterior
+    const back = pos !== undefined && lastPos !== undefined && pos < lastPos;
+    await coverScreen(back ? 'back' : 'forward');
 });
-router.afterEach(() => revealScreen());
+router.afterEach(() => {
+    lastPos = history.state?.position;
+    revealScreen();
+});
 router.onError(() => revealScreen());
 
 router.isReady().then(() => {
