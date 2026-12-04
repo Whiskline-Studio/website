@@ -80,6 +80,50 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "receyta",
+    image: "https://i.imgur.com/I76fHF8.png",
+    link: "https://play.google.com/store/apps/details?id=com.whisklinestudio.receyta",
+    platform: "Play Store",
+    icon: "https://i.imgur.com/CmBMURH.png",
+    bannerImage:
+      "https://i.imgur.com/I76fHF8.png",
+    tags: ["Flutter", "UI/UX Design", "Prototyping"],
+    accentColor: "#FF5A38",
+    pt: {
+      title: "Receyta",
+      shortDescription:
+        "Guarde o que você realmente cozinha, planeje a semana e deixe a lista de compras se montar sozinha a partir das receitas que você escolheu fazer.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "O Receyta é um aplicativo de planejamento de refeições que permite aos usuários salvar receitas, planejar suas refeições semanais e gerar automaticamente uma lista de compras com base nas receitas selecionadas. O design do aplicativo foi focado em criar uma experiência intuitiva e agradável, facilitando o gerenciamento das refeições e compras dos usuários.",
+    },
+    en: {
+      title: "Receyta",
+      shortDescription:
+        "Save what you really cook, plan the week and let the shopping list build itself from the recipes you choose to make.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Receyta is a meal planning app that allows users to save recipes, plan their weekly meals, and automatically generate a shopping list based on the selected recipes. The app's design focused on creating an intuitive and pleasant experience, making it easier for users to manage their meals and shopping.",
+    },
+    es: {
+      title: "Receyta",
+      shortDescription:
+        "Guarda lo que realmente cocinas, planifica la semana y deja que la lista de compras se genere automáticamente a partir de las recetas que elijas hacer.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Receyta es una aplicación de planificación de comidas que permite a los usuarios guardar recetas, planificar sus comidas semanales y generar automáticamente una lista de compras basada en las recetas seleccionadas. El diseño de la aplicación se centró en crear una experiencia intuitiva y agradable, facilitando la gestión de las comidas y compras de los usuarios.",
+    },
+    gallery: [
+      "https://i.imgur.com/bEfB4j4.jpeg",
+      "https://i.imgur.com/quF5Rj4.jpeg",
+      "https://i.imgur.com/dEo2omj.jpeg",
+      "https://i.imgur.com/DHw3X3D.jpeg",
+      "https://i.imgur.com/dEo2omj.jpeg",
+      "https://i.imgur.com/7SUjVKK.jpeg",
+      "https://i.imgur.com/dRImex6.jpeg",
+    ],
+  },
+  {
     id: "showbook",
     image: "https://i.imgur.com/gE5RbVE.jpeg",
     link: "https://www.behance.net/gallery/217410565/ShowBook",
@@ -194,50 +238,6 @@ export const projects: Project[] = [
       "https://play-lh.googleusercontent.com/HbQ36ZKeD0DoB4eOGNs6N1WlavAkn4rM_hBTkQb8NvyDDCb8GHIkUnma5xYNiMs4HA=w2560-h1440-rw",
       "https://play-lh.googleusercontent.com/bQvh2xArthcuXu41NOfnJ87e7YRoTA05h0nKge5gonNzmjhwjIP6AZCbYjYeGSjg=w2560-h1440-rw",
       "https://play-lh.googleusercontent.com/RRSJIakL0-c3vd9ovqx_lW_LoNdLjFvXwsK7cqUiFeq4g__3_mOqv9HzGIL9_I3tTg=w2560-h1440-rw",
-    ],
-  },
-  {
-    id: "receyta",
-    image: "https://i.imgur.com/I76fHF8.png",
-    link: "https://play.google.com/store/apps/details?id=com.whisklinestudio.receyta",
-    platform: "Play Store",
-    icon: "https://i.imgur.com/CmBMURH.png",
-    bannerImage:
-      "https://i.imgur.com/I76fHF8.png",
-    tags: ["Flutter", "UI/UX Design", "Prototyping"],
-    accentColor: "#FF5A38",
-    pt: {
-      title: "Receyta",
-      shortDescription:
-        "Guarde o que você realmente cozinha, planeje a semana e deixe a lista de compras se montar sozinha a partir das receitas que você escolheu fazer.",
-      client: "Whiskline Studio",
-      fullDescription:
-        "O Receyta é um aplicativo de planejamento de refeições que permite aos usuários salvar receitas, planejar suas refeições semanais e gerar automaticamente uma lista de compras com base nas receitas selecionadas. O design do aplicativo foi focado em criar uma experiência intuitiva e agradável, facilitando o gerenciamento das refeições e compras dos usuários.",
-    },
-    en: {
-      title: "Receyta",
-      shortDescription:
-        "Save what you really cook, plan the week and let the shopping list build itself from the recipes you choose to make.",
-      client: "Whiskline Studio",
-      fullDescription:
-        "Receyta is a meal planning app that allows users to save recipes, plan their weekly meals, and automatically generate a shopping list based on the selected recipes. The app's design focused on creating an intuitive and pleasant experience, making it easier for users to manage their meals and shopping.",
-    },
-    es: {
-      title: "Receyta",
-      shortDescription:
-        "Guarda lo que realmente cocinas, planifica la semana y deja que la lista de compras se genere automáticamente a partir de las recetas que elijas hacer.",
-      client: "Whiskline Studio",
-      fullDescription:
-        "Receyta es una aplicación de planificación de comidas que permite a los usuarios guardar recetas, planificar sus comidas semanales y generar automáticamente una lista de compras basada en las recetas seleccionadas. El diseño de la aplicación se centró en crear una experiencia intuitiva y agradable, facilitando la gestión de las comidas y compras de los usuarios.",
-    },
-    gallery: [
-      "https://i.imgur.com/bEfB4j4.jpeg",
-      "https://i.imgur.com/quF5Rj4.jpeg",
-      "https://i.imgur.com/dEo2omj.jpeg",
-      "https://i.imgur.com/DHw3X3D.jpeg",
-      "https://i.imgur.com/dEo2omj.jpeg",
-      "https://i.imgur.com/7SUjVKK.jpeg",
-      "https://i.imgur.com/dRImex6.jpeg",
     ],
   },
   {
@@ -397,42 +397,108 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "adote-sua-patinha",
-    image: "https://github.com/joseminelli/joseminelli/raw/main/img/pets.png",
-    link: "https://github.com/joseminelli/adote-sua-patinha",
+    id: "asciifish",
+    image: "/projects/asciifish-banner.png",
+    link: "https://github.com/joseminelli/AsciiFish",
     platform: "Github",
-    icon: "https://i.imgur.com/pAX1mEF.png",
-    bannerImage:
-      "https://github.com/joseminelli/joseminelli/raw/main/img/pets.png",
-    tags: ["Vue.js", "TypeScript", "Node.js"],
-    accentColor: "#f3f63bff",
+    bannerImage: "/projects/asciifish-banner.png",
+    tags: ["Flutter", "Dart", "Windows", "Desktop Pet"],
+    accentColor: "#38bdf8",
     pt: {
-      title: "Adote sua Patinha",
+      title: "ASCII Fish Pet",
       shortDescription:
-        "Plataforma web para facilitar a doação e adoção de animais de estimação.",
-      client: "Projeto Pessoal",
+        "Um aquário em arte ASCII que vive no seu desktop do Windows.",
+      client: "Whiskline Studio",
       fullDescription:
-        "'Adote sua patinha' é uma aplicação web full-stack construída para conectar ONGs e protetores de animais a pessoas que desejam adotar um pet. A plataforma inclui perfis para os animais, filtros de busca e um sistema de contato direto, tudo construído com tecnologias web modernas.",
+        "O ASCII Fish Pet é uma faixa transparente na largura da tela, logo acima da barra de tarefas, com água, plantas, bolhas e um peixe feito de caracteres que nada, come, pula para fora d'água e evolui conforme você cuida dele. O fundo é transparente e os cliques atravessam a janela, então ele não atrapalha o que você está fazendo. Vive na bandeja do Windows, tem modo widget, animação a 60 FPS, cuidados (fome, humor e limpeza), progressão com evolução do peixe, conquistas, loja de temas, cores, rações e companheiros animados como caranguejo e lula.",
     },
     en: {
-      title: "Adote sua Patinha",
+      title: "ASCII Fish Pet",
       shortDescription:
-        "A web platform to facilitate the donation and adoption of pets.",
-      client: "Personal Project",
+        "An ASCII art aquarium that lives on your Windows desktop.",
+      client: "Whiskline Studio",
       fullDescription:
-        "'Adopt Your Little Paw' is a full-stack web application built to connect NGOs and animal protectors with people who want to adopt a pet. The platform includes profiles for the animals, search filters, and a direct contact system, all built with modern web technologies.",
+        "ASCII Fish Pet is a transparent strip spanning the screen width, right above the taskbar, with water, plants, bubbles and a fish made of characters that swims, eats, jumps out of the water and evolves as you take care of it. The background is transparent and clicks pass through the window, so it never gets in the way of what you're doing. It lives in the Windows tray, has a widget mode, 60 FPS animation, care mechanics (hunger, mood and cleanliness), fish evolution, achievements, and a shop with themes, colors, food and animated companions like a crab and a squid.",
     },
     es: {
-      title: "Adote sua Patinha",
+      title: "ASCII Fish Pet",
       shortDescription:
-        "Plataforma web para facilitar la donación y adopción de mascotas.",
-      client: "Proyecto Personal",
+        "Un acuario en arte ASCII que vive en tu escritorio de Windows.",
+      client: "Whiskline Studio",
       fullDescription:
-        "'Adote sua patinha' (Adopta tu patita) es una aplicación web full-stack construida para conectar ONGs y protectores de animales con personas que desean adoptar una mascota. La plataforma incluye perfiles para los animales, filtros de búsqueda y un sistema de contacto directo, todo construido con tecnologías web modernas.",
+        "ASCII Fish Pet es una franja transparente del ancho de la pantalla, justo encima de la barra de tareas, con agua, plantas, burbujas y un pez hecho de caracteres que nada, come, salta fuera del agua y evoluciona a medida que lo cuidas. El fondo es transparente y los clics atraviesan la ventana, por lo que no estorba lo que estás haciendo. Vive en la bandeja de Windows, tiene modo widget, animación a 60 FPS, cuidados (hambre, ánimo y limpieza), evolución del pez, logros y una tienda con temas, colores, alimentos y compañeros animados como un cangrejo y un calamar.",
     },
     gallery: [
-      "https://github.com/joseminelli/adote-sua-patinha/blob/master/img/preview.png?raw=true",
-      "https://github.com/joseminelli/adote-sua-patinha/blob/master/img/preview2.png?raw=true",
+      "/projects/asciifish-promo.png",
+      "/projects/asciifish-screenshot-apps.png",
     ],
+  },
+  {
+    id: "wiki-tales-of-bloomrise",
+    image: "/projects/wiki-bloomrise.png",
+    link: "https://wiki.talesofbloomrise.com/",
+    platform: "Website",
+    bannerImage: "/projects/wiki-bloomrise.png",
+    tags: ["Astro", "Pagefind", "Web", "Multilingual"],
+    accentColor: "#a3e635",
+    pt: {
+      title: "Wiki Tales of Bloomrise",
+      shortDescription:
+        "A enciclopédia oficial de Bloomrise: itens, receitas, personagens, monstros e missões.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "A wiki oficial do Tales of Bloomrise reúne tudo sobre a vila, itens, receitas, moradores, monstros e missões do jogo. É um site estático feito com Astro e Pagefind, com busca instantânea, modo spoiler, sprites animados e suporte a 9 idiomas. Os dados e sprites são extraídos automaticamente dos assets do projeto Unity, então a wiki acompanha o jogo a cada atualização.",
+    },
+    en: {
+      title: "Tales of Bloomrise Wiki",
+      shortDescription:
+        "The official Bloomrise encyclopedia: items, recipes, characters, monsters and quests.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "The official Tales of Bloomrise wiki gathers everything about the village, items, recipes, residents, monsters and quests of the game. It is a static site built with Astro and Pagefind, featuring instant search, a spoiler mode, animated sprites and support for 9 languages. Data and sprites are extracted automatically from the Unity project's assets, so the wiki keeps up with the game on every update.",
+    },
+    es: {
+      title: "Wiki Tales of Bloomrise",
+      shortDescription:
+        "La enciclopedia oficial de Bloomrise: objetos, recetas, personajes, monstruos y misiones.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "La wiki oficial de Tales of Bloomrise reúne todo sobre la aldea, objetos, recetas, habitantes, monstruos y misiones del juego. Es un sitio estático creado con Astro y Pagefind, con búsqueda instantánea, modo spoiler, sprites animados y soporte para 9 idiomas. Los datos y sprites se extraen automáticamente de los assets del proyecto en Unity, por lo que la wiki acompaña al juego en cada actualización.",
+    },
+    gallery: [],
+  },
+  {
+    id: "territorium",
+    image: "/projects/territorium.png",
+    link: "https://territorium-green.vercel.app",
+    platform: "Website",
+    bannerImage: "/projects/territorium.png",
+    tags: ["Vue.js", "TypeScript", "Tailwind CSS", "UI/UX Design"],
+    accentColor: "#517750",
+    pt: {
+      title: "Territorium",
+      shortDescription:
+        "Site institucional de uma consultoria de inteligência territorial.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Site institucional da Territorium, consultoria que transforma dados em inteligência territorial para orientar decisões estratégicas. O site apresenta os cinco pilares de atuação (diagnóstico territorial, modelagem e cenários, governança local, estratégia e planos, e fundamentos), com identidade visual inspirada em curvas de nível, paleta em tons de verde e terra, design responsivo e formulário de contato integrado. Desenvolvido com Vue 3, TypeScript e Tailwind CSS.",
+    },
+    en: {
+      title: "Territorium",
+      shortDescription:
+        "Institutional website for a territorial intelligence consultancy.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Institutional website for Territorium, a consultancy that turns data into territorial intelligence to guide strategic decisions. The site presents its five pillars (territorial diagnosis, modeling and scenarios, local governance, strategy and plans, and fundamentals), with a visual identity inspired by contour lines, a green and earth-tone palette, responsive design and an integrated contact form. Built with Vue 3, TypeScript and Tailwind CSS.",
+    },
+    es: {
+      title: "Territorium",
+      shortDescription:
+        "Sitio institucional de una consultora de inteligencia territorial.",
+      client: "Whiskline Studio",
+      fullDescription:
+        "Sitio institucional de Territorium, consultora que transforma datos en inteligencia territorial para orientar decisiones estratégicas. El sitio presenta sus cinco pilares (diagnóstico territorial, modelado y escenarios, gobernanza local, estrategia y planes, y fundamentos), con una identidad visual inspirada en curvas de nivel, paleta en tonos verdes y tierra, diseño responsive y formulario de contacto integrado. Desarrollado con Vue 3, TypeScript y Tailwind CSS.",
+    },
+    gallery: [],
   },
 ];

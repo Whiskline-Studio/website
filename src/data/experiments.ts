@@ -125,4 +125,25 @@ export const experiments: Experiment[] = [
         tags: ["Node.js", "Discord.js", "Bot"],
         link: "https://github.com/joseminelli/O.L.L.I.E-BOT"
     },
+    {
+        id: "conversor-universal",
+        media: "/projects/conversor.png",
+        pt: {
+            title: "Conversor Universal",
+            description: "Suite de ferramentas online para converter, editar e otimizar imagens e áudios direto no navegador: compressor, editor, marca d'água, cortador de áudio, QR Code e mais.",
+            button: "Abrir ferramenta"
+        },
+        en: {
+            title: "Universal Converter",
+            description: "An online toolkit to convert, edit and optimize images and audio right in the browser: compressor, editor, watermark, audio cutter, QR Code and more.",
+            button: "Open tool"
+        },
+        es: {
+            title: "Conversor Universal",
+            description: "Suite de herramientas en línea para convertir, editar y optimizar imágenes y audios directamente en el navegador: compresor, editor, marca de agua, cortador de audio, QR Code y más.",
+            button: "Abrir herramienta"
+        },
+        tags: ["Vue.js", "TypeScript", "Web Tools"],
+        link: "https://joseminelli.github.io/Conversor/"
+    },
 ];
