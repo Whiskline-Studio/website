@@ -33,9 +33,9 @@ const router = createRouter({
         }
 
         if (savedPosition) {
-            return { ...savedPosition, behavior: 'smooth' };
+            return { ...savedPosition, behavior: 'instant' };
         }
-        return { top: 0, behavior: 'smooth' };
+        return { top: 0, behavior: 'instant' };
     },
 });
 

@@ -11,14 +11,20 @@ let timer = 0;
 export function coverScreen(dir: 'forward' | 'back' = 'forward'): Promise<void> {
     if (reduced()) return Promise.resolve();
     transitionDir.value = dir;
+    // pausa as animacoes pesadas da pagina enquanto cobre, para a transicao rodar a 60fps
+    document.documentElement.classList.add('pt-cover');
     clearTimeout(timer);
     transitionPhase.value = 'in';
-    return new Promise((r) => setTimeout(r, 520));
+    return new Promise((r) => setTimeout(r, 650));
 }
 
 // revela a nova pagina (o gato sai pelo outro lado)
 export function revealScreen() {
     if (transitionPhase.value !== 'in') return;
-    transitionPhase.value = 'out';
-    timer = window.setTimeout(() => (transitionPhase.value = 'idle'), 620);
+    // espera a nova pagina montar (2 frames + folga) antes de iniciar a saida, senao trava
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+        document.documentElement.classList.remove('pt-cover');
+        transitionPhase.value = 'out';
+        timer = window.setTimeout(() => (transitionPhase.value = 'idle'), 1150);
+    }, 160)));
 }

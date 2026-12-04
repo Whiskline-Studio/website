@@ -5,27 +5,29 @@ import { transitionPhase, transitionDir } from '../composables/usePageTransition
 
 <template>
     <div v-if="transitionPhase !== 'idle'" class="pt" :class="{ back: transitionDir === 'back' }" aria-hidden="true">
-        <!-- faixa menta na frente, painel escuro logo atras; o gato corre na ponta -->
-        <div class="panel edge" :class="`p-${transitionPhase}`"></div>
+        <!-- entrada: faixa menta + painel escuro com o gato; saida: so o painel liso -->
+        <div v-if="transitionPhase === 'in'" class="panel edge p-in"></div>
         <div class="panel body" :class="`p-${transitionPhase}`">
-            <div class="grain"></div>
-            <div class="runner" :class="transitionPhase">
-                <MascotCat :mood="transitionPhase === 'in' ? 'wide' : 'wink'" :look-x="1" :look-y="0" class="cat" />
-            </div>
+            <template v-if="transitionPhase === 'in'">
+                <div class="grain"></div>
+                <div class="runner in">
+                    <MascotCat mood="wide" :look-x="1" :look-y="0" class="cat" />
+                </div>
+            </template>
         </div>
     </div>
 </template>
 
 <style scoped>
-.pt { position: fixed; inset: 0; z-index: 9500; pointer-events: all; overflow: hidden; }
+.pt { position: fixed; inset: 0; z-index: 9500; pointer-events: all; overflow: hidden; contain: strict; }
 .pt.back { transform: scaleX(-1); }
 
 /* paineis mais largos que a tela, com pontas arredondadas, para nao aparecerem cantos */
 .panel {
     position: absolute; top: -2vh; bottom: -2vh; left: 0; width: 135vw;
-    border-radius: 50vh; will-change: transform;
+    border-radius: 50vh; will-change: transform; backface-visibility: hidden; transform: translate3d(-135vw, 0, 0);
 }
-.edge { background: linear-gradient(90deg, #36a880, #6ae5bb); box-shadow: 0 0 80px rgba(67, 203, 156, .55); }
+.edge { background: linear-gradient(90deg, #36a880, #6ae5bb); }
 .body { background: #07110d; overflow: hidden; }
 .grain {
     position: absolute; inset: 0;
@@ -34,11 +36,10 @@ import { transitionPhase, transitionDir } from '../composables/usePageTransition
 
 .p-in.edge { animation: in .55s cubic-bezier(.7, 0, .25, 1) forwards; }
 .p-in.body { animation: in .55s cubic-bezier(.7, 0, .25, 1) .07s forwards; }
-.p-out.edge { animation: out .6s cubic-bezier(.7, 0, .25, 1) .07s forwards; }
-.p-out.body { animation: out .6s cubic-bezier(.7, 0, .25, 1) forwards; }
+.p-out.body { animation: out 1s cubic-bezier(.45, 0, .15, 1) forwards; }
 /* fim: cobre (direita em 112vw); inicio: fora (esquerda) */
-@keyframes in { from { transform: translateX(-135vw); } to { transform: translateX(-23vw); } }
-@keyframes out { from { transform: translateX(-23vw); } to { transform: translateX(135vw); } }
+@keyframes in { from { transform: translate3d(-135vw, 0, 0); } to { transform: translate3d(-23vw, 0, 0); } }
+@keyframes out { from { transform: translate3d(-23vw, 0, 0); } to { transform: translate3d(135vw, 0, 0); } }
 
 .runner { position: absolute; top: 50%; width: clamp(120px, 20vw, 210px); }
 .runner.in { right: 7vw; transform: translateY(-50%); }
