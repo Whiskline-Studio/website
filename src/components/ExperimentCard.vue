@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useTranslations } from "../composables/useTranslations";
 
 const { t, currentLocale } = useTranslations();
@@ -9,6 +9,7 @@ const props = defineProps<{
     experiment: Experiment;
 }>();
 
+const hasMedia = computed(() => !!props.experiment.media && !/shutterstock/.test(props.experiment.media));
 const cardRef = ref<HTMLElement | null>(null);
 
 const handleMouseMove = (event: MouseEvent) => {
@@ -38,20 +39,20 @@ const handleMouseLeave = () => {
 
 <template>
     <div class="card-container h-full group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-        <div ref="cardRef" class="card-content relative overflow-hidden bg-black/40 backdrop-blur-md">
+        <div ref="cardRef" class="card-content relative overflow-hidden bg-white/[0.04] backdrop-blur-xl">
             <div
                 class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(67,203,156,0.15),transparent_80%)]">
             </div>
-            <div
-                class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#43cb9c]/50 to-transparent">
-            </div>
 
-            <div class="relative rounded-lg mb-6 overflow-hidden border border-white/5 shadow-2xl"
+            <div class="relative rounded-2xl mb-6 overflow-hidden border border-white/10 shadow-2xl"
                 style="transform: translateZ(40px)">
-                <img v-if="experiment.media" :src="experiment.media"
+                <img v-if="hasMedia" :src="experiment.media"
                     class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
+                <div v-else class="h-48 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.28),#0d1b15_75%)]">
+                    <img src="@/assets/brand/mark.svg" alt="" class="w-20 opacity-90" />
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60"></div>
             </div>
 
             <div class="flex flex-col flex-grow text-left" style="transform: translateZ(60px)">
@@ -73,7 +74,7 @@ const handleMouseLeave = () => {
 
                 <div v-if="experiment.link" class="mt-6" style="transform: translateZ(80px)">
                     <a :href="experiment.link" target="_blank" rel="noopener"
-                        class="w-full text-center block px-6 py-3 rounded-xl bg-white text-black font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:shadow-[0_0_20px_rgba(67,203,156,0.4)]">
+                        class="w-full text-center block px-6 py-3 rounded-full bg-white text-black font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:shadow-[0_0_20px_rgba(67,203,156,0.4)]">
                         {{ currentLocale ? experiment[currentLocale].button : "" }}
                     </a>
                 </div>
@@ -94,8 +95,8 @@ const handleMouseLeave = () => {
 .card-content {
     --x: 50%;
     --y: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 1.75rem;
     padding: 1.75rem;
     height: 100%;
     display: flex;

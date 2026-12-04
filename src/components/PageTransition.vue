@@ -4,37 +4,46 @@ import { transitionPhase, transitionDir } from '../composables/usePageTransition
 </script>
 
 <template>
-    <div v-if="transitionPhase !== 'idle'" class="pt" :class="[`pt-${transitionPhase}`, { back: transitionDir === 'back' }]" aria-hidden="true">
-        <div class="trail"></div>
-        <div class="runner">
-            <div class="flip"><MascotCat mood="wide" :look-x="1" :look-y="0" class="cat" /></div>
+    <div v-if="transitionPhase !== 'idle'" class="pt" :class="{ back: transitionDir === 'back' }" aria-hidden="true">
+        <!-- faixa menta na frente, painel escuro logo atras; o gato corre na ponta -->
+        <div class="panel edge" :class="`p-${transitionPhase}`"></div>
+        <div class="panel body" :class="`p-${transitionPhase}`">
+            <div class="grain"></div>
+            <div class="runner" :class="transitionPhase">
+                <MascotCat :mood="transitionPhase === 'in' ? 'wide' : 'wink'" :look-x="1" :look-y="0" class="cat" />
+            </div>
         </div>
     </div>
 </template>
 
 <style scoped>
-.pt {
-    position: fixed; inset: 0; z-index: 9500; pointer-events: all;
-    background: #07110d; border-right: 4px solid #43cb9c;
-    box-shadow: 10px 0 60px rgba(67, 203, 156, .35);
-    will-change: transform;
+.pt { position: fixed; inset: 0; z-index: 9500; pointer-events: all; overflow: hidden; }
+.pt.back { transform: scaleX(-1); }
+
+/* paineis mais largos que a tela, com pontas arredondadas, para nao aparecerem cantos */
+.panel {
+    position: absolute; top: -2vh; bottom: -2vh; left: 0; width: 135vw;
+    border-radius: 50vh; will-change: transform;
 }
-.pt-in { animation: cover .52s cubic-bezier(.65, 0, .35, 1) forwards; }
-.pt-out { animation: uncover .62s cubic-bezier(.65, 0, .35, 1) forwards; }
-.trail {
+.edge { background: linear-gradient(90deg, #36a880, #6ae5bb); box-shadow: 0 0 80px rgba(67, 203, 156, .55); }
+.body { background: #07110d; overflow: hidden; }
+.grain {
     position: absolute; inset: 0;
-    background: repeating-linear-gradient(0deg, transparent 0 46px, rgba(67, 203, 156, .08) 46px 48px);
+    background: radial-gradient(60% 80% at 70% 50%, rgba(67, 203, 156, .16), transparent 70%);
 }
-.runner { position: absolute; right: -4px; top: 50%; width: clamp(110px, 18vw, 190px); transform: translate(30%, -50%); }
-.cat { animation: run .26s ease-in-out infinite alternate; transform-origin: 50% 80%; }
-@keyframes run { from { transform: translateY(-5%) rotate(-5deg); } to { transform: translateY(5%) rotate(5deg); } }
-.pt.back { border-right: 0; border-left: 4px solid #43cb9c; box-shadow: -10px 0 60px rgba(67, 203, 156, .35); }
-.pt.back.pt-in { animation-name: cover-back; }
-.pt.back.pt-out { animation-name: uncover-back; }
-.back .runner { right: auto; left: -4px; transform: translate(-30%, -50%); }
-.back .flip { transform: scaleX(-1); }
-@keyframes cover-back { from { transform: translateX(100%); } to { transform: translateX(0); } }
-@keyframes uncover-back { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@keyframes cover { from { transform: translateX(-100%); } to { transform: translateX(0); } }
-@keyframes uncover { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+.p-in.edge { animation: in .55s cubic-bezier(.7, 0, .25, 1) forwards; }
+.p-in.body { animation: in .55s cubic-bezier(.7, 0, .25, 1) .07s forwards; }
+.p-out.edge { animation: out .6s cubic-bezier(.7, 0, .25, 1) .07s forwards; }
+.p-out.body { animation: out .6s cubic-bezier(.7, 0, .25, 1) forwards; }
+/* fim: cobre (direita em 112vw); inicio: fora (esquerda) */
+@keyframes in { from { transform: translateX(-135vw); } to { transform: translateX(-23vw); } }
+@keyframes out { from { transform: translateX(-23vw); } to { transform: translateX(135vw); } }
+
+.runner { position: absolute; top: 50%; width: clamp(120px, 20vw, 210px); }
+.runner.in { right: 7vw; transform: translateY(-50%); }
+.runner.out { left: 7vw; transform: translateY(-50%) scaleX(1); }
+.cat { animation: run .24s ease-in-out infinite alternate; transform-origin: 50% 85%; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45)); }
+@keyframes run { from { transform: translateY(-6%) rotate(-5deg); } to { transform: translateY(6%) rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .cat { animation: none; } }
 </style>

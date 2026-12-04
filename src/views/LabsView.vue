@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import { useTranslations } from '../composables/useTranslations';
 import { experiments } from '../data/experiments';
-import PlexusBackground from '../components/anims/PlexusBackground.vue';
+import GlowBackground from '../components/anims/GlowBackground.vue';
 import ExperimentCard from '../components/ExperimentCard.vue';
 
 const { t, currentLocale } = useTranslations();
@@ -11,39 +11,26 @@ const experimentList = ref(experiments);
 
 <template>
     <div class="page-enter relative">
-        <PlexusBackground />
+        <GlowBackground class="fixed" style="position:fixed" />
         <div class="relative py-24 px-6 text-white overflow-hidden pt-32">
 
-            <section class="mb-24 relative max-w-6xl mx-auto">
-
-                <div
-                    class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#43cb9c]/10 border border-[#43cb9c]/20 mb-8 font-mono text-[10px] tracking-widest text-[#43cb9c]">
-                    <span class="relative flex h-2 w-2">
-                        <span
-                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#43cb9c] opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#43cb9c]"></span>
-                    </span>
-                    {{ experimentList.length }} {{ t('labsPage.activeExperiments') }}
-                </div>
-
-                <div class="mb-12 text-left">
-                    <div class="flex items-center gap-3 mb-2">
-                        <span class="font-mono text-xs text-[#43cb9c] opacity-50 tracking-tighter">SEC_LAB</span>
-                        <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
+            <section class="mb-20 relative max-w-6xl mx-auto">
+                <div class="flex flex-wrap items-center gap-3 mb-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span>
+                        <span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span>
                     </div>
-                    <h2
-                        class="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-white leading-none mb-4">
-                        {{ t('labsPage.title') }}<span class="text-[#43cb9c]">.</span>
-                    </h2>
-                    <p class="text-gray-400 text-lg max-w-2xl leading-relaxed font-light">
-                        <span class="text-[#43cb9c] font-mono mr-2">></span>
-                        {{ t('labsPage.subtitle') }}
-                    </p>
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/25 text-[11px] font-bold uppercase tracking-[0.2em] text-[#43cb9c]">
+                        {{ experimentList.length }} {{ t('labsPage.activeExperiments') }}
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-4 opacity-20">
-                    <div class="h-[1px] w-full bg-gradient-to-r from-[#43cb9c] to-transparent"></div>
-                </div>
+                <h2 class="text-6xl md:text-8xl font-black uppercase italic tracking-tighter text-white leading-[0.9] mb-6">
+                    {{ t('labsPage.title') }}<span class="text-[#43cb9c]">.</span>
+                </h2>
+                <p class="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed">
+                    {{ t('labsPage.subtitle') }}
+                </p>
             </section>
 
             <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">

@@ -1,44 +1,41 @@
 <script setup lang="ts">
 import { useNavbar } from '../../composables/useNavbar';
+import GlowBackground from '../anims/GlowBackground.vue';
 
 const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
 </script>
 
 <template>
-  <transition name="menu-fade">
-    <div v-if="isOpen" id="mobile-menu" class="mobile-menu-container">
-      
-      <div class="absolute top-10 left-10 w-12 h-12 border-t border-l border-white/10"></div>
-      <div class="absolute bottom-10 right-10 w-12 h-12 border-b border-r border-white/10"></div>
+  <transition name="menu">
+    <div v-if="isOpen" id="mobile-menu" class="mobile-menu-container" role="dialog" aria-modal="true">
+      <GlowBackground />
 
-      <transition-group 
-        tag="div" 
-        name="menu-item-fade"
-        class="flex flex-col items-start justify-center h-full px-12 space-y-6 relative z-10"
-      >
-        <a v-for="(item, index) in routeList" 
-          :key="item.labelKey" 
-          :href="`#${item.href}`"
-          @click.prevent="handleLinkClick(item.href)" 
-          class="nav-link group relative flex items-baseline gap-4"
-          :class="{ 'active': activeSection === item.href }"
-          :style="{ 'transition-delay': `${index * 80}ms` }"
-        >
-          <span class="font-mono text-xs text-[#43cb9c]/40 group-hover:text-[#43cb9c] transition-colors">
-            0{{ index + 1 }}
-          </span>
-          
-          <span class="text-5xl md:text-7xl font-black italic tracking-tighter uppercase transition-all duration-300 group-hover:translate-x-3">
-            {{ t(item.labelKey) }}
-          </span>
+      <div class="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
+        <div class="flex items-center">
+          <img src="@/assets/brand/mark.svg" alt="" class="w-10 h-10 mr-2 object-contain" />
+          <img src="@/assets/brand/lettering.webp" alt="Whiskline" class="h-9 object-contain" />
+        </div>
+        <button @click="isOpen = false" aria-label="Fechar menu"
+          class="w-11 h-11 rounded-full bg-white/10 border border-white/15 backdrop-blur-xl flex items-center justify-center text-white active:scale-90 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-          <div v-if="activeSection === item.href" class="absolute -inset-x-6 inset-y-0 bg-[#43cb9c]/10 blur-2xl -z-10 rounded-full animate-pulse"></div>
+      <nav class="flex flex-col justify-center h-full px-8 gap-3 relative z-10">
+        <a v-for="(item, index) in routeList" :key="item.labelKey" :href="`#${item.href}`"
+          @click.prevent="handleLinkClick(item.href)" class="nav-link group"
+          :class="{ active: activeSection === item.href }" :style="{ '--i': index }">
+          <span class="num">0{{ index + 1 }}</span>
+          <span class="label">{{ t(item.labelKey) }}</span>
+          <span class="dot"></span>
         </a>
-      </transition-group>
+      </nav>
 
-      <div class="absolute bottom-12 left-12 flex flex-col gap-2 opacity-30">
-        <span class="text-[10px] uppercase tracking-[0.5em] text-white">Whiskline Studio</span>
-        <div class="w-12 h-[1px] bg-white"></div>
+      <div class="absolute bottom-8 left-8 right-8 flex items-center justify-between z-10 foot">
+        <span class="text-[11px] uppercase tracking-[0.35em] text-white/50 font-semibold">Whiskline Studio</span>
+        <span class="text-[11px] text-[#43cb9c] font-bold tracking-widest">2026</span>
       </div>
     </div>
   </transition>
@@ -46,51 +43,27 @@ const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
 
 <style scoped>
 .mobile-menu-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 999;
-    background-color: #07110d;
-    overflow: hidden;
+  position: fixed; inset: 0; z-index: 999; background: #07110d; overflow: hidden;
+  clip-path: circle(150% at calc(100% - 2.2rem) 2.6rem);
 }
-
-.mobile-menu-container::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: 
-        radial-gradient(circle at 20% 30%, hsla(158, 64%, 52%, 0.15), transparent 40%),
-        radial-gradient(circle at 80% 70%, hsla(260, 64%, 62%, 0.1), transparent 40%);
-    filter: blur(80px);
-    animation: aurora-move 20s infinite alternate;
-}
-
-@keyframes aurora-move {
-    0% { transform: scale(1) translate(0, 0); }
-    100% { transform: scale(1.3) translate(5%, 5%); }
-}
-
 .nav-link {
-    color: rgba(255, 255, 255, 0.4);
-    text-decoration: none;
-    will-change: transform, color;
+  display: flex; align-items: center; gap: 1rem; padding: .5rem 1.25rem; border-radius: 1.5rem;
+  color: rgba(255, 255, 255, .55); text-decoration: none; border: 1px solid transparent;
+  transition: background .3s, color .3s, border-color .3s;
 }
+.nav-link .num { font-size: .75rem; font-weight: 700; color: rgba(67, 203, 156, .6); width: 1.6rem; }
+.nav-link .label { font-size: 2.6rem; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
+.nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px #43cb9c; opacity: 0; transition: opacity .3s; }
+.nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(14px); }
+.nav-link.active .dot { opacity: 1; }
+.nav-link:active { background: rgba(67, 203, 156, .12); }
 
-.nav-link.active, .nav-link:hover {
-    color: #ffffff;
-    text-shadow: 0 0 20px rgba(67, 203, 156, 0.3);
-}
-
-.nav-link::after { display: none; }
-
-.menu-item-fade-enter-from {
-    opacity: 0;
-    transform: skewX(-10deg) translateX(-50px);
-}
-
-.menu-item-fade-enter-active {
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
+/* abertura: circulo que cresce a partir do botao + itens entrando em cascata */
+.menu-enter-active { transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
+.menu-leave-active { transition: clip-path .5s cubic-bezier(.7, 0, .2, 1); }
+.menu-enter-from, .menu-leave-to { clip-path: circle(0 at calc(100% - 2.2rem) 2.6rem); }
+.menu-enter-active .nav-link { animation: item-in .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.25s + var(--i) * 70ms); }
+.menu-enter-active .foot { animation: item-in .6s ease both .6s; }
+.menu-leave-active .nav-link { opacity: 0; transform: translateX(-20px); transition: all .25s ease; }
+@keyframes item-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 </style>

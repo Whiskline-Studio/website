@@ -119,6 +119,7 @@
     },
     "labsPage": {
         "title": "Whiskline Labs",
+        "activeExperiments": "active experiments",
         "subtitle": "A space for prototypes, demos, and creative experiments."
     }
 }
