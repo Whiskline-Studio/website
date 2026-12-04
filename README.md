@@ -1,5 +1,7 @@
 # 🛸 Whiskline Studio
 
+> Estrutura: `frontend/` (site Vue + Vite) e `backend/` (API). Para rodar o site: `cd frontend && npm install && npm run dev`.
+
 > **Onde o Design encontra o Código.**
 
 ## 🛠️ Stack
