@@ -2,6 +2,7 @@
 import { useTranslations } from "../composables/useTranslations";
 import { useProjectStore } from '../stores/projectStore';
 import ProjectCard from '@/components/ProjectCard.vue';
+import GlowBackground from '../components/anims/GlowBackground.vue';
 import ProjectMatrixBackground from '@/components/anims/ProjectMatrixBackground.vue';
 const projectStore = useProjectStore();
 const { t } = useTranslations();
@@ -9,28 +10,19 @@ const projectList = projectStore.projectList;
 </script>
 
 <template>
-  <section id="portfolio" class="relative py-32 bg-[#050505] overflow-hidden">
-    <ProjectMatrixBackground />
-    <div class="absolute inset-0 opacity-[0.03] pointer-events-none" 
-         style="background-image: radial-gradient(#43cb9c 1px, transparent 1px); background-size: 30px 30px;">
-    </div>
+  <section id="portfolio" class="relative py-32 bg-[#07110d] overflow-hidden">
+    <GlowBackground />
+    
 
     <div class="relative z-10 max-w-7xl mx-auto px-6">
       <header class="mb-20 text-left">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="font-mono text-[10px] text-[#43cb9c] uppercase tracking-[0.5em] opacity-60">
-            System_Archives // SEC_03
-          </span>
-          <div class="h-[1px] w-24 bg-gradient-to-r from-[#43cb9c]/40 to-transparent"></div>
-        </div>
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.portfolio') }}</span></div>
         
         <h2 class="text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-[0.85] mb-6">
-          {{ t('portfolio.title') }}<span class="text-[#43cb9c]">_</span>
+          {{ t('portfolio.title') }}<span class="text-[#43cb9c]">.</span>
         </h2>
         
-        <p class="text-gray-500 font-mono text-xs uppercase tracking-[0.2em] max-w-xl">
-          <span class="text-[#43cb9c]">></span> Iniciando protocolo de exibição de projetos ativos...
-        </p>
+        
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
@@ -45,9 +37,7 @@ const projectList = projectStore.projectList;
       </div>
     </div>
 
-    <div class="absolute bottom-10 left-10 font-mono text-[8px] text-white/10 uppercase vertical-text hidden md:block">
-      Whiskline_Studio_v2.6
-    </div>
+    
   </section>
 </template>
 

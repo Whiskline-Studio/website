@@ -28,7 +28,7 @@ useHead({
 </script>
 
 <template>
-    <div class="relative min-h-screen bg-[#050505]">
+    <div class="relative min-h-screen bg-[#07110d]">
         <AuroraBackground />
 
         <div class="page-enter py-24 px-6 text-white overflow-hidden pt-32 relative z-10">
@@ -36,14 +36,14 @@ useHead({
 
                 <section class="mb-32 text-left max-w-4xl">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="font-mono text-xs text-[#43cb9c] opacity-50 tracking-tighter">SEC_ABOUT_STU</span>
+                        
                         <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
                     </div>
                     <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-8 leading-[0.85]"
                         v-html="t('aboutPage.title').replace('Ideias', '<span class=\'text-transparent bg-clip-text bg-gradient-to-r from-[#43cb9c] to-[#36a880] drop-shadow-[0_0_25px_rgba(67,203,156,0.3)]\'>Ideias</span>')">
                     </h1>
                     <p class="text-gray-400 text-xl md:text-2xl font-light leading-relaxed max-w-2xl">
-                        <span class="text-[#43cb9c] font-mono mr-2">></span>
+                        
                         {{ t('aboutPage.subtitle') }}
                     </p>
                 </section>
@@ -62,8 +62,7 @@ useHead({
 
                     <div class="text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <span
-                                class="font-mono text-xs text-[#43cb9c] opacity-50 tracking-tighter">CORE_MISSION</span>
+                            
                             <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
                         </div>
                         <h2
@@ -81,20 +80,19 @@ useHead({
 
                     <div class="mb-12 text-left">
                         <div class="flex items-center gap-3 mb-2">
-                            <span
-                                class="font-mono text-xs text-[#43cb9c] opacity-50 tracking-tighter">ORIGIN_STORY</span>
+                            
                             <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
                         </div>
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            Behind the Whiskers<span class="text-[#43cb9c]">_</span>
+                            Behind the Whiskers<span class="text-[#43cb9c]">.</span>
                         </h2>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         <div class="space-y-6">
                             <p class="text-gray-300 text-lg leading-relaxed font-light">
-                                <span class="text-[#43cb9c] font-mono mr-2">></span>
+                                
                                 {{ t('aboutPage.originText') }}
                             </p>
 

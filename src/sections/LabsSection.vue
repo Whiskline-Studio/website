@@ -21,7 +21,7 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
 
                 <div class="text-center lg:text-left">
                     <div
-                        class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#43cb9c]/10 border border-[#43cb9c]/20 mb-8 font-mono text-[10px] tracking-widest text-[#43cb9c]">
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/20 mb-8 text-[11px] font-bold tracking-[0.2em] uppercase text-[#43cb9c]">
                         <span class="relative flex h-2 w-2">
                             <span
                                 class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#43cb9c] opacity-75"></span>
@@ -31,20 +31,15 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
                     </div>
 
                     <div class="mb-10">
-                        <div class="flex items-center gap-3 mb-4">
-                            <span class="font-mono text-[10px] text-[#43cb9c] uppercase tracking-[0.5em] opacity-60">
-                                System_Experimental // SEC_04
-                            </span>
-                            <div class="h-[1px] w-24 bg-gradient-to-r from-[#43cb9c]/40 to-transparent"></div>
-                        </div>
+                        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
                         <h2
                             class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            {{ t('labs.title') }}<span class="text-[#43cb9c]">_</span>
+                            {{ t('labs.title') }}<span class="text-[#43cb9c]">.</span>
                         </h2>
                     </div>
 
                     <p class="text-gray-400 text-lg md:text-xl mb-12 leading-relaxed max-w-md font-light">
-                        <span class="text-[#43cb9c] font-mono mr-2">></span>
+                        
                         {{ t('labs.subtitle') }}
                     </p>
 
@@ -66,22 +61,19 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
                     </div>
 
                     <div
-                        class="preview-content bg-[#0a0a0a] border border-white/5 p-4 rounded-xl overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
+                        class="preview-content bg-[#0a0a0a] border border-white/5 p-4 rounded-3xl overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
                         <div class="relative rounded-lg overflow-hidden">
-                            <img src="https://i.imgur.com/NeZYLBI.png" alt="Whiskline Labs"
-                                class="w-full h-full object-cover grayscale-[0.5] group-hover/card:grayscale-0 transition-all duration-700" />
+                            <div class="flex items-center justify-center py-10 bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),#0d1b15_70%)]">
+                                <img src="@/assets/brand/labs.webp" alt="Whiskline Labs"
+                                    class="w-3/5 object-contain opacity-90 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-700" />
+                            </div>
 
                             <div
                                 class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_4px] pointer-events-none">
                             </div>
                         </div>
 
-                        <div
-                            class="mt-4 flex justify-between items-center font-mono text-[8px] uppercase tracking-widest text-white/20">
-                            <span>Core.v2.6_Stable</span>
-                            <span class="text-[#43cb9c]/50">Process.Active</span>
                         </div>
-                    </div>
                 </div>
 
             </div>

@@ -17,19 +17,14 @@ const { t } = useTranslations();
         
         <div class="relative z-10 max-w-6xl mx-auto px-6">
             <header class="mb-24 text-left">
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="font-mono text-[10px] text-[#43cb9c] uppercase tracking-[0.5em] opacity-60">
-                        System_Docs // SEC_02
-                    </span>
-                    <div class="h-[1px] w-24 bg-gradient-to-r from-[#43cb9c]/40 to-transparent"></div>
-                </div>
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.about') }}</span></div>
                 
                 <h2 class="text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-[0.8] mb-10">
-                    {{ t('about.title') }}<span class="text-[#43cb9c]">_</span>
+                    {{ t('about.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>
 
                 <p class="text-gray-400 text-lg md:text-2xl leading-relaxed max-w-3xl font-light">
-                    <span class="text-[#43cb9c] font-mono mr-2">></span>
+                    
                     {{ t('about.description').split('{studioName}')[0] }}
                     <span class="text-white font-black uppercase italic tracking-tighter bg-white/5 px-2 py-0.5 rounded shadow-[0_0_20px_rgba(255,255,255,0.05)]">
                         {{ t('about.studioName') }}
@@ -85,7 +80,7 @@ const { t } = useTranslations();
 .sobre-section {
     min-height: 100vh;
     padding: 10rem 0;
-    background-color: #050505;
+    background-color: #07110d;
     position: relative;
 }
 

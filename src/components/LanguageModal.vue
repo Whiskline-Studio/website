@@ -9,7 +9,7 @@ const selectLang = (lang: 'pt' | 'en' | 'es') => {
 </script>
 
 <template>
-  <div class="fixed inset-0 bg-[#050505] z-[9999] flex items-center justify-center p-6">
+  <div class="fixed inset-0 bg-[#07110d] z-[9999] flex items-center justify-center p-6">
     <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
       style="background-image: radial-gradient(#43cb9c 1px, transparent 1px); background-size: 30px 30px;">
     </div>
@@ -24,7 +24,7 @@ const selectLang = (lang: 'pt' | 'en' | 'es') => {
 
       <div class="text-center mb-12">
         <h2 class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none mb-4">
-          Selecione seu idioma<span class="text-[#43cb9c]">_</span>
+          Selecione seu idioma<span class="text-[#43cb9c]">.</span>
         </h2>
         <div
           class="flex flex-wrap justify-center gap-x-4 gap-y-2 font-mono text-xs text-gray-500 uppercase tracking-widest">

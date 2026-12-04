@@ -18,7 +18,7 @@ const { t, currentLocale } = useTranslations();
 
         <div class="absolute left-1/2 -translate-x-1/2">
             <span class="text-white font-black italic uppercase tracking-[0.4em] text-xs">
-                About<span class="text-[#43cb9c]">_</span>
+                About<span class="text-[#43cb9c]">.</span>
             </span>
         </div>
 

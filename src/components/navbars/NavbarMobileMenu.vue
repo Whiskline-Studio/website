@@ -52,7 +52,7 @@ const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
     width: 100vw;
     height: 100vh;
     z-index: 999;
-    background-color: #050505;
+    background-color: #07110d;
     overflow: hidden;
 }
 

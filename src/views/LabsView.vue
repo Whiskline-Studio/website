@@ -33,7 +33,7 @@ const experimentList = ref(experiments);
                     </div>
                     <h2
                         class="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-white leading-none mb-4">
-                        {{ t('labsPage.title') }}<span class="text-[#43cb9c]">_</span>
+                        {{ t('labsPage.title') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <p class="text-gray-400 text-lg max-w-2xl leading-relaxed font-light">
                         <span class="text-[#43cb9c] font-mono mr-2">></span>

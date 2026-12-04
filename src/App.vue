@@ -49,7 +49,7 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
   />
   <FullScreenLoader :show="isLoading" />
 
-  <div v-if="!isLoading" class="relative bg-black text-white font-sans min-h-screen overflow-hidden flex flex-col">
+  <div v-if="!isLoading" class="relative bg-[#07110d] text-white font-sans min-h-screen overflow-hidden flex flex-col">
     <NavbarMain />
     <main class="relative z-10 flex-grow">
       <RouterView :key="route.path" />

@@ -64,10 +64,8 @@ onUnmounted(() => {
 
 <template>
   <footer ref="footerRef"
-    class="relative bg-[#050505] text-gray-500 py-20 px-6 border-t border-white/5 transition-all duration-1000 ease-out overflow-hidden"
+    class="relative bg-[#07110d]/90 text-gray-500 py-20 px-6 border-t border-white/10 rounded-t-[3rem] bg-gradient-to-b from-white/[0.04] to-transparent transition-all duration-1000 ease-out overflow-hidden"
     :class="isFooterVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
-
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/4 h-[1px] bg-[#43cb9c] shadow-[0_0_15px_#43cb9c]"></div>
 
     <div class="max-w-7xl mx-auto relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -76,25 +74,17 @@ onUnmounted(() => {
           <img src="@/assets/brand/lettering.webp" loading="lazy" alt="Whiskline Logo"
             class="h-10 object-contain mb-8 brightness-125" />
           <p class="max-w-sm text-sm leading-relaxed font-light text-gray-400">
-            <span class="text-[#43cb9c] font-mono mr-2">//</span>
+            
             {{ t('footer.description') }}
           </p>
-
-          <div class="mt-8 font-mono text-[10px] uppercase tracking-[0.3em] opacity-30 hidden md:block">
-            <p>System_Status: Stable</p>
-            <p>Connection: Secure_SSL</p>
-            <p>Local_Time: 2026.02.19_12:28</p>
-          </div>
         </div>
 
         <div class="lg:col-span-3 text-center md:text-left">
-          <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">.Navigation</h3>
+          <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">Navigation</h3>
           <ul class="space-y-4">
             <li v-for="(item, index) in routeList" :key="item.labelKey">
               <a :href="`#${item.href}`" @click.prevent="scrollToSection(item.href)"
                 class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-[#43cb9c] transition-all duration-300">
-                <span class="text-[9px] font-mono opacity-0 group-hover:opacity-100 transition-opacity">0{{ index + 1
-                }}</span>
                 <span class="group-hover:translate-x-2 transition-transform">{{ t(item.labelKey) }}</span>
               </a>
             </li>
@@ -103,7 +93,7 @@ onUnmounted(() => {
 
         <div class="lg:col-span-4 flex flex-col items-center md:items-end space-y-10">
           <div class="text-center md:text-right w-full">
-            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">.Network</h3>
+            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">Network</h3>
             <div class="flex justify-center md:justify-end gap-6">
               <div class="flex justify-center md:justify-end gap-6">
                 <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank"
@@ -131,13 +121,13 @@ onUnmounted(() => {
       <hr class="my-16 border-white/5" />
 
       <div
-        class="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-mono uppercase tracking-[0.2em] opacity-40">
+        class="flex flex-col md:flex-row justify-between items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60">
         <p class="text-[#43cb9c]">{{ t('footer.rights') }}</p>
         <div class="flex items-center gap-4">
           <span class="text-[#43cb9c]">{{ t('footer.madeBy') }}</span>
           <a href="https://github.com/joseminelli" target="_blank"
             class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">José Minelli</a>
-          <span class="opacity-20">|</span>
+          <span class="opacity-40">|</span>
           <a href="https://www.linkedin.com/in/joseminelli" target="_blank"
             class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">LinkedIn</a>
         </div>

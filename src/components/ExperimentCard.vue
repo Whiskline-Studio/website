@@ -46,10 +46,6 @@ const handleMouseLeave = () => {
                 class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#43cb9c]/50 to-transparent">
             </div>
 
-            <div class="absolute top-4 right-4 font-mono text-[10px] text-[#43cb9c]/40 tracking-tighter select-none">
-                EXP_ID: {{ experiment.id.toString().padStart(3, '0') }}
-            </div>
-
             <div class="relative rounded-lg mb-6 overflow-hidden border border-white/5 shadow-2xl"
                 style="transform: translateZ(40px)">
                 <img v-if="experiment.media" :src="experiment.media"
@@ -70,7 +66,7 @@ const handleMouseLeave = () => {
 
                 <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
                     <span v-for="tag in experiment.tags" :key="tag"
-                        class="text-[10px] text-[#43cb9c] border border-[#43cb9c]/30 px-2 py-0.5 rounded uppercase font-mono tracking-tighter bg-[#43cb9c]/5">
+                        class="text-[10px] text-[#43cb9c] border border-[#43cb9c]/30 px-2.5 py-0.5 rounded-full font-semibold tracking-wide bg-[#43cb9c]/5">
                         {{ tag }}
                     </span>
                 </div>

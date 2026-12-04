@@ -4,7 +4,7 @@ import { celebrateMascot } from '../composables/useMascot';
 import { useTranslations } from "../composables/useTranslations";
 import { useContactForm } from '../composables/useContactForm';
 import FullScreenLoader from '../components/FullScreenLoader.vue';
-import GridScanBackground from '../components/anims/GridScanBackground.vue';
+import GlowBackground from '../components/anims/GlowBackground.vue';
 
 const { t } = useTranslations();
 
@@ -24,19 +24,14 @@ const setContactReason = (reason: ContactReason) => {
 <template>
     <FullScreenLoader :show="sending" />
 
-    <section id="contato" class="marginTop relative py-24 overflow-hidden bg-[#050505] min-h-screen flex items-center">
-        <GridScanBackground />
+    <section id="contato" class="marginTop relative py-24 overflow-hidden bg-[#07110d] min-h-screen flex items-center">
+        <GlowBackground />
 
         <div class="max-w-4xl mx-auto px-6 relative z-10 w-full">
             <div class="mb-16 text-left">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="font-mono text-[10px] text-[#43cb9c] uppercase tracking-[0.5em] opacity-60">
-                        System_TERMINAL_COMMS // SEC_05
-                    </span>
-                    <div class="h-[1px] w-24 bg-gradient-to-r from-[#43cb9c]/40 to-transparent"></div>
-                </div>
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
                 <h2 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
-                    {{ t('contact.title') }}<span class="text-[#43cb9c]">_</span>
+                    {{ t('contact.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>
             </div>
 
@@ -48,11 +43,9 @@ const setContactReason = (reason: ContactReason) => {
                             01. {{ t('contact.formName') }}
                         </label>
                         <div class="relative">
-                            <div
-                                class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/20 group-focus-within:border-[#43cb9c]">
-                            </div>
-                            <input v-model="name" type="text" placeholder="USER_IDENTIFICATION" required
-                                class="w-full bg-white/5 border border-white/10 rounded-lg p-5 text-white font-mono text-xs transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
+                            
+                            <input v-model="name" type="text" :placeholder="t('contact.formName')" required
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
                         </div>
                     </div>
 
@@ -62,31 +55,27 @@ const setContactReason = (reason: ContactReason) => {
                             02. {{ t('contact.formEmail') }}
                         </label>
                         <div class="relative">
-                            <div
-                                class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/20 group-focus-within:border-[#43cb9c]">
-                            </div>
-                            <input v-model="email" type="email" placeholder="ACCESS_NODE@HOST.COM" required
-                                class="w-full bg-white/5 border border-white/10 rounded-lg p-5 text-white font-mono text-xs transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
+                            
+                            <input v-model="email" type="email" placeholder="email@exemplo.com" required
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
                         </div>
                     </div>
                 </div>
 
                 <div class="group relative">
                     <label class="text-[10px] uppercase font-black italic tracking-[0.2em] text-[#43cb9c] mb-2 block">
-                        03. {{ t('contact.formMessage') }}
+                        03. {{ t('contact.formMessageProject') }}
                     </label>
                     <div class="relative">
-                        <div
-                            class="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/20 group-focus-within:border-[#43cb9c]">
-                        </div>
+                        
                         <textarea v-model="message" rows="4" :placeholder="t('contact.formPlaceholder')" required
-                            class="w-full bg-white/5 border border-white/10 rounded-lg p-5 text-white font-mono text-xs transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 resize-none placeholder:text-white/10"></textarea>
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 resize-none placeholder:text-white/10"></textarea>
                     </div>
                 </div>
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
                     <button type="submit" data-mascot-target :disabled="sending"
-                        class="group rounded-xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
+                        class="group rounded-2xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
                         <div
                             class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
                         </div>
@@ -101,17 +90,16 @@ const setContactReason = (reason: ContactReason) => {
                         <span v-else class="flex items-center gap-3">
                             <div class="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin">
                             </div>
-                            ENCRYPTING_DATA...
+                            …
                         </span>
                     </button>
 
                     <transition name="status-fade">
-                        <div v-if="status.message" class="flex flex-col items-end gap-1 font-mono uppercase">
-                            <div class="text-[8px] opacity-30 tracking-widest">TRANSMISSION_LOG:</div>
+                        <div v-if="status.message" class="flex flex-col items-end gap-1 uppercase">
                             <div :class="status.type === 'success' ? 'text-[#43cb9c]' : 'text-red-500'"
                                 class="text-[10px] font-bold flex items-center gap-2">
-                                <span v-if="status.type === 'success'">[SUCCESS]</span>
-                                <span v-else>[FAILURE]</span>
+                                <span v-if="status.type === 'success'">✓</span>
+                                <span v-else>!</span>
                                 {{ status.message }}
                             </div>
                         </div>
@@ -120,9 +108,7 @@ const setContactReason = (reason: ContactReason) => {
             </form>
         </div>
 
-        <div class="absolute top-10 left-10 w-24 h-24 border-t border-l border-white/5 pointer-events-none"></div>
-        <div class="absolute bottom-10 right-10 w-24 h-24 border-b border-r border-white/5 pointer-events-none"></div>
-    </section>
+        </section>
 </template>
 
 <style scoped>

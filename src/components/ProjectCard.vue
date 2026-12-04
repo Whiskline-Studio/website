@@ -36,16 +36,7 @@ const handleMouseLeave = () => {
     <router-link :to="{ name: 'projectDetail', params: { id: project.id } }"
         class="card-container group h-full block relative" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
         <div ref="cardRef"
-            class="card-content bg-[#0a0a0a]/90 backdrop-blur-md border border-white/5 overflow-hidden shadow-2xl transition-all duration-300 ease-out group-hover:border-[#43cb9c]/40">
-
-            <div
-                class="absolute top-0 left-0 w-8 h-8 border-t border-l border-[#43cb9c]/20 group-hover:border-[#43cb9c]/50 transition-colors">
-            </div>
-
-            <span
-                class="absolute top-4 right-4 font-mono text-[9px] text-[#43cb9c]/30 group-hover:text-[#43cb9c]/70 transition-colors select-none">
-                PRJ_{{ String(index + 1).padStart(2, '0') }}
-            </span>
+            class="card-content bg-white/[0.04] backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl transition-all duration-300 ease-out group-hover:border-[#43cb9c]/40">
 
             <div class="pointer-events-none absolute -inset-px z-30 transition-opacity duration-300" :style="{
                 background: `radial-gradient(400px circle at ${spotlightStyle.left} ${spotlightStyle.top}, rgba(67, 203, 156, 0.1), transparent 80%)`,
@@ -73,17 +64,14 @@ const handleMouseLeave = () => {
 
                 <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between"
                     style="transform: translateZ(70px)">
-                    <div class="flex flex-col">
-                        <span class="text-[8px] font-mono text-white/20 uppercase tracking-[0.3em]">Access_Level</span>
-                        <span class="text-[10px] font-mono text-[#43cb9c] uppercase tracking-widest">Public_View</span>
-                    </div>
+                    <span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.2em]">{{ String(index + 1).padStart(2, '0') }}</span>
 
                     <div class="relative group/btn">
                         <div
                             class="absolute -inset-2 bg-[#43cb9c]/20 blur-xl opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500">
                         </div>
                         <div
-                            class="relative flex items-center gap-3 px-6 py-2 bg-white text-black font-black uppercase italic text-[10px] tracking-[0.2em] rounded-lg transition-all duration-300 group-hover/btn:bg-[#43cb9c] group-hover/btn:text-white group-hover/btn:skew-x-[-10deg]">
+                            class="relative flex items-center gap-3 px-6 py-2 bg-white text-black font-black uppercase italic text-[10px] tracking-[0.2em] rounded-xl transition-all duration-300 group-hover/btn:bg-[#43cb9c] group-hover/btn:text-white ">
                             <span>{{ t('portfolio.seeDetails') }}</span>
                             <svg class="h-3 w-3 transition-transform group-hover/btn:translate-x-1" fill="none"
                                 viewBox="0 0 24 24" stroke="currentColor">

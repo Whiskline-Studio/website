@@ -2,7 +2,7 @@
 import { useTranslations } from "../composables/useTranslations";
 import { ref } from 'vue';
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
-import AbstractBackground from '../components/anims/AbstractBackground.vue';
+import GlowBackground from '../components/anims/GlowBackground.vue';
 const sectionRef = ref(null);
 const { isVisible } = useAnimateOnScroll(sectionRef);
 
@@ -18,7 +18,7 @@ const scrollToSection = (id: string) => {
   <section id="home"
     class="relative w-full h-screen snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
 
-    <AbstractBackground />
+    <GlowBackground />
     <div class="absolute inset-0 z-0 opacity-50">
       <div v-for="n in 30" :key="n" class="particle" :style="{
         top: `${Math.random() * 100}%`,
@@ -30,18 +30,16 @@ const scrollToSection = (id: string) => {
     </div>
 
     <div data-animate="badge"
-      class="relative group mb-10 px-4 py-2 rounded-lg border border-white/10 overflow-hidden bg-black/40 backdrop-blur-md transition-all duration-500 hover:border-[#43cb9c]/50">
+      class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-[#43cb9c]/50">
 
-      <div class="relative z-20 flex items-center gap-4 font-mono text-[10px] tracking-[0.2em]">
-        <span class="text-[#43cb9c] animate-pulse">● READY</span>
-        <div class="w-[1px] h-3 bg-white/20"></div>
+      <div class="relative z-20 flex items-center gap-4 text-[11px] font-semibold tracking-[0.18em]">
+        <span class="text-[#43cb9c] animate-pulse">●</span>
         <span class="text-white/70 uppercase">{{ t('hero.badge') }}</span>
-        <span class="hidden md:inline text-white/20">ID_001.SYS</span>
       </div>
     </div>
 
     <h1 data-animate="title"
-      class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white mb-8 leading-[0.9]">
+      class="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-white mb-8 leading-[0.95] max-w-4xl">
       {{ t('hero.title').split('{0}')[0] }}
       <span
         class="text-transparent bg-clip-text bg-gradient-to-br from-[#43cb9c] via-[#36a880] to-[#1a4d3b] drop-shadow-[0_0_30px_rgba(67,203,156,0.2)]">
@@ -51,19 +49,19 @@ const scrollToSection = (id: string) => {
     </h1>
 
     <p data-animate="description"
-      class="max-w-2xl mx-auto text-lg md:text-xl text-gray-400 mb-12 font-light leading-relaxed">
+      class="max-w-2xl mx-auto text-lg md:text-xl text-gray-300 mb-12 font-light leading-relaxed">
       <span class="text-[#43cb9c] font-mono mr-2">></span>
       {{ t('hero.description') }}
     </p>
 
-    <div data-animate="buttons" class="flex flex-col sm:flex-row justify-center gap-6 mb-20">
+    <div data-animate="buttons" class="flex flex-col sm:flex-row justify-center gap-6 mb-16">
       <a href="#portfolio" @click.prevent="scrollToSection('portfolio')"
-        class="group relative overflow-hidden px-12 py-4 rounded-xl bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-6deg]">
+        class="group relative overflow-hidden px-10 py-4 rounded-full bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:-translate-y-1 shadow-[0_12px_30px_-12px_rgba(67,203,156,0.6)]">
         <span class="relative z-10">{{ t('hero.buttonStart') }}</span>
       </a>
 
       <a href="#contato" @click.prevent="scrollToSection('contato')"
-        class="group px-12 py-4 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-[#43cb9c] hover:bg-[#43cb9c]/10 hover:skew-x-[-6deg]">
+        class="group px-10 py-4 rounded-full border border-white/15 bg-white/5 backdrop-blur-md text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-[#43cb9c] hover:bg-[#43cb9c]/10 hover:-translate-y-1">
         {{ t('hero.buttonContact') }}
       </a>
     </div>
@@ -86,16 +84,7 @@ const scrollToSection = (id: string) => {
 
 
 <style scoped>
-section#home::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%,
-      rgba(0, 0, 0, 0.05) 50%);
-  background-size: 100% 4px;
-  z-index: 10;
-  pointer-events: none;
-}
+
 [data-animate="title"] {
   text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
 }

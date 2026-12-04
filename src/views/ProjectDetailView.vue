@@ -186,7 +186,7 @@ watch(() => route.path, () => {
                         <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
                     </div>
                     <h2 class="text-3xl font-black uppercase italic tracking-tighter text-white mb-6 leading-none">
-                        {{ t('projectPage.aboutProject') }}<span class="text-[#43cb9c]">_</span>
+                        {{ t('projectPage.aboutProject') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <p class="text-gray-400 leading-relaxed whitespace-pre-line font-light text-lg">
                         {{ currentLocale ? project[currentLocale].fullDescription : '' }}

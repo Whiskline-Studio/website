@@ -69,21 +69,18 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
 
         <div class="content-container">
             <div class="w-40 md:w-52 mb-2"><MascotCat :mood="catMood" :burst="playing ? 0 : burst" /></div>
-            <div class="flex items-center gap-3 mb-4 opacity-50 font-mono text-[10px] tracking-[0.5em] text-[#43cb9c]">
-                <span>ERROR_CODE // 404</span>
-                <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
-            </div>
+            
 
             <div class="glitch-container">
                 <div class="glitch font-black italic tracking-tighter" data-text="404">404</div>
             </div>
 
             <h1 class="text-4xl md:text-6xl font-black uppercase italic text-white mt-8 mb-4 leading-none tracking-tighter">
-                {{ t('notFound.title') }}<span class="text-[#43cb9c]">_</span>
+                {{ t('notFound.title') }}<span class="text-[#43cb9c]">.</span>
             </h1>
             
             <p class="text-gray-400 max-w-md mb-12 font-light text-lg leading-relaxed">
-                <span class="text-[#43cb9c] font-mono mr-2">></span>
+                
                 {{ t('notFound.description') }}
             </p>
 
@@ -123,9 +120,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
                 </div>
             </div>
 
-            <div class="mt-20 font-mono text-[8px] text-white/10 uppercase tracking-[0.3em] hidden md:block">
-                System_Recovery_Protocol: INITIATED // Location_Unknown
-            </div>
+            
         </div>
     </div>
 </template>
@@ -140,7 +135,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
     min-height: 100vh;
     text-align: center;
     padding: 8rem 2rem 2rem;
-    background-color: #050505;
+    background-color: #07110d;
     color: #fff;
     overflow: hidden;
 }
