@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { useNavbar } from '../../composables/useNavbar';
 const { routeList, activeSection, handleLinkClick, t, isOpen } = useNavbar();
+defineProps<{ compact?: boolean }>();
 </script>
 
 <template>
     <div class="w-full h-full flex items-center justify-between">
         <router-link :to="{ name: 'home' }" class="flex items-center">
-            <img src="@/assets/brand/mark.svg" loading="lazy" alt="Whiskline" class="w-11 h-11 mr-3 object-contain" />
-            <img src="@/assets/brand/lettering.webp" loading="lazy" alt="Whiskline" class="h-10 md:h-12 object-contain" />
+            <img src="@/assets/brand/mark.svg" loading="lazy" alt="Whiskline" :class="compact ? 'w-8 h-8 mr-2' : 'w-11 h-11 mr-3'" class="object-contain transition-all duration-500" />
+            <img src="@/assets/brand/lettering.webp" loading="lazy" alt="Whiskline" :class="compact ? 'h-7 md:h-8' : 'h-10 md:h-12'" class="object-contain transition-all duration-500" />
         </router-link>
         <div class="flex items-center">
             <div class="flex items-center lg:hidden">
@@ -25,7 +26,7 @@ const { routeList, activeSection, handleLinkClick, t, isOpen } = useNavbar();
                     </svg>
                 </button>
             </div>
-            <nav class="hidden lg:flex items-center space-x-10 text-white font-medium mr-6">
+            <nav :class="compact ? 'space-x-7 mr-3' : 'space-x-10 mr-6'" class="hidden lg:flex items-center text-white font-medium transition-all duration-500">
                 <a v-for="(item, index) in routeList" :key="item.labelKey" :href="`#${item.href}`"
                     @click.prevent="handleLinkClick(item.href)"
                     class="nav-link-pc group relative flex items-center gap-2"

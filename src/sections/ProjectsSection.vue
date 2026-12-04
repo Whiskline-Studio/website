@@ -6,7 +6,9 @@ import GlowBackground from '../components/anims/GlowBackground.vue';
 import ProjectMatrixBackground from '@/components/anims/ProjectMatrixBackground.vue';
 const projectStore = useProjectStore();
 const { t } = useTranslations();
-const projectList = projectStore.projectList;
+const featured = projectStore.projectList.find((p) => p.id === 'tales-of-bloomrise');
+const projectList = projectStore.projectList.filter((p) => p.id !== 'tales-of-bloomrise');
+const { currentLocale } = useTranslations();
 </script>
 
 <template>
@@ -24,6 +26,38 @@ const projectList = projectStore.projectList;
         
         
       </header>
+
+      <router-link v-if="featured" :to="{ name: 'projectDetail', params: { id: featured.id } }"
+        class="featured group relative block mb-12 lg:mb-16 rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.06] backdrop-blur-2xl">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#43cb9c]/25 blur-[100px] pointer-events-none"></div>
+        <div class="relative grid lg:grid-cols-5 gap-0">
+          <div class="lg:col-span-3 relative overflow-hidden min-h-[16rem]">
+            <img :src="featured.bannerImage" :alt="currentLocale ? featured[currentLocale].title : ''"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#07110d]/70 hidden lg:block"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#07110d]/70 to-transparent lg:hidden"></div>
+          </div>
+          <div class="lg:col-span-2 relative p-8 md:p-12 flex flex-col justify-center">
+            <span class="self-start mb-5 px-4 py-1.5 rounded-full bg-[#43cb9c]/15 border border-[#43cb9c]/30 text-[11px] font-bold uppercase tracking-[0.25em] text-[#43cb9c]">
+              {{ t('portfolio.featured') }}
+            </span>
+            <h3 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white leading-[0.95] mb-4">
+              {{ currentLocale ? featured[currentLocale].title : '' }}
+            </h3>
+            <p class="text-gray-300 leading-relaxed mb-6">
+              {{ currentLocale ? featured[currentLocale].shortDescription : '' }}
+            </p>
+            <div class="flex flex-wrap gap-2 mb-8">
+              <span v-for="tag in featured.tags" :key="tag"
+                class="text-[11px] text-white/80 border border-white/15 bg-white/5 px-3 py-1 rounded-full font-semibold">{{ tag }}</span>
+            </div>
+            <span class="self-start inline-flex items-center gap-3 px-8 py-3 rounded-full bg-white text-black font-black uppercase italic text-[11px] tracking-[0.2em] transition-all duration-300 group-hover:bg-[#43cb9c] group-hover:text-white">
+              {{ t('portfolio.seeDetails') }}
+              <svg class="h-3 w-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </span>
+          </div>
+        </div>
+      </router-link>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
         <ProjectCard 

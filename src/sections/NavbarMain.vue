@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { watch } from 'vue';
+import { watch, computed } from 'vue';
 import { useNavbar } from '../composables/useNavbar';
 import NavbarHome from '../components/navbars/NavbarHome.vue';
 import NavbarProject from '../components/navbars/NavbarProject.vue';
@@ -8,6 +8,7 @@ import NavbarAbout from '../components/navbars/NavbarAbout.vue';
 import NavbarMobileMenu from '../components/navbars/NavbarMobileMenu.vue';
 
 const { route, isScrolled, currentProject, accentColor, isOpen } = useNavbar();
+const shrunk = computed(() => isScrolled.value && route.name === 'home');
 
 watch(isOpen, (val) => {
   document.body.style.overflow = val ? 'hidden' : '';
@@ -17,11 +18,11 @@ watch(isOpen, (val) => {
 <template>
   <div>
     <header
-      class="fixed top-5 left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] max-w-7xl z-50 rounded-2xl flex items-center p-2 md:p-3 transition-all duration-500 border header-enter-animation"
-      :class="{
-        'bg-black/80 backdrop-blur-xl shadow-2xl': isScrolled || route.name !== 'home',
-        'bg-black/40 backdrop-blur-md border-white/10': !isScrolled && route.name === 'home'
-      }" 
+      class="fixed left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] z-50 flex items-center transition-all duration-500 border header-enter-animation"
+      :class="[
+        shrunk ? 'top-3 lg:max-w-4xl rounded-full px-3 py-1.5' : 'top-5 max-w-7xl rounded-2xl p-2 md:p-3',
+        isScrolled || route.name !== 'home' ? 'bg-[#07110d]/60 backdrop-blur-2xl shadow-2xl' : 'bg-white/5 backdrop-blur-md border-white/10'
+      ]" 
       :style="{
         boxShadow: `inset 0 0 20px ${accentColor}30`,
         borderColor: isScrolled || route.name !== 'home' ? `${accentColor}60` : 'rgba(255,255,255,0.1)'
@@ -31,7 +32,7 @@ watch(isOpen, (val) => {
         <NavbarProject v-if="currentProject" :key="currentProject.id" />
         <NavbarAbout v-else-if="route.name === 'about'" key="about-nav" />
         <NavBarLabs v-else-if="route.name === 'labs'" key="labs-nav" />
-        <NavbarHome v-else key="home-nav" />
+        <NavbarHome v-else key="home-nav" :compact="shrunk" />
       </transition>
     </header>
 
@@ -42,8 +43,8 @@ watch(isOpen, (val) => {
 <style scoped>
 header {
   opacity: 0;
-  transform: translate(-50%, -100%); 
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate(-50%, -100%);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-content-swap-enter-active,
