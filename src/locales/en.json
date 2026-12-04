@@ -52,6 +52,14 @@
         "rights": "© 2025 Whiskline Studio. All rights reserved.",
         "madeBy": "Made by"
     },
+    "mascot": {
+        "projects": "Take a look!",
+        "labs": "Experiments!",
+        "contact": "Talk to me!",
+        "sent": "Sent! We'll reply soon 💚",
+        "click": "Meow!",
+        "hide": "Hide mascot"
+    },
     "notFound": {
         "title": "Page Not Found",
         "description": "Oops! It seems you got lost in digital space. The page you are looking for has been moved, deleted, or never existed.",

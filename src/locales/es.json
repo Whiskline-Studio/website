@@ -52,6 +52,14 @@
         "rights": "© 2025 Whiskline Studio. Todos los derechos reservados.",
         "madeBy": "Hecho por"
     },
+    "mascot": {
+        "projects": "¡Echa un vistazo!",
+        "labs": "¡Experimentos!",
+        "contact": "¡Habla conmigo!",
+        "sent": "¡Enviado! Respondemos pronto 💚",
+        "click": "¡Miau!",
+        "hide": "Ocultar mascota"
+    },
     "notFound": {
         "title": "Página no encontrada",
         "description": "¡Ups! Parece que te has perdido en el espacio digital. La página que buscas ha sido movida, eliminada o nunca existió.",

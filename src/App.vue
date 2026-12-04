@@ -8,6 +8,7 @@ import LanguageModal from './components/LanguageModal.vue';
 import { useTranslations } from './composables/useTranslations';
 import WhisklineCLI from './components/WhisklineCLI.vue';
 import CustomCursor from './components/CustomCursor.vue';
+import MascotGuide from './components/MascotGuide.vue';
 
 const isLoading = ref(true);
 const showLanguageModal = ref(false);
@@ -52,5 +53,6 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
       <RouterView :key="route.path" />
     </main>
     <FooterMain />
+    <MascotGuide />
   </div>
 </template>

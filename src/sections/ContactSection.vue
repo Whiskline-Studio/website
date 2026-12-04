@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+import { celebrateMascot } from '../composables/useMascot';
 import { useTranslations } from "../composables/useTranslations";
 import { useContactForm } from '../composables/useContactForm';
 import FullScreenLoader from '../components/FullScreenLoader.vue';
@@ -8,6 +9,8 @@ import GridScanBackground from '../components/anims/GridScanBackground.vue';
 const { t } = useTranslations();
 
 const { name, email, message, status, sending, handleSubmit } = useContactForm();
+
+watch(() => status.value.type, (v) => { if (v === 'success') celebrateMascot(); });
 
 type ContactReason = 'project' | 'bug';
 const contactReason = ref<ContactReason>('project');
@@ -82,7 +85,7 @@ const setContactReason = (reason: ContactReason) => {
                 </div>
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
-                    <button type="submit" :disabled="sending"
+                    <button type="submit" data-mascot-target :disabled="sending"
                         class="group rounded-xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
                         <div
                             class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">

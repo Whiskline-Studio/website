@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useTranslations } from "../composables/useTranslations";
 const { t } = useTranslations();
+import MascotCat from '../components/MascotCat.vue';
 import AuroraBackground from '../components/anims/AuroraBackground.vue';
 </script>
 
@@ -9,6 +10,7 @@ import AuroraBackground from '../components/anims/AuroraBackground.vue';
         <AuroraBackground/>
 
         <div class="content-container">
+            <MascotCat mood="lost" class="w-40 md:w-52 mb-2" />
             <div class="flex items-center gap-3 mb-4 opacity-50 font-mono text-[10px] tracking-[0.5em] text-[#43cb9c]">
                 <span>ERROR_CODE // 404</span>
                 <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
@@ -51,7 +53,7 @@ import AuroraBackground from '../components/anims/AuroraBackground.vue';
     justify-content: center;
     min-height: 100vh;
     text-align: center;
-    padding: 2rem;
+    padding: 8rem 2rem 2rem;
     background-color: #050505;
     color: #fff;
     overflow: hidden;
