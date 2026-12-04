@@ -1,48 +1,115 @@
-# 🛸 Whiskline Studio
+<div align="center">
 
-> Estrutura: `frontend/` (site Vue + Vite) e `backend/` (API). Para rodar o site: `cd frontend && npm install && npm run dev`.
+<img src="brand-kit/01-press-kit/logos/logo-horizontal.png" alt="Whiskline Studio" width="360" />
 
-> **Onde o Design encontra o Código.**
+# Whiskline Studio
+
+**Onde o Design encontra o Código.**
+
+![Vue](https://img.shields.io/badge/Vue_3-42b883?logo=vuedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646cff?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-06b6d4?logo=tailwindcss&logoColor=white)
+
+</div>
+
+---
+
+## 👀 Preview
+
+<p align="center">
+  <img src="brand-kit/01-press-kit/capturas-de-tela/01-home-desktop.png" alt="Home" width="100%" />
+</p>
+
+| Sobre | Portfólio |
+| :---: | :---: |
+| <img src="brand-kit/01-press-kit/capturas-de-tela/02-sobre-desktop.png" alt="Sobre" /> | <img src="brand-kit/01-press-kit/capturas-de-tela/03-portfolio-desktop.png" alt="Portfólio" /> |
+
+| Labs | Contato |
+| :---: | :---: |
+| <img src="brand-kit/01-press-kit/capturas-de-tela/04-labs-desktop.png" alt="Labs" /> | <img src="brand-kit/01-press-kit/capturas-de-tela/05-contato-desktop.png" alt="Contato" /> |
+
+<p align="center">
+  <img src="brand-kit/01-press-kit/capturas-de-tela/06-home-mobile.png" alt="Home mobile" width="260" />
+  &nbsp;&nbsp;
+  <img src="brand-kit/01-press-kit/capturas-de-tela/07-portfolio-mobile.png" alt="Portfólio mobile" width="260" />
+</p>
+
+---
+
+## 🚀 Como rodar
+
+Requer [Node.js](https://nodejs.org) 18+.
+
+```bash
+git clone https://github.com/Whiskline-Studio/website.git
+cd website/frontend
+npm install
+npm run dev
+```
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção em `frontend/dist` |
+| `npm run preview` | Serve o build localmente |
+| `npm run deploy` | Build e publicação na branch `gh-pages` |
+
+> O `backend/` ainda está em definição e não é necessário para rodar o site.
+
+---
 
 ## 🛠️ Stack
 
-Para sustentar uma interface com alta carga visual e interatividade em tempo real, utilizamos o que há de mais moderno no ecossistema Web:
-
-* **Vue.js 3 (Composition API):** A base do projeto, escolhida pela sua reatividade eficiente e arquitetura modular que permite a sincronização de múltiplos estados visuais simultaneamente.
-* **TypeScript:** Garantindo a integridade dos dados e uma manutenção escalável através de tipagem estrita em todo o fluxo de desenvolvimento.
-* **Tailwind CSS:** Implementação de um sistema de design *utility-first*, permitindo efeitos de *Glassmorphism*, filtros de camada e layouts responsivos complexos com baixo peso de CSS.
-* **Canvas & JavaScript Avançado:** Utilizados para processar efeitos visuais de fundo e animações de partículas sem comprometer a thread principal de renderização do navegador.
+- **Vue 3 (Composition API):** reatividade eficiente e arquitetura modular para sincronizar vários estados visuais ao mesmo tempo.
+- **TypeScript:** tipagem estrita para manter o código seguro e escalável.
+- **Vite:** dev server rápido e build enxuto.
+- **Tailwind CSS:** design system *utility-first*, com glassmorphism e layouts responsivos de baixo peso.
+- **Pinia + Vue Router:** estado global e navegação com transições entre páginas.
+- **Canvas & JavaScript:** efeitos de fundo e partículas sem sobrecarregar a thread principal.
 
 ---
 
-## ✨ Destaques do Projeto
+## ✨ Destaques
 
 ### 🎨 Design System
+Paleta "Carbono" e "Neo-Mint", pensada para legibilidade e contraste em baixa luminosidade, com visual de interface tecnológica.
 
-O site utiliza uma paleta de cores baseada em tons de "Carbono" e "Neo-Mint", focada em legibilidade e contraste sob condições de baixa luminosidade, remetendo a interfaces de alto nível tecnológico.
+### 🌍 Multilíngue
+Site disponível em **português, inglês e espanhol**.
 
-### ⚡ Performance & Reatividade
+### ⚡ Performance
+- Carregamento assíncrono de componentes.
+- Manipulação direta do DOM só quando necessário (via refs do Vue).
+- Animações pausadas durante as transições de página.
 
-Apesar dos efeitos visuais avançados, o site mantém uma pontuação alta de performance através de:
-
-* Carregamento assíncrono de componentes.
-* Manipulação direta do DOM apenas quando estritamente necessário (via refs do Vue).
-* Otimização de rotas para garantir transições instantâneas entre as seções.
-
-### 🕵️ Interatividade Oculta
-
-Além da navegação visual, o site conta com uma camada de interação por comandos, permitindo que usuários avançados explorem os "Labs" do estúdio de uma forma alternativa e técnica.
+### 🕵️ Interatividade oculta
+Além da navegação visual, há uma camada de interação por comandos que permite explorar os "Labs" do estúdio de forma alternativa e técnica. Descubra como acessá-la. 😉
 
 ---
 
-## 📂 Organização do Repositório
+## 📂 Organização do repositório
 
 ```text
-├── src/
-│   ├── components/    # Componentes modulares e reutilizáveis
-│   ├── views/         # Páginas principais (Home, Projetos, Sobre)
-│   ├── styles/        # Configurações de tema e animações globais
-│   ├── router/        # Gestão de navegação inteligente
-│   └── services/      # Lógica de integração com APIs externas
-
+├── frontend/              # Site (Vue 3 + Vite + Tailwind)
+│   └── src/
+│       ├── components/    # Componentes modulares e reutilizáveis
+│       ├── sections/      # Seções das páginas (Hero, Sobre, Projetos...)
+│       ├── views/         # Páginas principais
+│       ├── composables/   # Lógica reutilizável
+│       ├── locales/       # Traduções (pt, en, es)
+│       ├── styles/        # Tema e animações globais
+│       └── router/        # Navegação
+├── backend/               # API/servidor (em definição)
+└── brand-kit/             # Material de marca
 ```
+
+---
+
+## 🤝 Contribuindo
+
+Os commits seguem o padrão `feat:`, `fix:`, `chore:` e `fixture:` (detalhes no [CLAUDE.md](CLAUDE.md)).
+
+---
+
+<p align="center">Feito com 💚 pela <strong>Whiskline Studio</strong></p>
