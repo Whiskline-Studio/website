@@ -33,3 +33,9 @@ html {
 
 /* durante a cobertura da transicao, congela as animacoes da pagina para liberar a GPU */
 html.pt-cover main *, html.pt-cover main *::before, html.pt-cover main *::after { animation-play-state: paused !important; }
+
+/* cursor da marca substitui o do sistema em telas com mouse (campos de texto mantem o cursor de texto) */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    *, *::before, *::after { cursor: none !important; }
+    input, textarea, [contenteditable="true"] { cursor: text !important; }
+}

@@ -3,6 +3,7 @@
         "loading": "Loading..."
     },
     "nav": {
+        "backToTop": "Back to top",
         "home": "Home",
         "back": "Return",
         "about": "About",

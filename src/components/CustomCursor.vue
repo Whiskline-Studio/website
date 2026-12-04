@@ -1,57 +1,85 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 
-const x = ref(0);
-const y = ref(0);
-const isPointer = ref(false);
+// cursor da marca: ponto menta + anel de vidro que segue suavemente; vira a estrelinha da logo sobre links
+const dot = ref<HTMLElement | null>(null);
+const ring = ref<HTMLElement | null>(null);
+const hover = ref(false);
+const text = ref(false);
+const down = ref(false);
+const visible = ref(false);
 
-const moveCursor = (e: MouseEvent) => {
-  x.value = e.clientX;
-  y.value = e.clientY;
-  const target = e.target as HTMLElement;
-  isPointer.value = window.getComputedStyle(target).cursor === 'pointer';
+let mx = 0, my = 0, rx = 0, ry = 0, raf = 0;
+
+const onMove = (e: MouseEvent) => {
+    mx = e.clientX; my = e.clientY;
+    if (!visible.value) { visible.value = true; rx = mx; ry = my; }
+    const el = e.target as HTMLElement | null;
+    if (!el) return;
+    text.value = !!el.closest('input, textarea, [contenteditable="true"]');
+    hover.value = !text.value && !!el.closest('a, button, [role="button"], summary, label, select, .cursor-pointer');
+    if (dot.value) dot.value.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
 };
 
-onMounted(() => window.addEventListener('mousemove', moveCursor));
-onUnmounted(() => window.removeEventListener('mousemove', moveCursor));
+const tick = () => {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    if (ring.value) ring.value.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    raf = requestAnimationFrame(tick);
+};
+
+const onDown = () => (down.value = true);
+const onUp = () => (down.value = false);
+const onLeave = () => (visible.value = false);
+
+onMounted(() => {
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
+    document.documentElement.addEventListener('mouseleave', onLeave);
+    raf = requestAnimationFrame(tick);
+});
+onUnmounted(() => {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mousedown', onDown);
+    window.removeEventListener('mouseup', onUp);
+    document.documentElement.removeEventListener('mouseleave', onLeave);
+    cancelAnimationFrame(raf);
+});
 </script>
 
 <template>
-  <div class="custom-cursor hidden lg:block"
-       :class="{ 'is-active': isPointer }"
-       :style="{ transform: `translate3d(${x}px, ${y}px, 0)` }">
-    <div class="cursor-crosshair"></div>
-  </div>
+    <div class="cursor-root hidden lg:block" :class="{ visible, hover, text, down }" aria-hidden="true">
+        <div ref="ring" class="pos"><div class="c-ring"></div></div>
+        <div ref="dot" class="pos">
+            <div class="dot"></div>
+            <svg class="star" viewBox="0 0 40 40"><path d="M20 2Q22 17 38 20Q22 23 20 38Q18 23 2 20Q18 17 20 2Z" fill="#fff" /></svg>
+        </div>
+    </div>
 </template>
 
 <style scoped>
-.custom-cursor {
-  position: fixed;
-  top: -10px;
-  left: -10px;
-  width: 20px;
-  height: 20px;
-  border: 1px solid rgba(67, 203, 156, 0.5);
-  pointer-events: none;
-  z-index: 99999;
-  transition: width 0.3s, height 0.3s, background 0.3s;
+.cursor-root { opacity: 0; transition: opacity .25s; pointer-events: none; }
+.cursor-root.visible { opacity: 1; }
+.cursor-root.text { opacity: 0; }
+.pos { position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none; will-change: transform; }
+
+.dot, .star { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px rgba(67, 203, 156, .8); }
+.star { width: 22px; height: 22px; opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-45deg); filter: drop-shadow(0 0 6px rgba(67, 203, 156, .9)); }
+
+.c-ring {
+    position: absolute; left: 0; top: 0; width: 34px; height: 34px; transform: translate(-50%, -50%);
+    border-radius: 50%; border: 1.5px solid rgba(67, 203, 156, .55);
+    background: rgba(255, 255, 255, .03); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    transition: width .35s cubic-bezier(.34, 1.4, .64, 1), height .35s cubic-bezier(.34, 1.4, .64, 1), background .3s, border-color .3s;
 }
 
-.cursor-crosshair {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  background: #43cb9c;
-  transform: translate(-50%, -50%);
-}
+.hover .c-ring { width: 56px; height: 56px; background: rgba(67, 203, 156, .16); border-color: rgba(67, 203, 156, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hover .dot { transform: translate(-50%, -50%) scale(0); }
+.hover .star { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+.down .c-ring { width: 24px; height: 24px; background: rgba(67, 203, 156, .3); }
+.down.hover .c-ring { width: 44px; height: 44px; }
 
-.is-active {
-  width: 40px;
-  height: 40px;
-  background: rgba(67, 203, 156, 0.1);
-  border-color: #43cb9c;
-  mix-blend-mode: difference;
-}
+@media (prefers-reduced-motion: reduce) { .c-ring, .dot, .star { transition: none; } }
 </style>
