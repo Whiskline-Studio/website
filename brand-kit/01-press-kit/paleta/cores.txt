@@ -1,0 +1,11 @@
+WHISKLINE STUDIO - PALETA
+
+Menta            #43CB9C   rgb(67, 203, 156)    cor principal da marca
+Menta clara      #6AE5BB   rgb(106, 229, 187)   destaques e gradientes
+Menta escura     #36A880   rgb(54, 168, 128)    sombras e gradientes
+Verde profundo   #1A4D3B   rgb(26, 77, 59)      detalhes escuros e piscadinha
+Ink              #07110D   rgb(7, 17, 13)       fundo principal escuro
+Ink 2            #0D1B15   rgb(13, 27, 21)      cards e superficies escuras
+Off-white        #E8FBF4   rgb(232, 251, 244)   textos sobre fundo escuro
+
+Tipografia: Montserrat (titulos e textos) + lettering manuscrito "Whiskline" (arquivos em /logos).
