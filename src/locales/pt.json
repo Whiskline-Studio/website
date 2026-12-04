@@ -52,6 +52,15 @@
         "rights": "© 2025 Whiskline Studio. Todos os direitos reservados.",
         "madeBy": "Feito por"
     },
+    "game": {
+        "play": "Pegar o laser",
+        "score": "Pontos",
+        "best": "Recorde",
+        "points": "pontos",
+        "record": "Novo recorde!",
+        "again": "Jogar de novo",
+        "hint": "Clique no ponto vermelho antes que ele fuja"
+    },
     "mascot": {
         "projects": "Dá uma olhada!",
         "labs": "Experimentos!",

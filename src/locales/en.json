@@ -52,6 +52,15 @@
         "rights": "© 2025 Whiskline Studio. All rights reserved.",
         "madeBy": "Made by"
     },
+    "game": {
+        "play": "Catch the laser",
+        "score": "Score",
+        "best": "Best",
+        "points": "points",
+        "record": "New record!",
+        "again": "Play again",
+        "hint": "Click the red dot before it escapes"
+    },
     "mascot": {
         "projects": "Take a look!",
         "labs": "Experiments!",

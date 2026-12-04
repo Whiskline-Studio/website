@@ -52,6 +52,15 @@
         "rights": "© 2025 Whiskline Studio. Todos los derechos reservados.",
         "madeBy": "Hecho por"
     },
+    "game": {
+        "play": "Atrapa el láser",
+        "score": "Puntos",
+        "best": "Récord",
+        "points": "puntos",
+        "record": "¡Nuevo récord!",
+        "again": "Jugar de nuevo",
+        "hint": "Haz clic en el punto rojo antes de que escape"
+    },
     "mascot": {
         "projects": "¡Echa un vistazo!",
         "labs": "¡Experimentos!",

@@ -8,6 +8,7 @@ import LanguageModal from './components/LanguageModal.vue';
 import { useTranslations } from './composables/useTranslations';
 import WhisklineCLI from './components/WhisklineCLI.vue';
 import CustomCursor from './components/CustomCursor.vue';
+import PageTransition from './components/PageTransition.vue';
 import MascotGuide from './components/MascotGuide.vue';
 
 const isLoading = ref(true);
@@ -41,6 +42,7 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
   
     <WhisklineCLI />
     <CustomCursor />
+    <PageTransition />
   <LanguageModal
   v-if="showLanguageModal"
   @selectLanguage="handleLanguageSelect"

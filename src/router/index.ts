@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router';
+import { createRouter, createWebHistory, RouteRecordRaw, START_LOCATION } from 'vue-router';
+import { coverScreen, revealScreen } from '../composables/usePageTransition';
 import NotFoundView from '../views/NotFoundView.vue';
 import HomeView from '../views/HomeView.vue';
 import ProjectDetailView from '../views/ProjectDetailView.vue';
@@ -37,6 +38,13 @@ const router = createRouter({
         return { top: 0, behavior: 'smooth' };
     },
 });
+
+router.beforeEach(async (to, from) => {
+    if (from === START_LOCATION || to.path === from.path) return;
+    await coverScreen();
+});
+router.afterEach(() => revealScreen());
+router.onError(() => revealScreen());
 
 router.isReady().then(() => {
     const redirectPath = sessionStorage.getItem('redirectPath');
