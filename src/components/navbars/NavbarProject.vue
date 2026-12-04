@@ -44,7 +44,7 @@ const { currentProject, t, currentLocale } = useNavbar();
         <router-link :to="{ name: 'home' }" class="flex-shrink-0 group relative">
             <div class="absolute inset-0 bg-[#43cb9c]/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity">
             </div>
-            <img src="@/assets/WHISKLINE_icon.png" alt="Whiskline"
+            <img src="@/assets/brand/mark.svg" alt="Whiskline"
                 class="relative z-10 w-8 h-8 object-contain opacity-40 group-hover:opacity-100 transition-all" />
         </router-link>
     </div>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 150 760 760">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="227" y1="790" x2="420" y2="262"><stop offset="0" stop-color="#6AE5BB"/><stop offset="1" stop-color="#36B58A"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA57F"/><stop offset="1" stop-color="#4CCFA2"/></linearGradient>
+<radialGradient id="w" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#43CB9C" stop-opacity=".55"/><stop offset=".55" stop-color="#43CB9C" stop-opacity=".18"/><stop offset="1" stop-color="#43CB9C" stop-opacity="0"/></radialGradient>
+<filter id="s" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1A4D3B" flood-opacity=".16"/></filter>
+<clipPath id="c"><path id="h" d="M330 392C288 346 222 300 176 282Q138 268 116 304C98 348 94 424 108 496C96 540 90 600 110 660C135 740 230 790 370 790C510 790 605 740 630 660C645 610 640 560 620 518C632 462 646 396 628 344Q612 298 572 302L558 306L565 338L536 322C510 334 470 365 430 398Q380 394 330 392Z"/></clipPath>
+<mask id="m" maskUnits="userSpaceOnUse" x="-80" y="90" width="900" height="860"><rect x="-80" y="90" width="900" height="860" fill="#000"/><use href="#h" fill="#fff" stroke="#fff" stroke-width="136" stroke-linejoin="round"/><use href="#h" fill="#000" stroke="#000" stroke-width="56" stroke-linejoin="round"/></mask>
+<mask id="m2" maskUnits="userSpaceOnUse" x="-80" y="90" width="900" height="860"><rect x="-80" y="90" width="900" height="860" fill="#000"/><use href="#h" fill="#fff" stroke="#fff" stroke-width="88" stroke-linejoin="round"/><use href="#h" fill="#000" stroke="#000" stroke-width="56" stroke-linejoin="round"/></mask>
+<clipPath id="k"><path d="M370 560L104 752V960H636V752Z"/></clipPath>
+<filter id="r" filterUnits="userSpaceOnUse" x="-80" y="90" width="900" height="860"><feGaussianBlur stdDeviation="7"/><feComponentTransfer><feFuncA type="linear" slope="14" intercept="-6.5"/></feComponentTransfer></filter>
+</defs>
+<rect x="-5" y="150" width="760" height="760" rx="170" fill="#07110D"/>
+<g transform="rotate(8 370 560)">
+<use href="#h" filter="url(#s)" fill="url(#g)"/>
+<g fill="#C9F5E4" opacity=".85"><path d="M146 456C136 410 134 365 150 330Q160 316 172 326C195 345 215 370 222 392C190 410 165 432 146 456Z"/><path d="M532 410C550 388 575 366 596 364Q608 366 606 385C606 420 600 450 596 475C575 458 552 435 532 410Z"/></g>
+<g fill="#fff"><ellipse cx="235" cy="598" rx="92" ry="108"/></g>
+<g fill="url(#p)"><ellipse cx="267" cy="602" rx="41" ry="64"/></g>
+<path d="M408 618Q497 516 586 618Q497 570 408 618Z" fill="#1A4D3B" stroke="#1A4D3B" stroke-width="10" stroke-linejoin="round"/>
+<g stroke="#2FA57F" stroke-width="15" stroke-linecap="round" opacity=".85" fill="none"><path d="M380 414V466M338 424L326 458M422 424L434 458"/></g>
+</g>
+</svg>
