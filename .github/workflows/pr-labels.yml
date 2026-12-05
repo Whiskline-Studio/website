@@ -1,0 +1,44 @@
+name: PR - labels automáticas
+
+# Label de área pelas pastas alteradas e label de tipo pelo prefixo do título
+# (padrão de commits do projeto: feat / fix / chore / fixture).
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Aplica labels
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          LABELS=()
+
+          FILES=$(gh pr view "$PR_NUMBER" --json files --jq '.files[].path')
+          grep -q '^frontend/' <<<"$FILES" && LABELS+=("area:frontend")
+          grep -q '^backend/'  <<<"$FILES" && LABELS+=("area:backend")
+
+          case "$PR_TITLE" in
+            feat:*|feat\ *)       LABELS+=("enhancement") ;;
+            fix:*|fix\ *)         LABELS+=("bug") ;;
+            chore:*|chore\ *)     LABELS+=("chore") ;;
+            fixture:*|fixture\ *) LABELS+=("fixture") ;;
+          esac
+
+          # Garante que as labels de tipo existam
+          gh label create chore   --color "CFD3D7" --description "Manutenção e configuração" 2>/dev/null || true
+          gh label create fixture --color "FBCA04" --description "Dados de exemplo, mocks e seeds" 2>/dev/null || true
+
+          for L in "${LABELS[@]}"; do
+            gh pr edit "$PR_NUMBER" --add-label "$L"
+          done

@@ -1,0 +1,32 @@
+name: Project - status do PR
+
+# PR aberto/pronto para revisão -> "In review"
+# PR em rascunho               -> "In progress"
+# PR mergeado                  -> "Deployed"
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review, converted_to_draft, closed]
+
+jobs:
+  set-status:
+    # PR fechado sem merge não muda nada
+    if: github.event.action != 'closed' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Atualiza Status no Project
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: Whiskline-Studio
+          PROJECT_NUMBER: 2
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
+          MERGED: ${{ github.event.pull_request.merged }}
+        run: |
+          if [ "$MERGED" = "true" ]; then STATUS="Deployed"
+          elif [ "$IS_DRAFT" = "true" ]; then STATUS="In progress"
+          else STATUS="In review"; fi
+          bash .github/scripts/project-set-status.sh "$PR_URL" "$STATUS"
