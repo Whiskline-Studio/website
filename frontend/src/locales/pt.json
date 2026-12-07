@@ -151,9 +151,20 @@
             "library": "Biblioteca",
             "explore": "Explorar",
             "latest": "Últimas novidades",
-            "latestEmpty": "Os patch notes mais recentes aparecem aqui assim que forem publicados.",
+            "latestError": "Não foi possível carregar as novidades.",
+            "retry": "Tentar de novo",
+            "latestEmpty": "Nenhuma novidade publicada ainda.",
             "guide": "Guia",
             "project": "Ver projeto"
+        },
+        "status": {
+            "released": "Lançado",
+            "in_test": "Em testes",
+            "in_dev": "Em desenvolvimento"
+        },
+        "log": {
+            "showChanges": "Ver mudanças",
+            "hideChanges": "Ocultar mudanças"
         },
         "live": "No ar",
         "soon": "Em breve",

@@ -7,9 +7,13 @@ import GlowBackground from '../components/anims/GlowBackground.vue';
 import CommunityHubCard from '../components/CommunityHubCard.vue';
 import CommunityFeatured from '../components/CommunityFeatured.vue';
 import CommunityLibraryCard from '../components/CommunityLibraryCard.vue';
+import DevLogCard from '../components/DevLogCard.vue';
+import { useCommunityManifest } from '../composables/useCommunityManifest';
 
 const { t } = useTranslations();
 const projectStore = useProjectStore();
+const { logs, loading, error, reload } = useCommunityManifest();
+const latestLogs = computed(() => logs.value.slice(0, 3));
 
 // Une cada entrada do Community ao projeto correspondente (ignora ids inexistentes)
 const entries = computed(() =>
@@ -67,10 +71,26 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
                     </div>
                 </section>
 
-                <!-- últimas novidades: preenchido quando o feed (#3) existir -->
+                <!-- últimas novidades (feed completo na página de novidades, issue #3) -->
                 <section>
                     <h2 class="section-title">{{ t('community.hub.latest') }}</h2>
-                    <div class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-8 py-10 text-center text-gray-400">
+
+                    <div v-if="loading && !latestLogs.length" class="space-y-6" aria-busy="true">
+                        <div v-for="n in 2" :key="n" class="h-40 rounded-2xl border border-white/10 bg-white/[0.03] animate-pulse"></div>
+                    </div>
+
+                    <div v-else-if="error" class="rounded-2xl border border-white/15 bg-white/[0.03] px-8 py-10 text-center">
+                        <p class="text-gray-300 mb-5">{{ t('community.hub.latestError') }}</p>
+                        <button type="button" class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-[#43cb9c]/50 hover:text-[#43cb9c] transition-colors" @click="reload()">
+                            {{ t('community.hub.retry') }}
+                        </button>
+                    </div>
+
+                    <div v-else-if="latestLogs.length" class="space-y-6">
+                        <DevLogCard v-for="log in latestLogs" :key="log.id" :log="log" />
+                    </div>
+
+                    <div v-else class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-8 py-10 text-center text-gray-400">
                         {{ t('community.hub.latestEmpty') }}
                     </div>
                 </section>

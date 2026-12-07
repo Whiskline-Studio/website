@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07",
+  "projects": [
+    {
+      "id": "tales-of-bloomrise"
+    },
+    {
+      "id": "receyta"
+    }
+  ],
+  "logs": [
+    {
+      "id": "tales-of-bloomrise-2026-11-08",
+      "projectId": "tales-of-bloomrise",
+      "date": "2026-11-08",
+      "status": "released",
+      "pt": {
+        "title": "Pós-Floração",
+        "summary": "Co-op online pela Steam (Remote Play Together) e uma boa poda no controle e na interface do inventário.",
+        "changes": [
+          "Co-op online · Convide um amigo pelo Remote Play Together e ele entra sozinho como Jogador 2, com aviso do nome dele. Quando ele sai, o Jogador 2 sai junto.",
+          "Co-op online · O co-op é para 2 pessoas: se um segundo convidado entrar, o controle dele é ignorado e você recebe um aviso para removê-lo pelo overlay da Steam.",
+          "Co-op online · Os textos agora deixam claro que o Jogador 2 joga sempre no controle.",
+          "Co-op online · Item de teleporte: os dois jogadores fazem a animação e a Plantinha chega ao lado da Rayy. Antes ela sumia e o co-op quebrava.",
+          "Co-op online · Ao abrir o inventário do Jogador 2, os ícones e dicas mostram controle.",
+          "Controle e interface · Reorganizar o inventário pelo controle: RB pega e solta o item, A seleciona, B cancela. Dá para levar um item até um slot vazio.",
+          "Controle e interface · Segure L3 para mover metade da pilha e R3 para mover uma unidade.",
+          "Controle e interface · Novo atalho de usar o item selecionado: X no controle e R no teclado.",
+          "Controle e interface · Largar o item selecionado com o Y agora funciona também para o Jogador 2.",
+          "Controle e interface · O slot de destino continua selecionado depois de mover o item.",
+          "Controle e interface · Novo botão do Wiki no menu de pausa, que abre no idioma do jogo.",
+          "Correção · Corrigida a navegação do inventário do Jogador 2.",
+          "Correção · A tecla F pegava itens sem querer no teclado."
+        ]
+      },
+      "en": {
+        "title": "Post-Bloom",
+        "summary": "Online co-op through Steam (Remote Play Together) and a good pruning of controller support and the inventory UI.",
+        "changes": [
+          "Online co-op · Invite a friend through Remote Play Together and they join on their own as Player 2, with a notice showing their name. When they leave, Player 2 leaves too.",
+          "Online co-op · Co-op is for 2 players: if a second guest joins, their controller is ignored and you get a notice to remove them through the Steam overlay.",
+          "Online co-op · The texts now make it clear that Player 2 always plays on a controller.",
+          "Online co-op · Teleport item: both players play the animation and the Sprout arrives next to Rayy. Before, it vanished and co-op broke.",
+          "Online co-op · When Player 2 opens the inventory, icons and hints show controller prompts.",
+          "Controller and UI · Rearrange the inventory with the controller: RB picks up and drops the item, A selects, B cancels. You can carry an item to an empty slot.",
+          "Controller and UI · Hold L3 to move half the stack and R3 to move a single unit.",
+          "Controller and UI · New shortcut to use the selected item: X on the controller and R on the keyboard.",
+          "Controller and UI · Dropping the selected item with Y now works for Player 2 as well.",
+          "Controller and UI · The destination slot stays selected after moving an item.",
+          "Controller and UI · New Wiki button in the pause menu, which opens in the game's language.",
+          "Fix · Fixed Player 2's inventory navigation.",
+          "Fix · The F key picked up items by accident on the keyboard."
+        ]
+      },
+      "es": {
+        "title": "Posfloración",
+        "summary": "Co-op online por Steam (Remote Play Together) y una buena poda en el control con mando y la interfaz del inventario.",
+        "changes": [
+          "Co-op online · Invita a un amigo con Remote Play Together y entra solo como Jugador 2, con un aviso de su nombre. Cuando se va, el Jugador 2 se va con él.",
+          "Co-op online · El co-op es para 2 personas: si entra un segundo invitado, su mando se ignora y recibes un aviso para quitarlo desde el overlay de Steam.",
+          "Co-op online · Los textos ahora dejan claro que el Jugador 2 siempre juega con mando.",
+          "Co-op online · Objeto de teletransporte: los dos jugadores hacen la animación y la Plantita llega junto a Rayy. Antes desaparecía y el co-op se rompía.",
+          "Co-op online · Al abrir el inventario del Jugador 2, los iconos y consejos muestran el mando.",
+          "Mando e interfaz · Reorganiza el inventario con el mando: RB toma y suelta el objeto, A selecciona, B cancela. Puedes llevar un objeto a una casilla vacía.",
+          "Mando e interfaz · Mantén L3 para mover la mitad de la pila y R3 para mover una unidad.",
+          "Mando e interfaz · Nuevo atajo para usar el objeto seleccionado: X en el mando y R en el teclado.",
+          "Mando e interfaz · Soltar el objeto seleccionado con Y ahora también funciona para el Jugador 2.",
+          "Mando e interfaz · La casilla de destino sigue seleccionada después de mover el objeto.",
+          "Mando e interfaz · Nuevo botón de la Wiki en el menú de pausa, que se abre en el idioma del juego.",
+          "Corrección · Corregida la navegación del inventario del Jugador 2.",
+          "Corrección · La tecla F recogía objetos sin querer en el teclado."
+        ]
+      }
+    },
+    {
+      "id": "tales-of-bloomrise-2026-11-05",
+      "projectId": "tales-of-bloomrise",
+      "version": "1.0.6.0",
+      "date": "2026-11-05",
+      "status": "released",
+      "pt": {
+        "title": "Mais Um Florescer",
+        "summary": "Atualização surpresa: cachorro adotável, sistema de amizades com 10 corações por morador e co-op local com a Sprout Rayy.",
+        "changes": [
+          "Cachorro · Adoção: encontre o cachorro, construa uma casinha (em diferentes cores) e dê um nome a ele.",
+          "Cachorro · Companheiro fiel: te segue, passeia por perto, tira sonecas quando você para e dorme na casinha à noite.",
+          "Cachorro · Busca itens: pega os itens que caírem por perto e traz até você.",
+          "Cachorro · Cava tesouros: de vez em quando cava o chão e pode achar surpresas.",
+          "Cachorro · Osso: deixa o cachorro feliz. Cachorro feliz cava e busca itens!",
+          "Amizades · 10 corações por morador: converse 1x por dia e dê presentes para aumentar a amizade.",
+          "Amizades · Presentes: cada morador tem gostos próprios (amado, gostado, neutro, desgostado). Máx. 1 presente por morador por dia.",
+          "Amizades · Aba de Amizades: abra pelo inventário para ver corações, gostos e recompensas.",
+          "Amizades · Recompensas: descontos em lojas, mais ouro e XP em missões, bônus permanentes de vida e stamina e cartas com presentes no correio.",
+          "Co-op local · O jogador 2 controla a Sprout Rayy, uma plantinha companheira.",
+          "Co-op local · Para entrar: botão no menu de pausa, tecla J ou SELECT + START no controle. Repita para sair.",
+          "Co-op local · Câmera compartilhada e inventário/barra de itens separados para cada jogador.",
+          "Co-op local · Amizades compartilhadas entre os dois."
+        ]
+      },
+      "en": {
+        "title": "One More Bloom",
+        "summary": "Surprise update: an adoptable dog, a friendship system with 10 hearts per villager and local co-op with Sprout Rayy.",
+        "changes": [
+          "Dog · Adoption: find the dog, build a doghouse (in different colors) and give it a name.",
+          "Dog · Loyal companion: follows you, wanders nearby, naps when you stop and sleeps in the doghouse at night.",
+          "Dog · Fetch: picks up items that drop nearby and brings them to you.",
+          "Dog · Treasure digging: now and then it digs in the ground and might find surprises.",
+          "Dog · Bone: makes the dog happy. A happy dog digs and fetches items!",
+          "Friendships · 10 hearts per villager: talk once a day and give gifts to grow your friendship.",
+          "Friendships · Gifts: each villager has their own tastes (loved, liked, neutral, disliked). Max. 1 gift per villager per day.",
+          "Friendships · Friendships tab: open it from the inventory to see hearts, tastes and rewards.",
+          "Friendships · Rewards: shop discounts, extra gold and XP from quests, permanent health and stamina bonuses, and letters with gifts in the mailbox.",
+          "Local co-op · Player 2 controls Sprout Rayy, a companion sprout.",
+          "Local co-op · To join: pause menu button, the J key or SELECT + START on the controller. Repeat to leave.",
+          "Local co-op · Shared camera, with a separate inventory and item bar for each player.",
+          "Local co-op · Friendships are shared between both players."
+        ]
+      },
+      "es": {
+        "title": "Un Florecer Más",
+        "summary": "Actualización sorpresa: perro adoptable, sistema de amistades con 10 corazones por aldeano y co-op local con Sprout Rayy.",
+        "changes": [
+          "Perro · Adopción: encuentra al perro, construye una casita (en distintos colores) y ponle un nombre.",
+          "Perro · Compañero fiel: te sigue, pasea cerca, se echa una siesta cuando te detienes y duerme en la casita por la noche.",
+          "Perro · Busca objetos: recoge los objetos que caigan cerca y te los trae.",
+          "Perro · Cava tesoros: de vez en cuando cava en el suelo y puede encontrar sorpresas.",
+          "Perro · Hueso: hace feliz al perro. ¡Un perro feliz cava y busca objetos!",
+          "Amistades · 10 corazones por aldeano: conversa una vez al día y haz regalos para aumentar la amistad.",
+          "Amistades · Regalos: cada aldeano tiene sus propios gustos (amado, gustado, neutro, desagradable). Máx. 1 regalo por aldeano al día.",
+          "Amistades · Pestaña de Amistades: ábrela desde el inventario para ver corazones, gustos y recompensas.",
+          "Amistades · Recompensas: descuentos en tiendas, más oro y XP en misiones, bonificaciones permanentes de vida y stamina y cartas con regalos en el correo.",
+          "Co-op local · El jugador 2 controla a Sprout Rayy, una plantita compañera.",
+          "Co-op local · Para entrar: botón en el menú de pausa, tecla J o SELECT + START en el mando. Repite para salir.",
+          "Co-op local · Cámara compartida e inventario/barra de objetos separados para cada jugador.",
+          "Co-op local · Amistades compartidas entre los dos."
+        ]
+      }
+    },
+    {
+      "id": "receyta-2026-10-23",
+      "projectId": "receyta",
+      "date": "2026-10-23",
+      "status": "released",
+      "pt": {
+        "title": "Busca renovada e tour guiado",
+        "summary": "Busca com filtros e ordenação, aviso ao sair sem salvar, tour guiado e mais contraste e áreas de toque maiores.",
+        "changes": [
+          "Busca renovada: filtros por favoritas, tempo e tag, buscas recentes, resultados em lista e ordenação.",
+          "Aviso ao sair do formulário com alterações não salvas.",
+          "Novo tour guiado pelas abas e dicas dos gestos de deslizar e arrastar.",
+          "Botão \"Tentar de novo\" nos erros e avisos claros quando faltar internet.",
+          "Mais contraste e áreas de toque maiores.",
+          "Receyta Plus · Indicador de sincronização na tela inicial: mostra quando está sincronizando ou sem internet."
+        ]
+      },
+      "en": {
+        "title": "Revamped search and guided tour",
+        "summary": "Search with filters and sorting, a warning when leaving unsaved changes, a guided tour and more contrast with larger touch targets.",
+        "changes": [
+          "Revamped search: filters for favorites, time and tag, recent searches, list results and sorting.",
+          "Warning when leaving the form with unsaved changes.",
+          "New guided tour through the tabs and tips for the swipe and drag gestures.",
+          "\"Try again\" button on errors and clear notices when there is no internet.",
+          "More contrast and larger touch targets.",
+          "Receyta Plus · Sync indicator on the home screen: shows when it is syncing or offline."
+        ]
+      },
+      "es": {
+        "title": "Búsqueda renovada y tour guiado",
+        "summary": "Búsqueda con filtros y ordenación, aviso al salir sin guardar, tour guiado y más contraste con áreas táctiles más grandes.",
+        "changes": [
+          "Búsqueda renovada: filtros por favoritas, tiempo y etiqueta, búsquedas recientes, resultados en lista y ordenación.",
+          "Aviso al salir del formulario con cambios sin guardar.",
+          "Nuevo tour guiado por las pestañas y consejos de los gestos de deslizar y arrastrar.",
+          "Botón «Reintentar» en los errores y avisos claros cuando falta internet.",
+          "Más contraste y áreas táctiles más grandes.",
+          "Receyta Plus · Indicador de sincronización en la pantalla de inicio: muestra cuándo está sincronizando o sin internet."
+        ]
+      }
+    },
+    {
+      "id": "receyta-2026-10-22",
+      "projectId": "receyta",
+      "date": "2026-10-22",
+      "status": "released",
+      "pt": {
+        "title": "Novos avisos e conquistas",
+        "summary": "Toasts animados em formato de pílula, avisos com Desfazer, tela de conquistas e aba Conta reorganizada.",
+        "changes": [
+          "Novo estilo de avisos: toasts animados em formato de pílula que se expandem.",
+          "Mais avisos nas ações do dia a dia, com \"Desfazer\" e atalhos.",
+          "Adicionada tela de conquistas, com medalhas em bronze, prata e ouro.",
+          "Reorganizada a aba Conta: atalhos agrupados e mais compactos.",
+          "Receyta Plus · Sincronização mais confiável: o app confere tudo de tempos em tempos e recupera itens que ficaram para trás.",
+          "Receyta Plus · Na Casa, só o dono liga ou desliga o calendário e a despensa compartilhados."
+        ]
+      },
+      "en": {
+        "title": "New notices and achievements",
+        "summary": "Animated pill-shaped toasts, notices with Undo, an achievements screen and a reorganized Account tab.",
+        "changes": [
+          "New notice style: animated pill-shaped toasts that expand.",
+          "More notices for everyday actions, with \"Undo\" and shortcuts.",
+          "Added an achievements screen, with bronze, silver and gold medals.",
+          "Account tab reorganized: shortcuts grouped and more compact.",
+          "Receyta Plus · More reliable sync: the app checks everything from time to time and recovers items that were left behind.",
+          "Receyta Plus · In the Household, only the owner can turn the shared calendar and pantry on or off."
+        ]
+      },
+      "es": {
+        "title": "Nuevos avisos y logros",
+        "summary": "Toasts animados en forma de píldora, avisos con Deshacer, pantalla de logros y pestaña Cuenta reorganizada.",
+        "changes": [
+          "Nuevo estilo de avisos: toasts animados en forma de píldora que se expanden.",
+          "Más avisos en las acciones del día a día, con «Deshacer» y atajos.",
+          "Añadida pantalla de logros, con medallas de bronce, plata y oro.",
+          "Reorganizada la pestaña Cuenta: atajos agrupados y más compactos.",
+          "Receyta Plus · Sincronización más fiable: la app lo revisa todo cada cierto tiempo y recupera elementos que se quedaron atrás.",
+          "Receyta Plus · En la Casa, solo el dueño activa o desactiva el calendario y la despensa compartidos."
+        ]
+      }
+    }
+  ]
+}

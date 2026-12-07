@@ -151,9 +151,20 @@
             "library": "Library",
             "explore": "Explore",
             "latest": "Latest updates",
-            "latestEmpty": "The most recent patch notes will show up here as soon as they are published.",
+            "latestError": "We couldn't load the updates.",
+            "retry": "Try again",
+            "latestEmpty": "No updates published yet.",
             "guide": "Guide",
             "project": "View project"
+        },
+        "status": {
+            "released": "Released",
+            "in_test": "In testing",
+            "in_dev": "In development"
+        },
+        "log": {
+            "showChanges": "Show changes",
+            "hideChanges": "Hide changes"
         },
         "live": "Live",
         "soon": "Coming soon",
