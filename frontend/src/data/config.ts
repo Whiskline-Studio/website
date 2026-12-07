@@ -23,3 +23,14 @@ export const navLinks: NavLink[] = [
         ? [{ href: "community", labelKey: "nav.community", to: "/community", badgeKey: "nav.new" }]
         : []),
 ];
+
+/**
+ * Navegação interna do módulo Community (subpáginas /community/*).
+ * O Studio (/community/studio) é de uso interno e não entra na navbar pública.
+ */
+export const communityLinks: NavLink[] = [
+    { href: "hub", labelKey: "community.nav.hub", to: "/community" },
+    { href: "archives", labelKey: "community.nav.archives", to: "/community/archives" },
+    { href: "logs", labelKey: "community.nav.logs", to: "/community/logs" },
+    { href: "vault", labelKey: "community.nav.vault", to: "/community/vault" },
+];

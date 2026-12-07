@@ -131,6 +131,13 @@
         "subtitle": "Um espaço para protótipos, demos e experimentos criativos."
     },
     "community": {
+        "nav": {
+            "hub": "Hub",
+            "archives": "Guias",
+            "logs": "Logs",
+            "vault": "Vault",
+            "site": "Site"
+        },
         "status": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Bastidores, patch notes e novidades dos nossos projetos, em um só lugar.",

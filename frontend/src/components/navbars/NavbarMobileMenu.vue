@@ -1,9 +1,14 @@
 <script setup lang="ts">
 import { useNavbar } from '../../composables/useNavbar';
+import { computed } from 'vue';
 import type { NavLink } from '../../data/config';
 import GlowBackground from '../anims/GlowBackground.vue';
 
-const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
+const { isOpen, routeList, communityLinks, isCommunity, isActive, handleLinkClick, t } = useNavbar();
+
+// No módulo Community o menu lista as páginas do módulo + volta ao site
+const siteLink: NavLink = { href: 'site', labelKey: 'community.nav.site', to: '/' };
+const menuList = computed<NavLink[]>(() => (isCommunity.value ? [...communityLinks, siteLink] : routeList));
 
 const onLinkClick = (e: Event, item: NavLink) => {
   if (item.to) {
@@ -34,10 +39,10 @@ const onLinkClick = (e: Event, item: NavLink) => {
       </div>
 
       <nav class="flex flex-col justify-center h-full px-8 gap-3 relative z-10">
-        <component :is="item.to ? 'router-link' : 'a'" v-for="(item, index) in routeList" :key="item.labelKey"
+        <component :is="item.to ? 'router-link' : 'a'" v-for="(item, index) in menuList" :key="item.labelKey"
           v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
           @click="onLinkClick($event, item)" class="nav-link group"
-          :class="{ active: activeSection === item.href }" :style="{ '--i': index }">
+          :class="{ active: isActive(item) }" :style="{ '--i': index }">
           <span class="num">0{{ index + 1 }}</span>
           <span class="label">{{ t(item.labelKey) }}</span>
           <span v-if="item.badgeKey" class="badge">{{ t(item.badgeKey) }}</span>

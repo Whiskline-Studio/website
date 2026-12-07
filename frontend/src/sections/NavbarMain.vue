@@ -8,7 +8,7 @@ import NavbarCommunity from '../components/navbars/NavbarCommunity.vue';
 import NavbarAbout from '../components/navbars/NavbarAbout.vue';
 import NavbarMobileMenu from '../components/navbars/NavbarMobileMenu.vue';
 
-const { route, isScrolled, currentProject, accentColor, isOpen } = useNavbar();
+const { route, isScrolled, currentProject, accentColor, isOpen, isCommunity } = useNavbar();
 const shrunk = computed(() => isScrolled.value && route.name === 'home');
 
 watch(isOpen, (val) => {
@@ -33,7 +33,7 @@ watch(isOpen, (val) => {
         <NavbarProject v-if="currentProject" :key="currentProject.id" />
         <NavbarAbout v-else-if="route.name === 'about'" key="about-nav" />
         <NavBarLabs v-else-if="route.name === 'labs'" key="labs-nav" />
-        <NavbarCommunity v-else-if="route.name === 'community'" key="community-nav" />
+        <NavbarCommunity v-else-if="isCommunity" key="community-nav" />
         <NavbarHome v-else key="home-nav" :compact="shrunk" />
       </transition>
     </header>

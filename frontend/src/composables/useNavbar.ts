@@ -1,7 +1,7 @@
 import { computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { useScroll } from './useScroll';
-import { navLinks } from '../data/config';
+import { navLinks, communityLinks, type NavLink } from '../data/config';
 import { projects } from '../data/projects';
 import { useNavbarScroll } from './useNavbarScroll';
 import { useTranslations } from "./useTranslations";
@@ -31,6 +31,16 @@ export function useNavbar() {
         });
     };
 
+    // Qualquer rota /community/* usa a navbar e o menu próprios do módulo
+    const isCommunity = computed(() => route.path === '/community' || route.path.startsWith('/community/'));
+
+    // Item ativo: rotas por caminho (o hub só no caminho exato), âncoras pela seção visível
+    const isActive = (item: NavLink) => {
+        if (!item.to) return activeSection.value === item.href;
+        if (item.to === '/community' || item.to === '/') return route.path === item.to;
+        return route.path === item.to || route.path.startsWith(item.to + '/');
+    };
+
     const currentProject = computed(() => {
         if (route.name === 'projectDetail') {
             const projectId = String(route.params.id);
@@ -49,6 +59,9 @@ export function useNavbar() {
         t,
         route,
         routeList,
+        communityLinks,
+        isCommunity,
+        isActive,
         isOpen: isMobileMenuOpen,
         isScrolled,
         activeSection,
