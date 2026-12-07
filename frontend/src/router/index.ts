@@ -11,6 +11,7 @@ const routes: Array<RouteRecordRaw> = [
     { path: '/sobre', name: 'about', component: AboutView },
     { path: '/projeto/:id', name: 'projectDetail', component: ProjectDetailView, props: true },
     { path: '/labs', name: 'labs', component: LabsView },
+    { path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') },
     {
         path: '/:pathMatch(.*)*',
         name: 'NotFound',

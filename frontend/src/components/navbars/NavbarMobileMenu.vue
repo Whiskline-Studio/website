@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import { useNavbar } from '../../composables/useNavbar';
+import type { NavLink } from '../../data/config';
 import GlowBackground from '../anims/GlowBackground.vue';
 
 const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
+
+const onLinkClick = (e: Event, item: NavLink) => {
+  if (item.to) {
+    isOpen.value = false;
+    return;
+  }
+  e.preventDefault();
+  handleLinkClick(item.href);
+};
 </script>
 
 <template>
@@ -24,13 +34,15 @@ const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
       </div>
 
       <nav class="flex flex-col justify-center h-full px-8 gap-3 relative z-10">
-        <a v-for="(item, index) in routeList" :key="item.labelKey" :href="`#${item.href}`"
-          @click.prevent="handleLinkClick(item.href)" class="nav-link group"
+        <component :is="item.to ? 'router-link' : 'a'" v-for="(item, index) in routeList" :key="item.labelKey"
+          v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
+          @click="onLinkClick($event, item)" class="nav-link group"
           :class="{ active: activeSection === item.href }" :style="{ '--i': index }">
           <span class="num">0{{ index + 1 }}</span>
           <span class="label">{{ t(item.labelKey) }}</span>
+          <span v-if="item.badgeKey" class="badge">{{ t(item.badgeKey) }}</span>
           <span class="dot"></span>
-        </a>
+        </component>
       </nav>
 
       <div class="absolute bottom-8 left-8 right-8 flex items-center justify-between z-10 foot">
@@ -47,12 +59,13 @@ const { isOpen, routeList, handleLinkClick, t, activeSection } = useNavbar();
   clip-path: circle(150% at calc(100% - 2.2rem) 2.6rem);
 }
 .nav-link {
-  display: flex; align-items: center; gap: 1rem; padding: .5rem 1.25rem; border-radius: 1.5rem;
+  display: flex; align-items: center; gap: .75rem; padding: .5rem 1.25rem; border-radius: 1.5rem;
   color: rgba(255, 255, 255, .55); text-decoration: none; border: 1px solid transparent;
   transition: background .3s, color .3s, border-color .3s;
 }
 .nav-link .num { font-size: .75rem; font-weight: 700; color: rgba(67, 203, 156, .6); width: 1.6rem; }
-.nav-link .label { font-size: 2.6rem; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
+.nav-link .label { font-size: clamp(1.9rem, 7.5vw, 2.6rem); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
+.nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: #43cb9c; color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
 .nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px #43cb9c; opacity: 0; transition: opacity .3s; }
 .nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(14px); }
 .nav-link.active .dot { opacity: 1; }

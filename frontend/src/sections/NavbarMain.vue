@@ -4,6 +4,7 @@ import { useNavbar } from '../composables/useNavbar';
 import NavbarHome from '../components/navbars/NavbarHome.vue';
 import NavbarProject from '../components/navbars/NavbarProject.vue';
 import NavBarLabs from '../components/navbars/NavbarLabs.vue';
+import NavbarCommunity from '../components/navbars/NavbarCommunity.vue';
 import NavbarAbout from '../components/navbars/NavbarAbout.vue';
 import NavbarMobileMenu from '../components/navbars/NavbarMobileMenu.vue';
 
@@ -32,6 +33,7 @@ watch(isOpen, (val) => {
         <NavbarProject v-if="currentProject" :key="currentProject.id" />
         <NavbarAbout v-else-if="route.name === 'about'" key="about-nav" />
         <NavBarLabs v-else-if="route.name === 'labs'" key="labs-nav" />
+        <NavbarCommunity v-else-if="route.name === 'community'" key="community-nav" />
         <NavbarHome v-else key="home-nav" :compact="shrunk" />
       </transition>
     </header>
