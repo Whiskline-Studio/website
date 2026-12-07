@@ -14,7 +14,9 @@
         "about": "Sobre",
         "portfolio": "Portfólio",
         "labs": "Labs",
-        "contact": "Contato"
+        "contact": "Contato",
+        "community": "Community",
+        "new": "NOVO"
     },
     "hero": {
         "badge": "Tales of Bloomrise já disponível!",
@@ -127,5 +129,34 @@
         "title": "Whiskline Labs",
         "activeExperiments": "experimentos ativos",
         "subtitle": "Um espaço para protótipos, demos e experimentos criativos."
+    },
+    "community": {
+        "nav": {
+            "hub": "Hub",
+            "archives": "Guias",
+            "updates": "Novidades",
+            "vault": "Vault",
+            "site": "Site"
+        },
+        "status": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
+        "title": "Whiskline Community",
+        "subtitle": "Bastidores, patch notes e novidades dos nossos projetos, em um só lugar.",
+        "sections": {
+            "updates": "Patch notes e changelogs dos nossos projetos, sempre em dia.",
+            "archives": "Guias de bolso e checklists interativos, com o progresso salvo no seu navegador.",
+            "vault": "Wallpapers oficiais e um terminal para enviar bugs e sugestões."
+        },
+        "hub": {
+            "featured": "Destaque",
+            "library": "Biblioteca",
+            "explore": "Explorar",
+            "latest": "Últimas novidades",
+            "latestEmpty": "Os patch notes mais recentes aparecem aqui assim que forem publicados.",
+            "guide": "Guia",
+            "project": "Ver projeto"
+        },
+        "live": "No ar",
+        "soon": "Em breve",
+        "open": "Abrir"
     }
 }

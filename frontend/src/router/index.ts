@@ -5,12 +5,17 @@ import HomeView from '../views/HomeView.vue';
 import ProjectDetailView from '../views/ProjectDetailView.vue';
 import AboutView from '../views/AboutView.vue';
 import LabsView from '../views/LabsView.vue';
+import { communityEnabled } from '../data/config';
 
 const routes: Array<RouteRecordRaw> = [
     { path: '/', name: 'home', component: HomeView },
     { path: '/sobre', name: 'about', component: AboutView },
     { path: '/projeto/:id', name: 'projectDetail', component: ProjectDetailView, props: true },
     { path: '/labs', name: 'labs', component: LabsView },
+    // Community só existe quando a feature flag estiver ligada (ver data/config.ts)
+    ...(communityEnabled
+        ? [{ path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') }]
+        : []),
     {
         path: '/:pathMatch(.*)*',
         name: 'NotFound',

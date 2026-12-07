@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 import { useScroll } from '../composables/useScroll';
-import { navLinks } from '../data/config';
+import { navLinks, type NavLink } from '../data/config';
 import { useTranslations } from "../composables/useTranslations";
 import LanguageSwitcher from '../components/LanguageSwitcher.vue';
 
@@ -10,6 +10,12 @@ const routeList = navLinks;
 const { t } = useTranslations();
 
 const { scrollToSection } = useScroll();
+
+const onLinkClick = (e: Event, item: NavLink) => {
+  if (item.to) return;
+  e.preventDefault();
+  scrollToSection(item.href);
+};
 
 const footerRef = ref<HTMLElement | null>(null);
 const isFooterVisible = ref(false);
@@ -83,10 +89,12 @@ onUnmounted(() => {
           <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">Navigation</h3>
           <ul class="space-y-4">
             <li v-for="(item, index) in routeList" :key="item.labelKey">
-              <a :href="`#${item.href}`" @click.prevent="scrollToSection(item.href)"
+              <component :is="item.to ? 'router-link' : 'a'"
+                v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
+                @click="onLinkClick($event, item)"
                 class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-[#43cb9c] transition-all duration-300">
                 <span class="group-hover:translate-x-2 transition-transform">{{ t(item.labelKey) }}</span>
-              </a>
+              </component>
             </li>
           </ul>
         </div>

@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { useNavbar } from '../../composables/useNavbar';
+import type { NavLink } from '../../data/config';
 const { routeList, activeSection, handleLinkClick, t, isOpen } = useNavbar();
 defineProps<{ compact?: boolean }>();
+
+// Âncoras rolam até a seção da home; itens com `to` navegam pelo router-link.
+const onLinkClick = (e: Event, item: NavLink) => {
+    if (item.to) return;
+    e.preventDefault();
+    handleLinkClick(item.href);
+};
 </script>
 
 <template>
@@ -27,8 +35,9 @@ defineProps<{ compact?: boolean }>();
                 </button>
             </div>
             <nav :class="compact ? 'space-x-7 mr-3' : 'space-x-10 mr-6'" class="hidden lg:flex items-center text-white font-medium transition-all duration-500">
-                <a v-for="(item, index) in routeList" :key="item.labelKey" :href="`#${item.href}`"
-                    @click.prevent="handleLinkClick(item.href)"
+                <component :is="item.to ? 'router-link' : 'a'" v-for="(item, index) in routeList" :key="item.labelKey"
+                    v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
+                    @click="onLinkClick($event, item)"
                     class="nav-link-pc group relative flex items-center gap-2"
                     :class="{ 'active': activeSection === item.href }">
 
@@ -42,10 +51,15 @@ defineProps<{ compact?: boolean }>();
                         {{ t(item.labelKey) }}
                     </span>
 
+                    <span v-if="item.badgeKey"
+                        class="px-1.5 py-0.5 rounded-full bg-[#43cb9c] text-[#07110d] text-[8px] font-black tracking-wider leading-none">
+                        {{ t(item.badgeKey) }}
+                    </span>
+
                     <div class="absolute -bottom-2 left-0 w-0 h-[2px] bg-[#43cb9c] shadow-[0_0_8px_#43cb9c] transition-all duration-300 group-hover:w-full"
                         :class="{ 'w-full': activeSection === item.href }">
                     </div>
-                </a>
+                </component>
             </nav>
         </div>
     </div>
