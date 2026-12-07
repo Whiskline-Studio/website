@@ -7,11 +7,19 @@ export type NavLink = {
     badgeKey?: string;
 };
 
+/**
+ * Feature flag do módulo Community. Desligada por padrão: sem a rota, sem item de menu.
+ * Ligue com VITE_COMMUNITY_ENABLED=true (lido no build) quando for lançar.
+ */
+export const communityEnabled = import.meta.env.VITE_COMMUNITY_ENABLED === "true";
+
 export const navLinks: NavLink[] = [
     { href: "home", labelKey: "nav.home" },
     { href: "sobre", labelKey: "nav.about" },
     { href: "portfolio", labelKey: "nav.portfolio" },
     { href: "labs", labelKey: "nav.labs" },
     { href: "contato", labelKey: "nav.contact" },
-    { href: "community", labelKey: "nav.community", to: "/community", badgeKey: "nav.new" },
+    ...(communityEnabled
+        ? [{ href: "community", labelKey: "nav.community", to: "/community", badgeKey: "nav.new" }]
+        : []),
 ];
