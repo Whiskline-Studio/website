@@ -2,6 +2,11 @@
     "loader": {
         "loading": "Loading..."
     },
+    "consent": {
+        "message": "We use Microsoft Clarity to understand how the site is used and improve it. It records anonymized interactions and uses cookies. Do you accept?",
+        "accept": "Accept",
+        "decline": "Decline"
+    },
     "nav": {
         "backToTop": "Back to top",
         "home": "Home",
