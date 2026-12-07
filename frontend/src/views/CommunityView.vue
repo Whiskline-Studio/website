@@ -1,9 +1,25 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useTranslations } from '../composables/useTranslations';
+import { useProjectStore } from '../stores/projectStore';
+import { communityProjects, communitySections } from '../data/community';
 import GlowBackground from '../components/anims/GlowBackground.vue';
-import BaseCard from '../components/BaseCard.vue';
+import CommunityHubCard from '../components/CommunityHubCard.vue';
+import CommunityFeatured from '../components/CommunityFeatured.vue';
+import CommunityLibraryCard from '../components/CommunityLibraryCard.vue';
 
 const { t } = useTranslations();
+const projectStore = useProjectStore();
+
+// Une cada entrada do Community ao projeto correspondente (ignora ids inexistentes)
+const entries = computed(() =>
+    communityProjects.flatMap((entry) => {
+        const project = projectStore.getProjectById(entry.projectId);
+        return project ? [{ entry, project }] : [];
+    })
+);
+const featured = computed(() => entries.value.find((e) => e.entry.featured) ?? entries.value[0]);
+const library = computed(() => entries.value.filter((e) => e !== featured.value));
 </script>
 
 <template>
@@ -28,31 +44,52 @@ const { t } = useTranslations();
                 </p>
             </section>
 
-            <!-- hub -->
-            <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <router-link to="/community/updates" class="hub-card block">
-                    <BaseCard>
-                        <div class="flex items-center justify-between mb-6">
-                            <span class="font-mono text-xs text-[#43cb9c]/60">01</span>
-                            <span class="px-3 py-1 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/25 text-[10px] font-bold uppercase tracking-[0.2em] text-[#43cb9c]">
-                                {{ t('community.soon') }}
-                            </span>
-                        </div>
-                        <h2 class="text-3xl font-black uppercase italic tracking-tighter mb-3">
-                            {{ t('community.updatesTitle') }}
-                        </h2>
-                        <p class="text-gray-300 leading-relaxed mb-6">{{ t('community.updatesDesc') }}</p>
-                        <span class="text-xs font-black uppercase italic tracking-widest text-[#43cb9c]">
-                            {{ t('community.open') }} →
-                        </span>
-                    </BaseCard>
-                </router-link>
+            <div class="max-w-6xl mx-auto space-y-20">
+                <!-- destaque -->
+                <section v-if="featured">
+                    <CommunityFeatured :project="featured.project" :entry="featured.entry" />
+                </section>
+
+                <!-- biblioteca: demais projetos com conteúdo na Community -->
+                <section v-if="library.length">
+                    <h2 class="section-title">{{ t('community.hub.library') }}</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <CommunityLibraryCard v-for="item in library" :key="item.project.id" :project="item.project" :entry="item.entry" />
+                    </div>
+                </section>
+
+                <!-- seções do módulo -->
+                <section>
+                    <h2 class="section-title">{{ t('community.hub.explore') }}</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <CommunityHubCard v-for="(section, index) in communitySections" :key="section.id"
+                            :section="section" :index="index" />
+                    </div>
+                </section>
+
+                <!-- últimas novidades: preenchido quando o feed (#3) existir -->
+                <section>
+                    <h2 class="section-title">{{ t('community.hub.latest') }}</h2>
+                    <div class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-8 py-10 text-center text-gray-400">
+                        {{ t('community.hub.latestEmpty') }}
+                    </div>
+                </section>
             </div>
         </div>
     </div>
 </template>
 
 <style scoped>
+.section-title {
+    margin-bottom: 1.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: #43cb9c;
+}
+
 .page-enter {
     animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

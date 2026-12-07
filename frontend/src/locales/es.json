@@ -141,8 +141,21 @@
         "status": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Bastidores, patch notes y novedades de nuestros proyectos, en un solo lugar.",
-        "updatesTitle": "Novedades",
-        "updatesDesc": "Patch notes y changelogs de nuestros proyectos.",
+        "sections": {
+            "updates": "Patch notes y changelogs de nuestros proyectos, siempre al día.",
+            "archives": "Guías de bolsillo y checklists interactivos, con el progreso guardado en tu navegador.",
+            "vault": "Wallpapers oficiales y una terminal para enviar bugs y sugerencias."
+        },
+        "hub": {
+            "featured": "Destacado",
+            "library": "Biblioteca",
+            "explore": "Explorar",
+            "latest": "Últimas novedades",
+            "latestEmpty": "Los patch notes más recientes aparecerán aquí en cuanto se publiquen.",
+            "guide": "Guía",
+            "project": "Ver proyecto"
+        },
+        "live": "En vivo",
         "soon": "Próximamente",
         "open": "Abrir"
     }
