@@ -11,6 +11,7 @@ import CustomCursor from './components/CustomCursor.vue';
 import PageTransition from './components/PageTransition.vue';
 import BackToTop from './components/BackToTop.vue';
 import MascotGuide from './components/MascotGuide.vue';
+import ConsentBanner from './components/ConsentBanner.vue';
 
 const isLoading = ref(true);
 const showLanguageModal = ref(false);
@@ -58,5 +59,6 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
     <FooterMain />
     <MascotGuide />
     <BackToTop />
+    <ConsentBanner v-if="!showLanguageModal" />
   </div>
 </template>

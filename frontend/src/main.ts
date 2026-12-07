@@ -4,7 +4,7 @@ import router from "./router";
 import { useTranslations } from "./composables/useTranslations";
 import { createHead } from '@vueuse/head' 
 import { createPinia } from 'pinia' 
-import { initClarity } from "./composables/useClarity";
+import { initConsent } from "./composables/useConsent";
 import './styles/main.css';
 
 const app = createApp(App);
@@ -25,4 +25,4 @@ app.use(pinia)
 app.use(head)
 app.mount("#app");
 
-initClarity();
+initConsent();
