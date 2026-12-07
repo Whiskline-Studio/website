@@ -1,0 +1,31 @@
+name: Project - início de trabalho na branch
+
+# Branch nova no padrão <tipo>/<nº da issue>-<descrição> (ex.: feat/1-rota-community)
+# -> issue vai para "In progress" e é atribuída a quem criou a branch
+
+on: create
+
+jobs:
+  start-work:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Move a issue para In progress e atribui
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          PROJECT_OWNER: Whiskline-Studio
+          PROJECT_NUMBER: 2
+          BRANCH: ${{ github.ref_name }}
+          ACTOR: ${{ github.actor }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^[a-z]+/([0-9]+)- ]]; then
+            echo "Branch '$BRANCH' não segue <tipo>/<nº>-<descrição>; nada a fazer."
+            exit 0
+          fi
+          ISSUE="${BASH_REMATCH[1]}"
+          gh issue edit "$ISSUE" --repo "$REPO" --add-assignee "$ACTOR"
+          bash .github/scripts/project-set-status.sh "https://github.com/$REPO/issues/$ISSUE" "In progress"
