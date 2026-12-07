@@ -60,7 +60,7 @@ whisklinestudio.com/
 * **Guias de Bolso Pesquisáveis:** Tabelas leves com filtro instantâneo por texto/categoria (ex.: receitas, itens, personagens, mecânicas de *Tales of Bloomrise*).
 * **Checklists Interativos:** Barra de progresso visual (`X / Y concluídos`) com salvamento local instantâneo.
 
-### 03 // RADAR & PATCH NOTES (`/community/logs`)
+### 03 // RADAR & PATCH NOTES (`/community/updates`)
 * **Feed Bilíngue (PT-BR / EN / ES):** Sincronizado com o seletor de idioma do site.
 * **Modo Leitura Rápida:** Alterna entre resumo curto (180 caracteres) e changelog completo com filtros por projeto e status.
 
@@ -87,7 +87,7 @@ whisklinestudio.com/
 * [ ] Adicionar opção de exportar/importar backup do progresso em JSON.
 
 ### Sprint 3 — Radar, Cofre de Mimos & PWA
-* [ ] Implementar `/community/logs` com filtros por projeto e tags de status (*Lançado*, *Em testes*, *Em desenvolvimento*).
+* [ ] Implementar `/community/updates` com filtros por projeto e tags de status (*Lançado*, *Em testes*, *Em desenvolvimento*).
 * [ ] Criar `/community/vault` com galeria de wallpapers oficiais e terminal de envio de bugs/sugestões.
 * [ ] Configurar `manifest.webmanifest` e Service Worker para instalação como PWA no celular.
 

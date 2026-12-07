@@ -134,15 +134,15 @@
         "nav": {
             "hub": "Hub",
             "archives": "Guides",
-            "logs": "Logs",
+            "updates": "Updates",
             "vault": "Vault",
             "site": "Site"
         },
         "status": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Behind the scenes, patch notes and news from our projects, all in one place.",
-        "logsTitle": "Devlogs",
-        "logsDesc": "Patch notes and changelogs for our projects.",
+        "updatesTitle": "Updates",
+        "updatesDesc": "Patch notes and changelogs for our projects.",
         "soon": "Coming soon",
         "open": "Open"
     }

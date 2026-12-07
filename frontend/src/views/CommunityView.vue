@@ -30,7 +30,7 @@ const { t } = useTranslations();
 
             <!-- hub -->
             <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <router-link to="/community/logs" class="hub-card block">
+                <router-link to="/community/updates" class="hub-card block">
                     <BaseCard>
                         <div class="flex items-center justify-between mb-6">
                             <span class="font-mono text-xs text-[#43cb9c]/60">01</span>
@@ -39,9 +39,9 @@ const { t } = useTranslations();
                             </span>
                         </div>
                         <h2 class="text-3xl font-black uppercase italic tracking-tighter mb-3">
-                            {{ t('community.logsTitle') }}
+                            {{ t('community.updatesTitle') }}
                         </h2>
-                        <p class="text-gray-300 leading-relaxed mb-6">{{ t('community.logsDesc') }}</p>
+                        <p class="text-gray-300 leading-relaxed mb-6">{{ t('community.updatesDesc') }}</p>
                         <span class="text-xs font-black uppercase italic tracking-widest text-[#43cb9c]">
                             {{ t('community.open') }} →
                         </span>
