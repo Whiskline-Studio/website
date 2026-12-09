@@ -9,7 +9,10 @@ const routes: Array<RouteRecordRaw> = [
     { path: '/labs', name: 'labs', component: () => import('../views/LabsView.vue') },
     // Community só existe quando a feature flag estiver ligada (ver data/config.ts)
     ...(communityEnabled
-        ? [{ path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') }]
+        ? [
+            { path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') },
+            { path: '/community/logs', name: 'communityLogs', component: () => import('../views/CommunityLogsView.vue') },
+        ]
         : []),
     {
         path: '/:pathMatch(.*)*',
