@@ -5,9 +5,6 @@
       "src/*"
     ]
   },
-  "entry": [
-    "src/composables/useGuide.ts"
-  ],
   "ignoreDependencies": [
     "vue-tsc"
   ],
