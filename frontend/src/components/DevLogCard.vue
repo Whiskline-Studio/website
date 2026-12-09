@@ -3,7 +3,8 @@ import { computed, ref } from "vue";
 import { useTranslations, type Locale } from "../composables/useTranslations";
 import { useProjectStore } from "../stores/projectStore";
 import { localizedLog } from "../composables/useCommunityManifest";
-import type { DevLog, LogStatus } from "../data/community";
+import type { DevLog } from "../data/community";
+import LogStatusBadge from "./LogStatusBadge.vue";
 
 const props = withDefaults(defineProps<{ log: DevLog; mode?: "quick" | "full"; hideDate?: boolean; latest?: boolean }>(), { mode: "quick", hideDate: false, latest: false });
 
@@ -40,13 +41,6 @@ const formattedDate = computed(() => {
   }).format(date);
 });
 
-// Mesma paleta do site: o status muda pelo estilo (preenchido, contorno, tracejado), não por cores novas
-const STATUS_CLASS: Record<LogStatus, string> = {
-  released: "badge-released",
-  in_test: "badge-in-test",
-  in_dev: "badge-in-dev",
-};
-
 const panelId = computed(() => `devlog-${props.log.id}`);
 </script>
 
@@ -76,12 +70,7 @@ const panelId = computed(() => `devlog-${props.log.id}`);
           </div>
         </div>
 
-        <span
-          class="badge ml-auto shrink-0 px-3 py-1 rounded-full border text-[10px] font-bold uppercase tracking-[0.15em]"
-          :class="STATUS_CLASS[log.status]"
-        >
-          <span aria-hidden="true">●</span> {{ t(`community.status.${log.status}`) }}
-        </span>
+        <LogStatusBadge :status="log.status" class="ml-auto shrink-0" />
       </div>
 
       <span v-if="latest" class="latest-tag mb-3 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-bold">
@@ -118,23 +107,6 @@ const panelId = computed(() => `devlog-${props.log.id}`);
 </template>
 
 <style scoped>
-/* badges: só variáveis da paleta oficial (styles/palette.css) */
-.badge-released {
-  background: var(--wl-mint);
-  color: var(--wl-ink);
-  border-color: var(--wl-mint);
-}
-.badge-in-test {
-  background: color-mix(in srgb, var(--wl-mint) 10%, transparent);
-  color: var(--wl-mint-light);
-  border-color: color-mix(in srgb, var(--wl-mint) 50%, transparent);
-}
-.badge-in-dev {
-  background: transparent;
-  color: color-mix(in srgb, var(--wl-cream) 80%, transparent);
-  border-color: color-mix(in srgb, var(--wl-cream) 40%, transparent);
-  border-style: dashed;
-}
 .devnote {
   color: var(--wl-cream);
   border-color: color-mix(in srgb, var(--wl-cream) 40%, transparent);

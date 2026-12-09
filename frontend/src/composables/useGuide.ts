@@ -13,7 +13,7 @@ import { isGuideListed } from "./useCommunityManifest";
 import { useTranslations, type Locale } from "./useTranslations";
 
 // loading = buscando · ready = guia carregado · none = o projeto não tem guia (não é erro) · error = falhou
-export type GuideStatus = "loading" | "ready" | "none" | "error";
+type GuideStatus = "loading" | "ready" | "none" | "error";
 
 type GuideState = { status: GuideStatus; guide: Guide | null; error: string | null };
 

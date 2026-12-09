@@ -28,7 +28,7 @@ export const communitySections: CommunitySection[] = [
         titleKey: "community.nav.archives",
         descKey: "community.sections.archives",
         icon: "book",
-        ready: false,
+        ready: true,
     },
     {
         id: "vault",
@@ -54,7 +54,7 @@ export type CommunityProject = {
 };
 
 export const communityProjects: CommunityProject[] = [
-    { projectId: "tales-of-bloomrise", featured: true, hasGuide: false, hasUpdates: true },
+    { projectId: "tales-of-bloomrise", featured: true, hasGuide: true, hasUpdates: true },
     { projectId: "receyta"  , featured: true, hasGuide: false, hasUpdates: true },
 ];
 
