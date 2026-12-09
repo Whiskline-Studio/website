@@ -39,7 +39,7 @@ const handleMouseLeave = () => {
 
 <template>
     <div class="card-container h-full group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
-        <div ref="cardRef" class="card-content relative overflow-hidden bg-white/[0.04] backdrop-blur-xl">
+        <div ref="cardRef" class="card-content relative overflow-hidden bg-white/[0.06]">
             <div
                 class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(67,203,156,0.15),transparent_80%)]">
             </div>

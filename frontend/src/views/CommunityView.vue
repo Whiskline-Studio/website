@@ -33,7 +33,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
             <section class="mb-16 relative max-w-6xl mx-auto">
                 <!-- barra de status -->
-                <div class="inline-flex items-center gap-3 px-4 py-2 mb-8 rounded-2xl md:rounded-full bg-white/5 border border-white/10 backdrop-blur-md max-w-full">
+                <div class="inline-flex items-center gap-3 px-4 py-2 mb-8 rounded-2xl md:rounded-full bg-white/[0.08] border border-white/10 max-w-full">
                     <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c] shrink-0"></span>
                     <span class="font-mono text-[10px] md:text-[11px] font-bold text-[#43cb9c] tracking-[0.15em] break-words">
                         {{ t('community.status') }}
@@ -111,7 +111,8 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 }
 
 .page-enter {
-    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* backwards: ao terminar não deixa `transform` na página (um ancestral com transform quebra o position:fixed do GlowBackground e cria uma camada do tamanho da página inteira) */
+    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes fade-in {

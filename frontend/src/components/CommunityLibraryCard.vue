@@ -19,7 +19,7 @@ const btnOff = `${btn} bg-white/5 border-white/10 text-white/35 cursor-not-allow
 
 <template>
   <article
-    class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl transition-all duration-500 hover:border-[#43cb9c]/40 hover:-translate-y-2"
+    class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] transition-all duration-500 hover:border-[#43cb9c]/40 hover:-translate-y-2"
     :style="{ '--accent': project.accentColor }"
   >
     <router-link :to="projectRoute" class="block relative aspect-[16/10] overflow-hidden bg-black" :aria-label="text?.title">

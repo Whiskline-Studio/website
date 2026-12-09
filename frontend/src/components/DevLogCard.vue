@@ -52,7 +52,7 @@ const panelId = computed(() => `devlog-${props.log.id}`);
 
 <template>
   <article
-    class="devlog group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl transition-colors duration-300"
+    class="devlog group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] transition-colors duration-300"
     :class="{ latest }"
     :style="{ '--accent': accent, '--accent-soft': `color-mix(in srgb, ${accent} 65%, #ffffff)` }"
   >

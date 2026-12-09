@@ -26,10 +26,10 @@ useOffscreenPause(root);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%);
 }
-.orb { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
-.o1 { width: 42rem; height: 42rem; left: -10rem; top: -8rem; background: rgba(67, 203, 156, .22); animation: drift1 22s ease-in-out infinite alternate; }
-.o2 { width: 36rem; height: 36rem; right: -8rem; top: 25%; background: rgba(54, 168, 128, .18); animation: drift2 26s ease-in-out infinite alternate; }
-.o3 { width: 30rem; height: 30rem; left: 30%; bottom: -10rem; background: rgba(106, 229, 187, .12); animation: drift1 30s ease-in-out infinite alternate-reverse; }
+.orb { position: absolute; border-radius: 50%; will-change: transform; }
+.o1 { width: 42rem; height: 42rem; left: -10rem; top: -8rem; background: radial-gradient(closest-side, rgba(67, 203, 156, .22) 0%, rgba(67, 203, 156, .22) 40%, transparent 100%); animation: drift1 22s ease-in-out infinite alternate; }
+.o2 { width: 36rem; height: 36rem; right: -8rem; top: 25%; background: radial-gradient(closest-side, rgba(54, 168, 128, .18) 0%, rgba(54, 168, 128, .18) 40%, transparent 100%); animation: drift2 26s ease-in-out infinite alternate; }
+.o3 { width: 30rem; height: 30rem; left: 30%; bottom: -10rem; background: radial-gradient(closest-side, rgba(106, 229, 187, .12) 0%, rgba(106, 229, 187, .12) 40%, transparent 100%); animation: drift1 30s ease-in-out infinite alternate-reverse; }
 
 /* paineis de vidro fosco flutuando sobre o brilho */
 .glass {
@@ -37,7 +37,6 @@ useOffscreenPause(root);
     background: linear-gradient(135deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .02));
     border: 1px solid rgba(255, 255, 255, .14);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 30px 60px -30px rgba(0, 0, 0, .6);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
 }
 .g1 { width: 15rem; height: 15rem; left: 6%; top: 14%; border-radius: 2.5rem; transform: rotate(-14deg); animation: fl1 14s ease-in-out infinite alternate; }
 .g2 { width: 9rem; height: 9rem; right: 9%; top: 10%; border-radius: 50%; animation: fl2 11s ease-in-out infinite alternate; background: linear-gradient(135deg, rgba(67, 203, 156, .22), rgba(67, 203, 156, .03)); border-color: rgba(67, 203, 156, .3); }

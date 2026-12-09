@@ -12,7 +12,7 @@ const text = computed(() => (currentLocale.value ? props.project[currentLocale.v
 
 <template>
   <section
-    class="featured group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl shadow-2xl"
+    class="featured group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] shadow-2xl"
     :style="{ '--accent': project.accentColor }"
   >
     <picture>
