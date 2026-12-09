@@ -101,6 +101,14 @@ export type ManifestProject = {
     id: string;
 };
 
+/** Liga um projeto ao seu guia (public/data/community/guides/[projectId].json). */
+export type ManifestGuide = {
+    /** Mesmo id de src/data/projects.ts; também é o nome do arquivo do guia. */
+    projectId: string;
+    /** Mesmo `version` do guia (para saber se o progresso salvo precisa migrar). */
+    version: number;
+};
+
 export type CommunityManifest = {
     /** Versão do schema do manifest. */
     version: number;
@@ -108,4 +116,62 @@ export type CommunityManifest = {
     updatedAt: string;
     projects: ManifestProject[];
     logs: DevLog[];
+    /** Guias disponíveis. Opcional: manifest sem este campo = nenhum projeto tem guia. */
+    guides?: ManifestGuide[];
+};
+
+// ---------------------------------------------------------------------------
+// Guias de bolso (public/data/community/guides/[projectId].json)
+// ---------------------------------------------------------------------------
+
+/** Texto trilíngue: pt é obrigatório e serve de fallback; en/es podem faltar. */
+export type LocalizedText = Record<"pt", string> & Partial<Record<"en" | "es", string>>;
+
+/** Tipos de categoria de um guia, na ordem de exibição. */
+export const GUIDE_CATEGORY_KINDS = ["recipes", "items", "characters", "mechanics"] as const;
+export type GuideCategoryKind = (typeof GUIDE_CATEGORY_KINDS)[number];
+
+/**
+ * ATENÇÃO: o progresso do jogador é salvo pelos `id` (de entradas e de itens de checklist).
+ * Nunca mude um `id` já publicado: renomear o texto é seguro, trocar o `id` apaga o progresso.
+ * Ao renomear/remover ids de propósito, suba o `version` do guia para migrar o progresso salvo.
+ */
+export type GuideEntry = {
+    /** Estável e único dentro do guia (ex.: "receita-bolo-de-mel"). */
+    id: string;
+    name: LocalizedText;
+    description?: LocalizedText;
+};
+
+export type GuideCategory = {
+    /** Estável e único dentro do guia. */
+    id: string;
+    kind: GuideCategoryKind;
+    title: LocalizedText;
+    entries: GuideEntry[];
+};
+
+export type ChecklistItem = {
+    /** Estável e único dentro do checklist. */
+    id: string;
+    label: LocalizedText;
+    hint?: LocalizedText;
+};
+
+export type Checklist = {
+    /** Estável e único dentro do guia. */
+    id: string;
+    title: LocalizedText;
+    items: ChecklistItem[];
+};
+
+export type Guide = {
+    /** Mesmo id de src/data/projects.ts (e do nome do arquivo). */
+    projectId: string;
+    /** Versão do conteúdo/ids do guia; suba ao renomear ou remover ids. */
+    version: number;
+    /** Data ISO da última atualização do arquivo. */
+    updatedAt: string;
+    categories: GuideCategory[];
+    checklists: Checklist[];
 };

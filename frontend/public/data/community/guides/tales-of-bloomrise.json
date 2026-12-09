@@ -1,0 +1,67 @@
+{
+  "projectId": "tales-of-bloomrise",
+  "version": 1,
+  "updatedAt": "2026-12-09",
+  "categories": [
+    {
+      "id": "receitas",
+      "kind": "recipes",
+      "title": { "pt": "Receitas (teste)", "en": "Recipes (test)", "es": "Recetas (prueba)" },
+      "entries": [
+        {
+          "id": "receita-exemplo-1",
+          "name": { "pt": "Receita de exemplo 1", "en": "Sample recipe 1", "es": "Receta de ejemplo 1" },
+          "description": { "pt": "Entrada de teste, só para validar o carregamento.", "en": "Test entry, only to validate loading." }
+        },
+        {
+          "id": "receita-exemplo-2",
+          "name": { "pt": "Receita de exemplo 2 (só em português)" }
+        }
+      ]
+    },
+    {
+      "id": "itens",
+      "kind": "items",
+      "title": { "pt": "Itens (teste)", "en": "Items (test)", "es": "Objetos (prueba)" },
+      "entries": [
+        {
+          "id": "item-exemplo-1",
+          "name": { "pt": "Item de exemplo 1", "en": "Sample item 1", "es": "Objeto de ejemplo 1" }
+        }
+      ]
+    },
+    {
+      "id": "personagens",
+      "kind": "characters",
+      "title": { "pt": "Personagens (teste)", "en": "Characters (test)", "es": "Personajes (prueba)" },
+      "entries": [
+        {
+          "id": "personagem-exemplo-1",
+          "name": { "pt": "Personagem de exemplo 1", "en": "Sample character 1", "es": "Personaje de ejemplo 1" }
+        }
+      ]
+    },
+    {
+      "id": "mecanicas",
+      "kind": "mechanics",
+      "title": { "pt": "Mecânicas (teste)", "en": "Mechanics (test)", "es": "Mecánicas (prueba)" },
+      "entries": [
+        {
+          "id": "mecanica-exemplo-1",
+          "name": { "pt": "Mecânica de exemplo 1", "en": "Sample mechanic 1", "es": "Mecánica de ejemplo 1" }
+        }
+      ]
+    }
+  ],
+  "checklists": [
+    {
+      "id": "colecao-teste",
+      "title": { "pt": "Coleção de teste", "en": "Test collection", "es": "Colección de prueba" },
+      "items": [
+        { "id": "item-a", "label": { "pt": "Item A", "en": "Item A", "es": "Objeto A" } },
+        { "id": "item-b", "label": { "pt": "Item B", "en": "Item B", "es": "Objeto B" }, "hint": { "pt": "Dica de teste." } },
+        { "id": "item-c", "label": { "pt": "Item C (só em português)" } }
+      ]
+    }
+  ]
+}

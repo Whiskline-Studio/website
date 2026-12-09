@@ -6,8 +6,10 @@ import {
     type DevLog,
     type LogLocale,
     type LogTranslation,
+    type ManifestGuide,
     type ManifestProject,
 } from "../data/community";
+import { fetchJson, isRecord } from "../data/communityJson";
 
 // Único ponto que sabe de onde vêm os devlogs (hoje: JSON estático; ver issue #7).
 const MANIFEST_URL = `${import.meta.env.BASE_URL}data/community/manifest.json`;
@@ -17,10 +19,6 @@ const manifest = ref<CommunityManifest | null>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
 let inflight: Promise<void> | null = null;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === "object" && value !== null;
-}
 
 function isTranslation(value: unknown): value is LogTranslation {
     return (
@@ -52,6 +50,10 @@ function isManifestProject(value: unknown): value is ManifestProject {
     return isRecord(value) && typeof value.id === "string";
 }
 
+function isManifestGuide(value: unknown): value is ManifestGuide {
+    return isRecord(value) && typeof value.projectId === "string" && typeof value.version === "number";
+}
+
 function isManifest(value: unknown): value is CommunityManifest {
     return (
         isRecord(value) &&
@@ -60,7 +62,8 @@ function isManifest(value: unknown): value is CommunityManifest {
         Array.isArray(value.projects) &&
         value.projects.every(isManifestProject) &&
         Array.isArray(value.logs) &&
-        value.logs.every(isDevLog)
+        value.logs.every(isDevLog) &&
+        (value.guides === undefined || (Array.isArray(value.guides) && value.guides.every(isManifestGuide)))
     );
 }
 
@@ -88,9 +91,7 @@ async function load(force = false): Promise<void> {
 
     inflight = (async () => {
         try {
-            const response = await fetch(MANIFEST_URL);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data: unknown = await response.json();
+            const data = await fetchJson(MANIFEST_URL);
             if (!isManifest(data)) throw new Error("manifest inválido");
             warnLongSummaries(data.logs);
             manifest.value = data;
@@ -110,6 +111,16 @@ export function localizedLog(log: DevLog, locale: LogLocale | null): LogTranslat
     return (locale && log[locale]) || log.pt;
 }
 
+/**
+ * Pergunta ao manifest se o projeto tem guia. Retorna `null` quando o manifest não pôde ser
+ * carregado (aí quem chamou decide, ex.: tentar buscar o guia direto).
+ */
+export async function isGuideListed(projectId: string): Promise<boolean | null> {
+    await load();
+    if (!manifest.value) return null;
+    return (manifest.value.guides ?? []).some((g) => g.projectId === projectId);
+}
+
 export function useCommunityManifest() {
     void load();
 
@@ -118,10 +129,12 @@ export function useCommunityManifest() {
         [...(manifest.value?.logs ?? [])].sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
     );
     const projects = computed<ManifestProject[]>(() => manifest.value?.projects ?? []);
+    const guides = computed<ManifestGuide[]>(() => manifest.value?.guides ?? []);
 
     return {
         logs,
         projects,
+        guides,
         loading,
         error,
         /** Tenta carregar de novo (botão "tentar de novo" da UI). */
