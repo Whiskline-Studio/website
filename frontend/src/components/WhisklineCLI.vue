@@ -344,7 +344,7 @@ onUnmounted(() => stopMatrix());
         </div>
 
         <div v-if="isExpanded"
-            class="bg-black/95 backdrop-blur-md border-l border-t border-[#43cb9c]/30 h-[calc(100%-40px)] p-4 overflow-hidden flex flex-col relative">
+            class="bg-black/95 border-l border-t border-[#43cb9c]/30 h-[calc(100%-40px)] p-4 overflow-hidden flex flex-col relative">
 
             <div ref="terminalLogsRef"
                 class="flex-grow overflow-y-auto mb-2 text-[11px] text-[#43cb9c]/80 space-y-1 scrollbar-hide terminal-content scroll-smooth">

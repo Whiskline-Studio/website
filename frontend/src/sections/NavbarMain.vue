@@ -13,6 +13,8 @@ const shrunk = computed(() => isScrolled.value && route.name === 'home');
 
 watch(isOpen, (val) => {
   document.body.style.overflow = val ? 'hidden' : '';
+  // pausa as animações da página por trás do menu (ver styles/main.css)
+  document.documentElement.classList.toggle('menu-open', val);
 });
 </script>
 

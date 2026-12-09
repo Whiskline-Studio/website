@@ -40,3 +40,6 @@ html.pt-cover main *, html.pt-cover main *::before, html.pt-cover main *::after 
     *, *::before, *::after { cursor: none !important; }
     input, textarea, [contenteditable="true"] { cursor: text !important; }
 }
+
+/* menu mobile aberto: a página atrás fica parada (só o menu anima) */
+html.menu-open #app *:not(#mobile-menu):not(#mobile-menu *) { animation-play-state: paused !important; }

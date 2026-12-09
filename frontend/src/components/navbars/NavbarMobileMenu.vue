@@ -57,14 +57,14 @@ const onLinkClick = (e: Event, item: NavLink) => {
 
 <style scoped>
 .mobile-menu-container {
-  position: fixed; inset: 0; z-index: 999; overflow: hidden;
+  /* acima do CLI (z 1000), do mascote e do botão de topo: nada fica piscando por cima do menu */
+  position: fixed; inset: 0; z-index: 1100; overflow: hidden;
   /* brilho estático (o GlowBackground animado pesava na hora de abrir e travava a animação) */
   background:
     radial-gradient(42rem 42rem at -10% -5%, rgba(67, 203, 156, .22), transparent 70%),
     radial-gradient(36rem 36rem at 110% 35%, rgba(54, 168, 128, .18), transparent 70%),
     radial-gradient(30rem 30rem at 40% 105%, rgba(106, 229, 187, .12), transparent 70%),
     #07110d;
-  clip-path: circle(150% at calc(100% - 2.2rem) 2.6rem);
 }
 .nav-link {
   display: flex; align-items: center; gap: .75rem; padding: .5rem 1.25rem; border-radius: 1.5rem;
@@ -80,9 +80,13 @@ const onLinkClick = (e: Event, item: NavLink) => {
 .nav-link:active { background: rgba(67, 203, 156, .12); }
 
 /* abertura: circulo que cresce a partir do botao + itens entrando em cascata */
-.menu-enter-active { transition: clip-path .7s cubic-bezier(.7, 0, .2, 1); }
-.menu-leave-active { transition: clip-path .5s cubic-bezier(.7, 0, .2, 1); }
-.menu-enter-from, .menu-leave-to { clip-path: circle(0 at calc(100% - 2.2rem) 2.6rem); }
+/* o clip-path só existe durante a animação: com o menu aberto não sobra máscara na tela inteira */
+.menu-enter-active { animation: reveal .7s cubic-bezier(.7, 0, .2, 1); }
+.menu-leave-active { animation: reveal .5s cubic-bezier(.7, 0, .2, 1) reverse; }
+@keyframes reveal {
+  from { clip-path: circle(0 at calc(100% - 2.2rem) 2.6rem); }
+  to { clip-path: circle(150% at calc(100% - 2.2rem) 2.6rem); }
+}
 .menu-enter-active .nav-link { animation: item-in .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.25s + var(--i) * 70ms); }
 .menu-enter-active .foot { animation: item-in .6s ease both .6s; }
 .menu-leave-active .nav-link { opacity: 0; transform: translateX(-20px); transition: all .25s ease; }

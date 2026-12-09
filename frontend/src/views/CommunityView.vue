@@ -36,7 +36,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
                 <div class="inline-flex items-center gap-3 px-4 py-2 mb-8 rounded-2xl md:rounded-full bg-white/[0.08] border border-white/10 max-w-full">
                     <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c] shrink-0"></span>
                     <span class="font-mono text-[10px] md:text-[11px] font-bold text-[#43cb9c] tracking-[0.15em] break-words">
-                        {{ t('community.status') }}
+                        {{ t('community.statusBar') }}
                     </span>
                 </div>
 

@@ -146,7 +146,7 @@
             "vault": "Vault",
             "site": "Site"
         },
-        "status": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
+        "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Bastidores, patch notes e novidades dos nossos projetos, em um só lugar.",
         "sections": {
