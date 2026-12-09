@@ -1,4 +1,4 @@
-name: CI - type-check e build
+name: CI - lint, type-check e build
 
 # Valida o frontend em todo PR (e em push na main): tipos + build de produção.
 # Repo público: minutos de Actions ilimitados.
@@ -39,6 +39,9 @@ jobs:
 
       - name: Instala dependências
         run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
 
       - name: Type-check
         run: npx vue-tsc --noEmit
