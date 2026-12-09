@@ -1,0 +1,65 @@
+name: PR - padrões do projeto
+
+# Valida o que as automações do board e o CLAUDE.md pressupõem:
+#  - título no padrão de commits (vira a mensagem do squash)
+#  - nome da branch <tipo>/<nº da issue>-<descrição> (move o card sozinho)
+#  - imagens novas leves (só .webp, até 200 KB)
+
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  padroes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Título do PR
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ ! "$PR_TITLE" =~ ^(feat|fix|chore|fixture):\ .+ ]]; then
+            echo "::error::Título '$PR_TITLE' fora do padrão. Use 'feat: ...', 'fix: ...', 'chore: ...' ou 'fixture: ...'."
+            exit 1
+          fi
+
+      - name: Nome da branch
+        if: github.actor != 'dependabot[bot]'
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^[a-z]+/[0-9]+- ]]; then
+            echo "::error::Branch '$BRANCH' fora do padrão <tipo>/<nº da issue>-<descrição> (ex.: feat/28-test-card). Sem isso o card não é movido no board."
+            exit 1
+          fi
+
+      - name: Imagens novas (webp, até 200 KB)
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            case "$f" in
+              frontend/public/og-banner.png) continue ;;
+            esac
+            case "${f,,}" in
+              *.png|*.jpg|*.jpeg|*.gif|*.bmp)
+                echo "::error file=$f::Imagem nova deve ser .webp (ver CLAUDE.md > Performance)."
+                fail=1 ;;
+              *.webp)
+                size=$(stat -c %s "$f")
+                if [ "$size" -gt 204800 ]; then
+                  echo "::error file=$f::$((size/1024)) KB: acima do limite de 200 KB."
+                  fail=1
+                fi ;;
+            esac
+          done < <(git diff --name-only --diff-filter=A "$BASE_SHA" "$HEAD_SHA" -- 'frontend/src/assets' 'frontend/public')
+          exit $fail

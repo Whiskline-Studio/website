@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 
-export type FormStatus = {
+type FormStatus = {
     type: 'success' | 'error' | null;
     message: string;
 };

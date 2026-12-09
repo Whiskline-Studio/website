@@ -1,0 +1,46 @@
+name: Qualidade - código morto e duplicado
+
+# Bloqueia o PR se entrar código morto (knip) ou se a duplicação passar de 3% (jscpd).
+# Hoje: 1,85% de duplicação. Arquivos antigos sem uso estão em frontend/knip.json (ignore) até serem removidos.
+# Tudo gratuito: ferramentas open source rodando via npx, sem entrar no package.json.
+
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/quality.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dead-and-duplicated:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Arquivos, exports e dependências sem uso (knip)
+        run: npx --yes knip@5 --no-progress
+
+      - name: Código duplicado (jscpd, teto de 3%)
+        run: >
+          npx --yes jscpd@4 src
+          --min-lines 8 --min-tokens 70
+          --threshold 3
+          --reporters console
+          --ignore "**/locales/**,**/data/**"

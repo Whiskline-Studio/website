@@ -1,6 +1,6 @@
 import { ref } from 'vue';
 
-export type TransitionPhase = 'idle' | 'in' | 'out';
+type TransitionPhase = 'idle' | 'in' | 'out';
 export const transitionPhase = ref<TransitionPhase>('idle');
 export const transitionDir = ref<'forward' | 'back'>('forward');
 

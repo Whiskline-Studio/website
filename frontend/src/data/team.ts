@@ -2,7 +2,7 @@ import minelli from '@/assets/team/minelli.webp';
 import rayy from '@/assets/team/rayy.webp';
 import paulo from '@/assets/team/paulo.webp';
 
-export interface TeamMember {
+interface TeamMember {
     id: string;
     name: string;
     avatar: string;
