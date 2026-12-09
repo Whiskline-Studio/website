@@ -7,5 +7,10 @@
   },
   "ignoreDependencies": [
     "vue-tsc"
+  ],
+  "ignore": [
+    "src/components/anims/AbstractBackground.vue",
+    "src/components/anims/GridScanBackground.vue",
+    "src/components/anims/PlexusBackground.vue"
   ]
 }

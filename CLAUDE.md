@@ -22,7 +22,7 @@ Frontend (`cd frontend`):
 - `npm run preview` — serve o build localmente
 - `npm run deploy` — build + publica na branch `gh-pages`. **Só rodar se o usuário pedir.**
 - Type-check: `npx vue-tsc --noEmit`. Deve passar sem erros (o CI também roda).
-- Lint: `npm run lint` (ESLint; `lint:fix` corrige o que for automático). Erros bloqueiam o CI; avisos não.
+- Lint: `npm run lint` (ESLint; `lint:fix` corrige o que for automático). Erros bloqueiam o CI, e o número de avisos não pode passar do teto em `package.json` (`--max-warnings`): ao corrigir avisos, **baixe o teto**; nunca suba.
 
 Backend: definir aqui quando existir.
 
@@ -66,7 +66,7 @@ Automações do GitHub (`.github/workflows/`) movem os cards do Project "Website
 - **Code review:** qualquer pessoa da equipe pode mergear, mas o ideal é pelo menos uma revisão de outra pessoa antes. Quem abriu o PR não revisa o próprio.
 - **Merge:** sempre **squash**. O título do PR vira a mensagem do commit na `main`, então ele precisa seguir o padrão (`feat: ...`). Apagar a branch depois do merge.
 - O Claude não faz merge sem o usuário pedir.
-- O CI (`ci.yml`) roda `npm run lint`, `vue-tsc --noEmit` e `npm run build` em PRs que mexem em `frontend/`. Outros checks: `pr-checks.yml` (título do PR, nome da branch e imagens novas) e `quality.yml` (knip e jscpd, só informativo).
+- O CI (`ci.yml`) roda `npm run lint`, `vue-tsc --noEmit` e `npm run build` em PRs que mexem em `frontend/`. Outros checks: `pr-checks.yml` (título do PR, nome da branch e imagens novas) e `quality.yml` (knip bloqueia código/export sem uso; jscpd bloqueia duplicação acima de 3%).
 - A página da issue no GitHub não atualiza sozinha: recarregue para ver o status novo.
 
 ## Convenções do frontend

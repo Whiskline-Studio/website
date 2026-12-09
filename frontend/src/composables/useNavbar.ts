@@ -7,7 +7,7 @@ import { useNavbarScroll } from './useNavbarScroll';
 import { useTranslations } from "./useTranslations";
 import { ref } from 'vue';
 
-export const isMobileMenuOpen = ref(false);
+const isMobileMenuOpen = ref(false);
 
 export function useNavbar() {
     const { t, currentLocale } = useTranslations();
