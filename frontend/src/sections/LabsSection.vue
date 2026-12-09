@@ -31,7 +31,7 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
                     </div>
 
                     <div class="mb-10">
-                        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
+                        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
                         <h2
                             class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
                             {{ t('labs.title') }}<span class="text-[#43cb9c]">.</span>

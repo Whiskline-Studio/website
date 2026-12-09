@@ -36,7 +36,7 @@ const handleMouseLeave = () => {
     <router-link :to="{ name: 'projectDetail', params: { id: project.id } }"
         class="card-container group h-full block relative" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
         <div ref="cardRef"
-            class="card-content bg-white/[0.04] backdrop-blur-xl border border-white/10 overflow-hidden shadow-2xl transition-all duration-300 ease-out group-hover:border-[#43cb9c]/40">
+            class="card-content bg-white/[0.06] border border-white/10 overflow-hidden shadow-2xl transition-all duration-300 ease-out group-hover:border-[#43cb9c]/40">
 
             <div class="pointer-events-none absolute -inset-px z-30 transition-opacity duration-300" :style="{
                 background: `radial-gradient(400px circle at ${spotlightStyle.left} ${spotlightStyle.top}, rgba(67, 203, 156, 0.1), transparent 80%)`,

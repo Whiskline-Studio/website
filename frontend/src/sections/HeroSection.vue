@@ -30,7 +30,7 @@ const scrollToSection = (id: string) => {
     </div>
 
     <div data-animate="badge"
-      class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/5 backdrop-blur-md transition-all duration-500 hover:border-[#43cb9c]/50">
+      class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/[0.08] transition-all duration-500 hover:border-[#43cb9c]/50">
 
       <div class="relative z-20 flex items-center gap-4 text-[11px] font-semibold tracking-[0.18em]">
         <span class="text-[#43cb9c] animate-pulse">●</span>
@@ -61,7 +61,7 @@ const scrollToSection = (id: string) => {
       </a>
 
       <a href="#contato" @click.prevent="scrollToSection('contato')"
-        class="group px-10 py-4 rounded-full border border-white/15 bg-white/5 backdrop-blur-md text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-[#43cb9c] hover:bg-[#43cb9c]/10 hover:-translate-y-1">
+        class="group px-10 py-4 rounded-full border border-white/15 bg-white/[0.08] text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-[#43cb9c] hover:bg-[#43cb9c]/10 hover:-translate-y-1">
         {{ t('hero.buttonContact') }}
       </a>
     </div>

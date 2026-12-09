@@ -29,7 +29,7 @@ const setContactReason = (reason: ContactReason) => {
 
         <div class="max-w-4xl mx-auto px-6 relative z-10 w-full">
             <div class="mb-16 text-left">
-                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
                 <h2 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
                     {{ t('contact.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>

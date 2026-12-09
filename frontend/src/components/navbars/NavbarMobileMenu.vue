@@ -31,7 +31,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
           <img src="@/assets/brand/lettering.webp" alt="Whiskline" class="h-9 object-contain" />
         </div>
         <button @click="isOpen = false" aria-label="Fechar menu"
-          class="w-11 h-11 rounded-full bg-white/10 border border-white/15 backdrop-blur-xl flex items-center justify-center text-white active:scale-90 transition">
+          class="w-11 h-11 rounded-full bg-white/15 border border-white/15 flex items-center justify-center text-white active:scale-90 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -72,7 +72,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 .nav-link .label { font-size: clamp(1.9rem, 7.5vw, 2.6rem); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
 .nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: #43cb9c; color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
 .nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px #43cb9c; opacity: 0; transition: opacity .3s; }
-.nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(14px); }
+.nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
 .nav-link.active .dot { opacity: 1; }
 .nav-link:active { background: rgba(67, 203, 156, .12); }
 

@@ -121,10 +121,8 @@ const modeOptions = computed<{ value: LogViewMode; label: string }[]>(() => [
   margin-bottom: 2.5rem;
   border-radius: 1.1rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.06);
   padding: 1rem;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 @media (min-width: 768px) {
   .filters {

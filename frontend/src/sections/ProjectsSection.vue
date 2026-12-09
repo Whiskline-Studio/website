@@ -18,7 +18,7 @@ const { currentLocale } = useTranslations();
 
     <div class="relative z-10 max-w-7xl mx-auto px-6">
       <header class="mb-20 text-left">
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.portfolio') }}</span></div>
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.portfolio') }}</span></div>
         
         <h2 class="text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-[0.85] mb-6">
           {{ t('portfolio.title') }}<span class="text-[#43cb9c]">.</span>
@@ -28,7 +28,7 @@ const { currentLocale } = useTranslations();
       </header>
 
       <router-link v-if="featured" :to="{ name: 'projectDetail', params: { id: featured.id } }"
-        class="featured group relative block mb-12 lg:mb-16 rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.06] backdrop-blur-2xl">
+        class="featured group relative block mb-12 lg:mb-16 rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.08]">
         <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#43cb9c]/25 blur-[100px] pointer-events-none"></div>
         <div class="relative grid lg:grid-cols-5 gap-0">
           <div class="lg:col-span-3 relative overflow-hidden min-h-[16rem]">

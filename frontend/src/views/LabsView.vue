@@ -16,7 +16,7 @@ const experimentList = ref(experiments);
 
             <section class="mb-20 relative max-w-6xl mx-auto">
                 <div class="flex flex-wrap items-center gap-3 mb-8">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10">
                         <span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span>
                         <span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span>
                     </div>
@@ -43,7 +43,8 @@ const experimentList = ref(experiments);
 
 <style scoped>
 .page-enter {
-    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* backwards: ao terminar não deixa `transform` na página (um ancestral com transform quebra o position:fixed do GlowBackground e cria uma camada do tamanho da página inteira) */
+    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 @keyframes fade-in {

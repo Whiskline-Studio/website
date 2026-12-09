@@ -19,10 +19,10 @@ watch(isOpen, (val) => {
 <template>
   <div>
     <header
-      class="fixed left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] z-50 flex items-center transition-all duration-500 border header-enter-animation"
+      class="fixed left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] z-50 flex items-center border header-enter-animation"
       :class="[
         shrunk ? 'top-3 lg:max-w-4xl rounded-full px-3 py-1.5' : 'top-5 max-w-7xl rounded-2xl p-2 md:p-3',
-        isScrolled || route.name !== 'home' ? 'bg-[#07110d]/60 backdrop-blur-2xl shadow-2xl' : 'bg-white/5 backdrop-blur-md border-white/10'
+        isScrolled || route.name !== 'home' ? 'bg-[#07110d]/90 shadow-2xl' : 'bg-white/[0.08] border-white/10'
       ]" 
       :style="{
         boxShadow: `inset 0 0 20px ${accentColor}30`,
@@ -46,7 +46,8 @@ watch(isOpen, (val) => {
 header {
   opacity: 0;
   transform: translate(-50%, -100%);
-  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  /* só o que muda de verdade: evita animar sombra/borda/transform durante o scroll */
+  transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1), max-width 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.5s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s, border-color 0.4s;
 }
 
 .nav-content-swap-enter-active,
