@@ -2,7 +2,6 @@
 import { useNavbar } from '../../composables/useNavbar';
 import { computed } from 'vue';
 import type { NavLink } from '../../data/config';
-import GlowBackground from '../anims/GlowBackground.vue';
 
 const { isOpen, routeList, communityLinks, isCommunity, isActive, handleLinkClick, t } = useNavbar();
 
@@ -23,8 +22,6 @@ const onLinkClick = (e: Event, item: NavLink) => {
 <template>
   <transition name="menu">
     <div v-if="isOpen" id="mobile-menu" class="mobile-menu-container" role="dialog" aria-modal="true">
-      <GlowBackground />
-
       <div class="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
         <div class="flex items-center">
           <img src="@/assets/brand/mark.svg" alt="" class="w-10 h-10 mr-2 object-contain" />
@@ -60,7 +57,13 @@ const onLinkClick = (e: Event, item: NavLink) => {
 
 <style scoped>
 .mobile-menu-container {
-  position: fixed; inset: 0; z-index: 999; background: #07110d; overflow: hidden;
+  position: fixed; inset: 0; z-index: 999; overflow: hidden;
+  /* brilho estático (o GlowBackground animado pesava na hora de abrir e travava a animação) */
+  background:
+    radial-gradient(42rem 42rem at -10% -5%, rgba(67, 203, 156, .22), transparent 70%),
+    radial-gradient(36rem 36rem at 110% 35%, rgba(54, 168, 128, .18), transparent 70%),
+    radial-gradient(30rem 30rem at 40% 105%, rgba(106, 229, 187, .12), transparent 70%),
+    #07110d;
   clip-path: circle(150% at calc(100% - 2.2rem) 2.6rem);
 }
 .nav-link {

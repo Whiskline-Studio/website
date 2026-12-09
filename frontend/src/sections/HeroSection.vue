@@ -33,7 +33,10 @@ const scrollToSection = (id: string) => {
       class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/[0.08] transition-all duration-500 hover:border-[#43cb9c]/50">
 
       <div class="relative z-20 flex items-center gap-4 text-[11px] font-semibold tracking-[0.18em]">
-        <span class="text-[#43cb9c] animate-pulse">●</span>
+        <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+          <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-[#43cb9c]"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-[#43cb9c]"></span>
+        </span>
         <span class="text-white/70 uppercase">{{ t('hero.badge') }}</span>
       </div>
     </div>
@@ -173,6 +176,31 @@ const scrollToSection = (id: string) => {
   .hero-section {
     justify-content: flex-start;
     padding-top: 10rem;
+  }
+}
+
+/* anel redondo que pulsa só com transform/opacity (o glifo ● com animate-pulse virava um quadrado no celular) */
+.status-ping {
+  animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-ping {
+    animation: none;
+    opacity: 0;
   }
 }
 
