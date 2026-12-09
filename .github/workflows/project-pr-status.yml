@@ -23,6 +23,7 @@ jobs:
           PROJECT_OWNER: Whiskline-Studio
           PROJECT_NUMBER: 2
           PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
           IS_DRAFT: ${{ github.event.pull_request.draft }}
           MERGED: ${{ github.event.pull_request.merged }}
         run: |

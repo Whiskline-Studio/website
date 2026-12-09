@@ -27,12 +27,22 @@ set_status() {
   echo "OK: $1 -> $STATUS_NAME"
 }
 
-# Se for um PR que fecha issues (Closes #N), move o card da issue em vez de criar um card para o PR.
-TARGETS=""
+# PR: move o card da issue, nunca cria um card para o PR.
+#   1) issues ligadas ao PR (Closes #N)
+#   2) senão, o número da issue no nome da branch (<tipo>/<nº>-<descrição>)
+#   3) senão, não faz nada (evita card duplicado/avulso no Project)
 if [[ "$ITEM_URL" == */pull/* ]]; then
   TARGETS=$(gh pr view "$ITEM_URL" --json closingIssuesReferences --jq '.closingIssuesReferences[].url')
+  if [ -z "$TARGETS" ] && [[ "${HEAD_REF:-}" =~ ^[a-z]+/([0-9]+)- ]]; then
+    TARGETS="https://github.com/${GITHUB_REPOSITORY}/issues/${BASH_REMATCH[1]}"
+  fi
+  if [ -z "$TARGETS" ]; then
+    echo "PR sem issue vinculada (Closes #N) e branch fora do padrão <tipo>/<nº>-<descrição>; nada a fazer."
+    exit 0
+  fi
+else
+  TARGETS="$ITEM_URL"
 fi
-[ -z "$TARGETS" ] && TARGETS="$ITEM_URL"
 
 while IFS= read -r url; do
   set_status "$url"
