@@ -1,1 +1,0 @@
-import{d as o,_ as r}from"./index-DMdt-oQZ.js";import{j as a,r as s,p as t,l as c}from"./vue-D5_-qrYh.js";const n=a({__name:"AuroraBackground",setup(_){const e=s(null);return o(e),(f,p)=>(c(),t("div",{ref_key:"root",ref:e,class:"holo-effect"},null,512))}}),d=r(n,[["__scopeId","data-v-6fd2a004"]]);export{d as A};
