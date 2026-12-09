@@ -57,6 +57,17 @@ npm run dev
 
 > O `backend/` ainda está em definição e não é necessário para rodar o site.
 
+### 📲 Instalar como app
+
+O site tem `manifest.webmanifest` e ícones em `frontend/public/` (ícones gerados do gato oficial do `brand-kit/`, com versão *maskable*). O nome e a descrição do manifest ficam em pt-BR, o idioma padrão do site, porque o manifest não é trilíngue.
+
+Para testar, rode `npm run build && npm run preview` e abra a URL em HTTPS (ou `localhost`):
+
+- **Chrome (desktop):** DevTools → Application → Manifest (sem erros) e o ícone de instalar na barra de endereço.
+- **Chrome (Android):** menu ⋮ → "Instalar app" / "Adicionar à tela inicial"; abre em tela cheia, sem barra de endereço.
+- **Safari (iOS):** Compartilhar → "Adicionar à Tela de Início"; usa o `apple-touch-icon`.
+- **Lighthouse:** não deve apontar erros de manifest. O prompt automático de instalação só aparece depois do Service Worker (issue seguinte).
+
 ---
 
 ## 🛠️ Stack
