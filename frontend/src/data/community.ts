@@ -132,9 +132,9 @@ export const GUIDE_CATEGORY_KINDS = ["recipes", "items", "characters", "mechanic
 export type GuideCategoryKind = (typeof GUIDE_CATEGORY_KINDS)[number];
 
 /**
- * ATENÇÃO: o progresso do jogador é salvo pelos `id` (de entradas e de itens de checklist).
+ * ATENÇÃO: o progresso do jogador é salvo pelos `id` (do guia, das entradas e dos itens de checklist).
  * Nunca mude um `id` já publicado: renomear o texto é seguro, trocar o `id` apaga o progresso.
- * Ao renomear/remover ids de propósito, suba o `version` do guia para migrar o progresso salvo.
+ * Ao renomear/remover ids de propósito, suba o `version` do arquivo para migrar o progresso salvo.
  */
 export type GuideEntry = {
     /** Estável e único dentro do guia (ex.: "receita-bolo-de-mel"). */
@@ -165,13 +165,27 @@ export type Checklist = {
     items: ChecklistItem[];
 };
 
+/** Um guia. Um projeto pode ter vários (ex.: dicas da comunidade, receitas, bestiário). */
 export type Guide = {
+    /** Estável e único dentro do arquivo do projeto (vai na URL: ?guia=<id>). */
+    id: string;
+    title: LocalizedText;
+    /** Quem escreveu, quando não é o estúdio (ex.: guia da comunidade). */
+    author?: string;
+    /** Link da fonte original (https), quando o guia veio de outro lugar. */
+    sourceUrl?: string;
+    categories: GuideCategory[];
+    checklists: Checklist[];
+};
+
+/** Conteúdo do arquivo guides/[projectId].json. */
+export type ProjectGuides = {
     /** Mesmo id de src/data/projects.ts (e do nome do arquivo). */
     projectId: string;
-    /** Versão do conteúdo/ids do guia; suba ao renomear ou remover ids. */
+    /** Versão dos ids do arquivo; suba ao renomear ou remover ids. */
     version: number;
     /** Data ISO da última atualização do arquivo. */
     updatedAt: string;
-    categories: GuideCategory[];
-    checklists: Checklist[];
+    /** Pelo menos um. Ids únicos entre si. */
+    guides: Guide[];
 };

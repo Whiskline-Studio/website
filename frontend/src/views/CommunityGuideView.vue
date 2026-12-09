@@ -11,6 +11,7 @@ import CommunityStateBox from "../components/CommunityStateBox.vue";
 import LogStatusBadge from "../components/LogStatusBadge.vue";
 import GuideCategorySection from "../components/GuideCategorySection.vue";
 import GuideChecklists from "../components/GuideChecklists.vue";
+import GuidePicker from "../components/GuidePicker.vue";
 
 type Tab = "guide" | "checklist";
 const TABS: Tab[] = ["guide", "checklist"];
@@ -28,13 +29,26 @@ const projectName = computed(() => (project.value ? project.value[currentLocale.
 const status = computed(() => logs.value.find((log) => log.projectId === projectId.value)?.status);
 const accent = computed(() => project.value?.accentColor ?? "#43cb9c");
 // projeto inexistente: título genérico em vez do id digitado na URL
-const pageTitle = computed(() => (project.value ? t("community.archives.guideOf", { name: projectName.value }) : t("community.archives.title")));
+const pageTitle = computed(() => {
+  if (!project.value) return t("community.archives.title");
+  return guide.value ? text(guide.value.title) : t("community.archives.guideOf", { name: projectName.value });
+});
 
-const { guide, loading, error, noGuide, reload } = useGuide(projectId);
+const { guides, updatedAt: updatedIso, loading, error, noGuide, reload, text } = useGuide(projectId);
 
-// aba na URL (?aba=checklist): o link abre direto na aba certa
+// guia e aba na URL (?guia=receitas-de-crafting&aba=checklist): o link abre direto no lugar certo
+const guideId = ref(String(route.query.guia ?? ""));
+const guide = computed(() => guides.value.find((g) => g.id === guideId.value) ?? guides.value[0]);
 const tab = ref<Tab>(route.query.aba === "checklist" ? "checklist" : "guide");
-watch(tab, (value) => router.replace({ query: value === "guide" ? {} : { aba: value } }));
+// sem checklists no guia escolhido, só há a aba "Guia" (e as abas nem aparecem)
+const hasChecklists = computed(() => !!guide.value?.checklists.length);
+const activeTab = computed<Tab>(() => (hasChecklists.value ? tab.value : "guide"));
+watch([() => guide.value?.id, activeTab], ([id, current]) => {
+  const query: Record<string, string> = {};
+  if (id && id !== guides.value[0]?.id) query.guia = id;
+  if (current === "checklist") query.aba = current;
+  router.replace({ query });
+});
 const tabId = (value: Tab) => `guide-tab-${value}`;
 const onTabKey = (event: KeyboardEvent) => {
   if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -43,13 +57,13 @@ const onTabKey = (event: KeyboardEvent) => {
 };
 
 const updatedAt = computed(() =>
-  guide.value
+  updatedIso.value
     ? new Intl.DateTimeFormat(currentLocale.value === "en" ? "en-US" : currentLocale.value === "es" ? "es-ES" : "pt-BR", {
         day: "numeric",
         month: "long",
         year: "numeric",
         timeZone: "UTC",
-      }).format(new Date(guide.value.updatedAt))
+      }).format(new Date(updatedIso.value))
     : "",
 );
 
@@ -70,9 +84,15 @@ useHead({ title: () => `${pageTitle.value} | Whiskline Community` });
         </router-link>
       </div>
       <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter leading-[0.9] mb-4 break-words">
-        {{ pageTitle }}<span class="text-[var(--wl-mint)]">.</span>
+        {{ pageTitle }}<span v-if="!/[!?.]$/.test(pageTitle)" class="text-[var(--wl-mint)]">.</span>
       </h1>
-      <p v-if="guide" class="font-mono text-[11px] text-white/60">{{ t("community.archives.updated", { date: updatedAt }) }}</p>
+      <p v-if="guide" class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-white/60">
+        <span v-if="guide.author">{{ t("community.archives.by", { author: guide.author }) }}</span>
+        <a v-if="guide.sourceUrl" :href="guide.sourceUrl" target="_blank" rel="noopener noreferrer" class="text-[var(--wl-mint-light)] hover:underline">
+          {{ t("community.archives.source") }} <span aria-hidden="true">↗</span>
+        </a>
+        <span>{{ t("community.archives.updated", { date: updatedAt }) }}</span>
+      </p>
     </template>
 
     <!-- projeto que não existe -->
@@ -90,32 +110,33 @@ useHead({ title: () => `${pageTitle.value} | Whiskline Community` });
     <CommunityStateBox v-else-if="noGuide || !guide" :message="t('community.archives.noGuide')" />
 
     <template v-else>
-      <div class="mb-8 inline-flex gap-1 rounded-full border border-white/10 bg-black/30 p-1" role="tablist" :aria-label="t('community.archives.tabsLabel')" @keydown="onTabKey">
+      <GuidePicker v-if="guides.length > 1" :model-value="guide.id" :guides="guides" @update:model-value="guideId = $event" />
+
+      <div v-if="hasChecklists" class="mb-8 inline-flex gap-1 rounded-full border border-white/10 bg-black/30 p-1" role="tablist" :aria-label="t('community.archives.tabsLabel')" @keydown="onTabKey">
         <button
           v-for="value in TABS"
           :id="tabId(value)"
           :key="value"
           type="button"
           role="tab"
-          :aria-selected="tab === value"
+          :aria-selected="activeTab === value"
           :aria-controls="`guide-panel-${value}`"
-          :tabindex="tab === value ? 0 : -1"
+          :tabindex="activeTab === value ? 0 : -1"
           class="rounded-full px-5 py-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--wl-mint)]"
-          :class="tab === value ? 'bg-[var(--wl-mint)] text-[var(--wl-ink)]' : 'text-white/70 hover:text-white'"
+          :class="activeTab === value ? 'bg-[var(--wl-mint)] text-[var(--wl-ink)]' : 'text-white/70 hover:text-white'"
           @click="tab = value"
         >
           {{ t(value === "guide" ? "community.archives.tabGuide" : "community.archives.tabChecklist") }}
         </button>
       </div>
 
-      <div id="guide-panel-guide" role="tabpanel" :aria-labelledby="tabId('guide')" :hidden="tab !== 'guide'">
+      <div id="guide-panel-guide" role="tabpanel" :aria-labelledby="tabId('guide')" :hidden="activeTab !== 'guide'">
         <div class="space-y-6">
           <GuideCategorySection v-for="category in guide.categories" :key="category.id" :category="category" />
         </div>
       </div>
-      <div id="guide-panel-checklist" role="tabpanel" :aria-labelledby="tabId('checklist')" :hidden="tab !== 'checklist'">
-        <GuideChecklists v-if="guide.checklists.length" :checklists="guide.checklists" />
-        <CommunityStateBox v-else :message="t('community.archives.noChecklist')" />
+      <div id="guide-panel-checklist" role="tabpanel" :aria-labelledby="tabId('checklist')" :hidden="activeTab !== 'checklist'">
+        <GuideChecklists v-if="hasChecklists" :checklists="guide.checklists" />
       </div>
     </template>
   </CommunityPageShell>
