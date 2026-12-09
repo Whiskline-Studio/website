@@ -16,11 +16,11 @@ export type CommunitySection = {
 export const communitySections: CommunitySection[] = [
     {
         id: "updates",
-        to: "/community/updates",
+        to: "/community/logs",
         titleKey: "community.nav.updates",
         descKey: "community.sections.updates",
         icon: "bolt",
-        ready: false,
+        ready: true,
     },
     {
         id: "archives",

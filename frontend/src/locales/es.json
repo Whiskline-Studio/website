@@ -174,6 +174,15 @@
             "showChanges": "Ver cambios",
             "hideChanges": "Ocultar cambios"
         },
+        "logs": {
+            "title": "Notas de versión",
+            "subtitle": "Todo lo que cambió en nuestros proyectos, de lo más reciente a lo más antiguo.",
+            "back": "Volver al hub",
+            "error": "No se pudieron cargar las notas de versión.",
+            "retry": "Intentar de nuevo",
+            "empty": "Aún no hay notas de versión publicadas.",
+            "loading": "Cargando notas de versión"
+        },
         "live": "En vivo",
         "soon": "Próximamente",
         "open": "Abrir"

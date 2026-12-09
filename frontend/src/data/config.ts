@@ -31,6 +31,6 @@ export const navLinks: NavLink[] = [
 export const communityLinks: NavLink[] = [
     { href: "hub", labelKey: "community.nav.hub", to: "/community" },
     { href: "archives", labelKey: "community.nav.archives", to: "/community/archives" },
-    { href: "updates", labelKey: "community.nav.updates", to: "/community/updates" },
+    { href: "updates", labelKey: "community.nav.updates", to: "/community/logs" },
     { href: "vault", labelKey: "community.nav.vault", to: "/community/vault" },
 ];
