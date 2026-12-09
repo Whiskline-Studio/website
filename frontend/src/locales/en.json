@@ -172,7 +172,8 @@
         },
         "log": {
             "showChanges": "Show changes",
-            "hideChanges": "Hide changes"
+            "hideChanges": "Hide changes",
+            "devNotice": "In development: subject to bugs and changes."
         },
         "logs": {
             "title": "Patch notes",
@@ -181,7 +182,25 @@
             "error": "Couldn't load the patch notes.",
             "retry": "Try again",
             "empty": "No patch notes published yet.",
-            "loading": "Loading patch notes"
+            "loading": "Loading patch notes",
+            "searchLabel": "Search patch notes",
+            "searchPlaceholder": "Search by title, change or version...",
+            "projectLabel": "Project",
+            "allProjects": "All",
+            "statusLabel": "Status",
+            "allStatuses": "All",
+            "modeLabel": "Reading mode",
+            "modeQuick": "Quick read",
+            "modeFull": "Full changelog",
+            "resultsOne": "{n} result",
+            "resultsOther": "{n} results",
+            "clear": "Clear filters",
+            "emptyFiltered": "No patch notes match these filters.",
+            "filtersToggle": "Filters",
+            "removeFilter": "Remove filter",
+            "countOne": "{n} patch note",
+            "countOther": "{n} patch notes",
+            "latest": "Latest"
         },
         "live": "Live",
         "soon": "Coming soon",

@@ -1,18 +1,16 @@
 import { computed, ref } from "vue";
 import {
+    LOG_STATUSES,
     LOG_SUMMARY_MAX,
     type CommunityManifest,
     type DevLog,
     type LogLocale,
-    type LogStatus,
     type LogTranslation,
     type ManifestProject,
 } from "../data/community";
 
 // Único ponto que sabe de onde vêm os devlogs (hoje: JSON estático; ver issue #7).
 const MANIFEST_URL = `${import.meta.env.BASE_URL}data/community/manifest.json`;
-
-const STATUSES: LogStatus[] = ["released", "in_test", "in_dev"];
 
 // Cache de módulo: o JSON é buscado uma vez e compartilhado entre as páginas.
 const manifest = ref<CommunityManifest | null>(null);
@@ -43,7 +41,7 @@ function isDevLog(value: unknown): value is DevLog {
         !Number.isNaN(Date.parse(value.date)) &&
         (value.version === undefined || typeof value.version === "string") &&
         typeof value.status === "string" &&
-        (STATUSES as string[]).includes(value.status) &&
+        (LOG_STATUSES as string[]).includes(value.status) &&
         isTranslation(value.pt) &&
         (value.en === undefined || isTranslation(value.en)) &&
         (value.es === undefined || isTranslation(value.es))
