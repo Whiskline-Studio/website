@@ -221,5 +221,11 @@
         ]
       }
     }
+  ],
+  "guides": [
+    {
+      "projectId": "tales-of-bloomrise",
+      "version": 1
+    }
   ]
 }
