@@ -1,6 +1,6 @@
 name: Qualidade - código morto e duplicado
 
-# Informativo: não bloqueia o PR (continue-on-error). Serve para enxergar
+# Informativo: não bloqueia o PR (cada passo vira aviso em vez de falhar). Serve para enxergar
 # arquivos/exports sem uso (knip) e código copiado (jscpd).
 # Tudo gratuito: ferramentas open source rodando via npx, sem entrar no package.json.
 
@@ -20,7 +20,6 @@ concurrency:
 jobs:
   dead-and-duplicated:
     runs-on: ubuntu-latest
-    continue-on-error: true
     defaults:
       run:
         working-directory: frontend
@@ -36,7 +35,8 @@ jobs:
       - run: npm ci
 
       - name: Arquivos, exports e dependências sem uso (knip)
-        run: npx --yes knip@5 --no-progress
+        # knip sai com código 1 quando acha algo; aqui vira aviso para o jscpd rodar e o PR não ficar vermelho
+        run: npx --yes knip@5 --no-progress || echo "::warning::knip encontrou itens sem uso (informativo, não bloqueia)"
 
       - name: Código duplicado (jscpd)
         run: >
@@ -44,3 +44,4 @@ jobs:
           --min-lines 8 --min-tokens 70
           --reporters console
           --ignore "**/locales/**,**/data/**"
+          || echo "::warning::jscpd encontrou código duplicado (informativo, não bloqueia)"
