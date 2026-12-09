@@ -115,10 +115,18 @@
         "ctaSubtitle": "Explore os mundos que criámos e veja a nossa paixão em ação.",
         "ctaButton": "Veja Nossos Projetos",
         "metaDescription": "Na Whiskline Studio, transformamos ideias em experiências digitais únicas. Desenvolvemos jogos, sites e aplicativos com foco em design moderno, performance otimizada e interações que encantam e envolvem os usuários.",
-        "originTitle": "Behind the Whiskers",
-        "originText": "O nome Whiskline nasce da fusão entre Whiskers (bigodes) e Line (linha). Uma homenagem à precisão dos sentidos felinos aplicada ao desenvolvimento.",
-        "cat1Note": "Unit_01 // Chief_Purr_Officer",
-        "cat2Note": "Unit_02 // Creative_Lead"
+        "originTitle": "Os gatos por trás do nome",
+        "originText": "Ollie e Smoke são os gatos que inspiraram o nome e a identidade do estúdio. Whiskline nasce da fusão entre Whiskers (bigodes) e Line (linha): uma homenagem à precisão dos sentidos felinos aplicada ao desenvolvimento. O gatinho do nosso ícone nasceu dessa inspiração.",
+        "cat1Note": "Ollie // Chief_Purr_Officer",
+        "cat2Note": "Smoke // Creative_Lead",
+        "teamTitle": "Os Whiskers",
+        "teamSubtitle": "O time por trás das linhas.",
+        "teamMinelliRole": "Fundador · Dev",
+        "teamMinelliText": "Código, design e tudo o que fica no meio.",
+        "teamRayyRole": "Fundadora · Ideias e testes",
+        "teamRayyText": "Ajuda a pensar o que vem a seguir e testa tudo antes de chegar até você.",
+        "teamPauloRole": "Dev",
+        "teamPauloText": "Desenvolvimento, lado a lado com a equipe."
     },
     "labs": {
         "title": "Nosso Laboratório Criativo",

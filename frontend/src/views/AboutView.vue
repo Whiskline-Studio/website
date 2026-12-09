@@ -4,16 +4,19 @@ import { useHead } from '@vueuse/head';
 import { useTranslations } from "../composables/useTranslations";
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import AuroraBackground from '../components/anims/AuroraBackground.vue';
+import { team } from '../data/team';
 
 const { t } = useTranslations();
 
 const missionRef = ref(null);
 const originRef = ref(null);
+const teamRef = ref(null);
 const pillarsRef = ref(null);
 const ctaRef = ref(null);
 
 const { isVisible: isMissionVisible } = useAnimateOnScroll(missionRef);
 const { isVisible: isOriginVisible } = useAnimateOnScroll(originRef);
+const { isVisible: isTeamVisible } = useAnimateOnScroll(teamRef);
 const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
 
 useHead({
@@ -85,7 +88,7 @@ useHead({
                         </div>
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            Behind the Whiskers<span class="text-[#43cb9c]">.</span>
+                            {{ t('aboutPage.originTitle') }}<span class="text-[#43cb9c]">.</span>
                         </h2>
                     </div>
 
@@ -109,12 +112,11 @@ useHead({
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img src="@/assets/cat1.jpg" alt="Cat Unit 01"
+                                    <img src="@/assets/cat1.jpg" alt="Ollie"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                                        <span class="font-mono text-[10px] text-white/50 uppercase">Ollie //
-                                            Chief_Purr_Officer</span>
+                                        <span class="font-mono text-[10px] text-white/50 uppercase">{{ t('aboutPage.cat1Note') }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -124,16 +126,45 @@ useHead({
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img src="@/assets/cat2.jpg" alt="Cat Unit 02"
+                                    <img src="@/assets/cat2.jpg" alt="Smoke"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                                        <span class="font-mono text-[10px] text-white/50 uppercase">Smoke //
-                                            Creative_Lead</span>
+                                        <span class="font-mono text-[10px] text-white/50 uppercase">{{ t('aboutPage.cat2Note') }}</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </section>
+
+                <section ref="teamRef" class="mb-40 transition-all duration-1000 ease-out"
+                    :class="isTeamVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'">
+                    <div class="mb-12 text-left">
+                        <h2
+                            class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
+                            {{ t('aboutPage.teamTitle') }}<span class="text-[#43cb9c]">.</span>
+                        </h2>
+                        <p class="text-gray-400 text-lg font-light mt-4">{{ t('aboutPage.teamSubtitle') }}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16 md:items-start">
+                        <article v-for="(member, i) in team" :key="member.id" class="team-card group relative"
+                            :class="['md:mt-0', 'md:mt-20', 'md:mt-8'][i]" :style="{ '--accent': member.accent }">
+                            <span
+                                class="absolute -top-10 -right-2 z-0 font-black italic text-[7rem] leading-none text-white/[0.04] select-none pointer-events-none">0{{ i + 1 }}</span>
+                            <div class="team-glow"></div>
+                            <div class="team-photo" :class="['-rotate-3', 'rotate-2', '-rotate-2'][i]">
+                                <img :src="member.avatar" :alt="member.name" loading="lazy" class="w-full h-full object-contain" />
+                            </div>
+                            <div
+                                class="relative z-10 -mt-10 mx-4 rounded-2xl bg-[#0d1b15]/80 backdrop-blur-xl border border-white/10 p-6 transition-all duration-500 team-info">
+                                <h3 class="text-3xl font-black uppercase italic tracking-tight text-white">{{ member.name }}</h3>
+                                <p class="inline-block font-mono text-[10px] uppercase tracking-[0.25em] mt-2 mb-3 px-3 py-1 rounded-full border"
+                                    :style="{ color: member.accent, borderColor: member.accent + '55' }">{{ t(member.roleKey) }}</p>
+                                <p class="text-gray-400 font-light text-sm leading-relaxed">{{ t(member.textKey) }}</p>
+                            </div>
+                        </article>
                     </div>
                 </section>
 
@@ -198,6 +229,41 @@ useHead({
 </template>
 
 <style scoped>
+.team-photo {
+    position: relative;
+    z-index: 5;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, #0d1b15) 0%, #0d1b15 75%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.team-card:hover .team-photo {
+    transform: rotate(0deg) translateY(-8px) scale(1.03);
+}
+
+.team-card:hover .team-info {
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.team-glow {
+    position: absolute;
+    inset: 10% 5% auto;
+    height: 70%;
+    background: var(--accent);
+    opacity: 0.18;
+    filter: blur(60px);
+    border-radius: 9999px;
+    transition: opacity 0.6s;
+}
+
+.team-card:hover .team-glow {
+    opacity: 0.35;
+}
+
 .page-enter {
     animation: page-enter-animation 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
