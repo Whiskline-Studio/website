@@ -1,0 +1,13 @@
+{
+  "name": "whiskline-studio",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Atalhos na raiz para rodar o frontend sem entrar na pasta.",
+  "scripts": {
+    "install:all": "npm --prefix frontend install",
+    "frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "deploy": "npm --prefix frontend run deploy",
+    "typecheck": "cd frontend && npx vue-tsc --noEmit"
+  }
+}

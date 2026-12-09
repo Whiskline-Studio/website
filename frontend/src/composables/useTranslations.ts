@@ -8,7 +8,8 @@ export type Locale = "en" | "pt" | "es";
 const savedLanguage = localStorage.getItem("user-language") as Locale;
 const defaultLocale: Locale = savedLanguage || "pt";
 
-const currentLocale = ref<Locale>(defaultLocale);
+// null = usuario ainda nao escolheu o idioma (o modal de idioma aparece; ver App.vue e main.ts)
+const currentLocale = ref<Locale | null>(defaultLocale);
 
 const translations: Record<Locale, Record<string, any>> = {
   en,
@@ -18,7 +19,7 @@ const translations: Record<Locale, Record<string, any>> = {
 
 function t(key: string, params: Record<string, string | number> = {}): string {
   const parts = key.split(".");
-  let text: any = translations[currentLocale.value];
+  let text: any = translations[currentLocale.value ?? "pt"];
 
   for (const part of parts) {
     if (text && typeof text === "object" && part in text) {
