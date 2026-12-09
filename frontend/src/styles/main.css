@@ -32,6 +32,7 @@ html {
 .card-content:hover, .card-wrapper:hover > div { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 70px -28px rgba(67, 203, 156, 0.35) !important; }
 
 /* durante a cobertura da transicao, congela as animacoes da pagina para liberar a GPU */
+.is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
 html.pt-cover main *, html.pt-cover main *::before, html.pt-cover main *::after { animation-play-state: paused !important; }
 
 /* cursor da marca substitui o do sistema em telas com mouse (campos de texto mantem o cursor de texto) */

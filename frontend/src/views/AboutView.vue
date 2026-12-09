@@ -59,7 +59,7 @@ useHead({
                         <div
                             class="absolute inset-0 bg-[#43cb9c]/20 blur-[60px] rounded-full group-hover:bg-[#43cb9c]/40 transition-colors duration-700">
                         </div>
-                        <img src="@/assets/brand/icon-no-glow.png" alt="Whiskline Icon" fetchpriority="high"
+                        <img src="@/assets/brand/icon-no-glow.webp" alt="Whiskline Icon" fetchpriority="high"
                             class="relative z-10 w-56 h-56 animate-float" />
                     </div>
 
@@ -112,7 +112,7 @@ useHead({
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img src="@/assets/cat1.jpg" alt="Ollie"
+                                    <img loading="lazy" decoding="async" src="@/assets/cat1.webp" alt="Ollie"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
@@ -126,7 +126,7 @@ useHead({
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img src="@/assets/cat2.jpg" alt="Smoke"
+                                    <img loading="lazy" decoding="async" src="@/assets/cat2.webp" alt="Smoke"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">

@@ -127,7 +127,7 @@ export const experiments: Experiment[] = [
     },
     {
         id: "conversor-universal",
-        media: "/projects/conversor.png",
+        media: "/projects/conversor.webp",
         pt: {
             title: "Conversor Universal",
             description: "Suite de ferramentas online para converter, editar e otimizar imagens e áudios direto no navegador: compressor, editor, marca d'água, cortador de áudio, QR Code e mais.",

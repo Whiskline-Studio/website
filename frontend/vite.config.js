@@ -16,6 +16,18 @@ export default defineConfig({
   ],
   base: '/',
 
+  build: {
+    rollupOptions: {
+      output: {
+        // separa as libs estaveis: ficam em cache entre deploys do codigo do site
+        manualChunks: {
+          vue: ['vue', 'vue-router', 'pinia'],
+          vueuse: ['@vueuse/core', '@vueuse/head'],
+        },
+      },
+    },
+  },
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

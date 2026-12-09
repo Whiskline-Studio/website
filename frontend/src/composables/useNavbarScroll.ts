@@ -12,7 +12,7 @@ export function useNavbarScroll(routeList: NavLink[]) {
     let observer: IntersectionObserver;
 
     onMounted(() => {
-        window.addEventListener('scroll', handleScrollStyle);
+        window.addEventListener('scroll', handleScrollStyle, { passive: true });
 
         const sections = routeList.map(link => document.getElementById(link.href)).filter(Boolean) as HTMLElement[];
         if (sections.length === 0) return;

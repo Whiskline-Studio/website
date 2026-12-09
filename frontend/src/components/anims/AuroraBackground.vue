@@ -1,7 +1,15 @@
 <!-- AuroraBackground.vue -->
 <template>
-  <div class="holo-effect"></div>
+  <div ref="root" class="holo-effect"></div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useOffscreenPause } from '../../composables/useOffscreenPause';
+
+const root = ref<HTMLElement | null>(null);
+useOffscreenPause(root);
+</script>
 
 <style scoped>
 .holo-effect {
@@ -15,6 +23,11 @@
     radial-gradient(circle at 85% 75%, hsla(260, 64%, 62%, 0.3), transparent 50%);
   filter: blur(80px);
   animation: aurora-animation 15s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-effect { animation: none; }
 }
 
 @keyframes aurora-animation {

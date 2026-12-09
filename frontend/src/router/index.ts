@@ -1,17 +1,12 @@
 import { createRouter, createWebHistory, RouteRecordRaw, START_LOCATION } from 'vue-router';
 import { coverScreen, revealScreen } from '../composables/usePageTransition';
-import NotFoundView from '../views/NotFoundView.vue';
-import HomeView from '../views/HomeView.vue';
-import ProjectDetailView from '../views/ProjectDetailView.vue';
-import AboutView from '../views/AboutView.vue';
-import LabsView from '../views/LabsView.vue';
 import { communityEnabled } from '../data/config';
 
 const routes: Array<RouteRecordRaw> = [
-    { path: '/', name: 'home', component: HomeView },
-    { path: '/sobre', name: 'about', component: AboutView },
-    { path: '/projeto/:id', name: 'projectDetail', component: ProjectDetailView, props: true },
-    { path: '/labs', name: 'labs', component: LabsView },
+    { path: '/', name: 'home', component: () => import('../views/HomeView.vue') },
+    { path: '/sobre', name: 'about', component: () => import('../views/AboutView.vue') },
+    { path: '/projeto/:id', name: 'projectDetail', component: () => import('../views/ProjectDetailView.vue'), props: true },
+    { path: '/labs', name: 'labs', component: () => import('../views/LabsView.vue') },
     // Community só existe quando a feature flag estiver ligada (ver data/config.ts)
     ...(communityEnabled
         ? [{ path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') }]
@@ -19,7 +14,7 @@ const routes: Array<RouteRecordRaw> = [
     {
         path: '/:pathMatch(.*)*',
         name: 'NotFound',
-        component: NotFoundView
+        component: () => import('../views/NotFoundView.vue')
     }
 ];
 

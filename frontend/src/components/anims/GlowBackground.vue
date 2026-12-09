@@ -1,5 +1,5 @@
 <template>
-    <div class="glow-bg" aria-hidden="true">
+    <div ref="root" class="glow-bg" aria-hidden="true">
         <span class="orb o1"></span>
         <span class="orb o2"></span>
         <span class="orb o3"></span>
@@ -10,6 +10,14 @@
         <span class="glass g5"></span>
     </div>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useOffscreenPause } from '../../composables/useOffscreenPause';
+
+const root = ref<HTMLElement | null>(null);
+useOffscreenPause(root);
+</script>
 
 <style scoped>
 .glow-bg {

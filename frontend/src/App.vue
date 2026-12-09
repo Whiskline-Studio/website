@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, defineAsyncComponent } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
 import FullScreenLoader from './components/FullScreenLoader.vue';
 import NavbarMain from './sections/NavbarMain.vue';
 import FooterMain from './sections/FooterMain.vue';
-import LanguageModal from './components/LanguageModal.vue';
+const LanguageModal = defineAsyncComponent(() => import('./components/LanguageModal.vue'));
 import { useTranslations } from './composables/useTranslations';
-import WhisklineCLI from './components/WhisklineCLI.vue';
+const WhisklineCLI = defineAsyncComponent(() => import('./components/WhisklineCLI.vue'));
 import CustomCursor from './components/CustomCursor.vue';
 import PageTransition from './components/PageTransition.vue';
-import BackToTop from './components/BackToTop.vue';
-import MascotGuide from './components/MascotGuide.vue';
-import ConsentBanner from './components/ConsentBanner.vue';
+const BackToTop = defineAsyncComponent(() => import('./components/BackToTop.vue'));
+const MascotGuide = defineAsyncComponent(() => import('./components/MascotGuide.vue'));
+const ConsentBanner = defineAsyncComponent(() => import('./components/ConsentBanner.vue'));
 
 const isLoading = ref(true);
 const showLanguageModal = ref(false);

@@ -1,5 +1,4 @@
 import { ref } from 'vue';
-import emailjs from "emailjs-com";
 
 export type FormStatus = {
     type: 'success' | 'error' | null;
@@ -23,6 +22,7 @@ export function useContactForm() {
         sending.value = true;
 
         try {
+            const { default: emailjs } = await import('emailjs-com');
             await emailjs.send(
                 'service_n3p2vvq',
                 'template_x1kcwzf',

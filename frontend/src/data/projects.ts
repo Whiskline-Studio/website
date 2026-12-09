@@ -398,10 +398,10 @@ export const projects: Project[] = [
   },
   {
     id: "asciifish",
-    image: "/projects/asciifish-banner.png",
+    image: "/projects/asciifish-banner.webp",
     link: "https://github.com/joseminelli/AsciiFish",
     platform: "Github",
-    bannerImage: "/projects/asciifish-banner.png",
+    bannerImage: "/projects/asciifish-banner.webp",
     tags: ["Flutter", "Dart", "Windows", "Desktop Pet"],
     accentColor: "#38bdf8",
     pt: {
@@ -429,16 +429,16 @@ export const projects: Project[] = [
         "ASCII Fish Pet es una franja transparente del ancho de la pantalla, justo encima de la barra de tareas, con agua, plantas, burbujas y un pez hecho de caracteres que nada, come, salta fuera del agua y evoluciona a medida que lo cuidas. El fondo es transparente y los clics atraviesan la ventana, por lo que no estorba lo que estás haciendo. Vive en la bandeja de Windows, tiene modo widget, animación a 60 FPS, cuidados (hambre, ánimo y limpieza), evolución del pez, logros y una tienda con temas, colores, alimentos y compañeros animados como un cangrejo y un calamar.",
     },
     gallery: [
-      "/projects/asciifish-promo.png",
-      "/projects/asciifish-screenshot-apps.png",
+      "/projects/asciifish-promo.webp",
+      "/projects/asciifish-screenshot-apps.webp",
     ],
   },
   {
     id: "wiki-tales-of-bloomrise",
-    image: "/projects/wiki-bloomrise.png",
+    image: "/projects/wiki-bloomrise.webp",
     link: "https://wiki.talesofbloomrise.com/",
     platform: "Website",
-    bannerImage: "/projects/wiki-bloomrise.png",
+    bannerImage: "/projects/wiki-bloomrise.webp",
     tags: ["Astro", "Pagefind", "Web", "Multilingual"],
     accentColor: "#a3e635",
     pt: {
@@ -469,10 +469,10 @@ export const projects: Project[] = [
   },
   {
     id: "territorium",
-    image: "/projects/territorium.png",
+    image: "/projects/territorium.webp",
     link: "https://territorium-green.vercel.app",
     platform: "Website",
-    bannerImage: "/projects/territorium.png",
+    bannerImage: "/projects/territorium.webp",
     tags: ["Vue.js", "TypeScript", "Tailwind CSS", "UI/UX Design"],
     accentColor: "#517750",
     pt: {

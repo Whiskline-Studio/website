@@ -9,22 +9,34 @@ const text = ref(false);
 const down = ref(false);
 const visible = ref(false);
 
-let mx = 0, my = 0, rx = 0, ry = 0, raf = 0;
+let mx = 0, my = 0, rx = 0, ry = 0, raf = 0, hoverRaf = 0;
+let lastTarget: EventTarget | null = null;
+
+// so classifica o alvo (closest e caro) uma vez por frame
+const classify = () => {
+    hoverRaf = 0;
+    const el = lastTarget as HTMLElement | null;
+    if (!el || !el.closest) return;
+    text.value = !!el.closest('input, textarea, [contenteditable="true"]');
+    hover.value = !text.value && !!el.closest('a, button, [role="button"], summary, label, select, .cursor-pointer');
+};
 
 const onMove = (e: MouseEvent) => {
     mx = e.clientX; my = e.clientY;
     if (!visible.value) { visible.value = true; rx = mx; ry = my; }
-    const el = e.target as HTMLElement | null;
-    if (!el) return;
-    text.value = !!el.closest('input, textarea, [contenteditable="true"]');
-    hover.value = !text.value && !!el.closest('a, button, [role="button"], summary, label, select, .cursor-pointer');
+    lastTarget = e.target;
+    if (!hoverRaf) hoverRaf = requestAnimationFrame(classify);
     if (dot.value) dot.value.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+    // acorda o loop do anel se estava dormindo
+    if (!raf) raf = requestAnimationFrame(tick);
 };
 
+// o anel segue com suavizacao; quando alcanca o ponto o loop dorme (sem custo parado)
 const tick = () => {
     rx += (mx - rx) * 0.18;
     ry += (my - ry) * 0.18;
     if (ring.value) ring.value.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+    if (Math.abs(mx - rx) < 0.1 && Math.abs(my - ry) < 0.1) { raf = 0; return; }
     raf = requestAnimationFrame(tick);
 };
 
@@ -37,7 +49,6 @@ onMounted(() => {
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
     document.documentElement.addEventListener('mouseleave', onLeave);
-    raf = requestAnimationFrame(tick);
 });
 onUnmounted(() => {
     window.removeEventListener('mousemove', onMove);
@@ -45,6 +56,7 @@ onUnmounted(() => {
     window.removeEventListener('mouseup', onUp);
     document.documentElement.removeEventListener('mouseleave', onLeave);
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(hoverRaf);
 });
 </script>
 

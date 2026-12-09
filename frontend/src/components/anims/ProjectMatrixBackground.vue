@@ -1,5 +1,5 @@
 <template>
-    <div class="matrix-container">
+    <div ref="root" class="matrix-container">
         <div class="perspective-grid"></div>
 
         <div class="data-streams">
@@ -11,6 +11,12 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
+import { useOffscreenPause } from '../../composables/useOffscreenPause';
+
+const root = ref<HTMLElement | null>(null);
+useOffscreenPause(root);
+
 const generateStreamStyle = (index: number) => {
     const left = (index - 1) * 14 + Math.random() * 5;
     const duration = 3 + Math.random() * 5;
@@ -61,6 +67,10 @@ const generateStreamStyle = (index: number) => {
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at center, transparent 20%, #050505 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stream-line { animation: none; }
 }
 
 @keyframes stream-flow {
