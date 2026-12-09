@@ -7,6 +7,7 @@ import {
     type GuideCategory,
     type GuideEntry,
     type LocalizedText,
+    type ProjectGuides,
 } from "../data/community";
 import { fetchJson, HttpError, isRecord } from "../data/communityJson";
 import { isGuideListed } from "./useCommunityManifest";
@@ -15,7 +16,7 @@ import { useTranslations, type Locale } from "./useTranslations";
 // loading = buscando · ready = guia carregado · none = o projeto não tem guia (não é erro) · error = falhou
 type GuideStatus = "loading" | "ready" | "none" | "error";
 
-type GuideState = { status: GuideStatus; guide: Guide | null; error: string | null };
+type GuideState = { status: GuideStatus; data: ProjectGuides | null; error: string | null };
 
 const GUIDES_URL = `${import.meta.env.BASE_URL}data/community/guides/`;
 // projectId vira nome de arquivo: só aceita o formato dos ids de projects.ts
@@ -74,13 +75,13 @@ function isChecklist(value: unknown): value is Checklist {
     );
 }
 
-function isGuide(value: unknown, projectId: string): value is Guide {
+function isGuide(value: unknown): value is Guide {
     if (!isRecord(value)) return false;
     if (
-        value.projectId !== projectId ||
-        typeof value.version !== "number" ||
-        typeof value.updatedAt !== "string" ||
-        Number.isNaN(Date.parse(value.updatedAt)) ||
+        typeof value.id !== "string" ||
+        !isLocalizedText(value.title) ||
+        (value.author !== undefined && typeof value.author !== "string") ||
+        (value.sourceUrl !== undefined && !(typeof value.sourceUrl === "string" && value.sourceUrl.startsWith("https://"))) ||
         !Array.isArray(value.categories) ||
         !value.categories.every(isCategory) ||
         !Array.isArray(value.checklists) ||
@@ -93,13 +94,29 @@ function isGuide(value: unknown, projectId: string): value is Guide {
     return hasUniqueIds(categories) && hasUniqueIds(checklists) && hasUniqueIds(categories.flatMap((c) => c.entries));
 }
 
+function isProjectGuides(value: unknown, projectId: string): value is ProjectGuides {
+    if (!isRecord(value)) return false;
+    if (
+        value.projectId !== projectId ||
+        typeof value.version !== "number" ||
+        typeof value.updatedAt !== "string" ||
+        Number.isNaN(Date.parse(value.updatedAt)) ||
+        !Array.isArray(value.guides) ||
+        value.guides.length === 0 ||
+        !value.guides.every(isGuide)
+    ) {
+        return false;
+    }
+    return hasUniqueIds(value.guides as Guide[]);
+}
+
 // ---- carregamento ----
 
 async function load(projectId: string, state: Ref<GuideState>): Promise<void> {
-    state.value = { status: "loading", guide: null, error: null };
+    state.value = { status: "loading", data: null, error: null };
 
     if (!PROJECT_ID.test(projectId)) {
-        state.value = { status: "none", guide: null, error: null };
+        state.value = { status: "none", data: null, error: null };
         return;
     }
 
@@ -107,17 +124,17 @@ async function load(projectId: string, state: Ref<GuideState>): Promise<void> {
         // O manifest diz se o guia existe; assim não pedimos arquivos que não existem.
         // Sem manifest (falhou), tenta o arquivo direto e trata 404 como "sem guia".
         if ((await isGuideListed(projectId)) === false) {
-            state.value = { status: "none", guide: null, error: null };
+            state.value = { status: "none", data: null, error: null };
             return;
         }
         const data = await fetchJson(`${GUIDES_URL}${projectId}.json`);
-        if (!isGuide(data, projectId)) throw new Error("guia inválido");
-        state.value = { status: "ready", guide: data, error: null };
+        if (!isProjectGuides(data, projectId)) throw new Error("guia inválido");
+        state.value = { status: "ready", data, error: null };
     } catch (e) {
         if (e instanceof HttpError && e.status === 404) {
-            state.value = { status: "none", guide: null, error: null };
+            state.value = { status: "none", data: null, error: null };
         } else {
-            state.value = { status: "error", guide: null, error: e instanceof Error ? e.message : "erro desconhecido" };
+            state.value = { status: "error", data: null, error: e instanceof Error ? e.message : "erro desconhecido" };
         }
     }
 }
@@ -125,7 +142,7 @@ async function load(projectId: string, state: Ref<GuideState>): Promise<void> {
 function request(projectId: string, force = false): Ref<GuideState> {
     let state = cache.get(projectId);
     if (!state) {
-        state = ref<GuideState>({ status: "loading", guide: null, error: null });
+        state = ref<GuideState>({ status: "loading", data: null, error: null });
         cache.set(projectId, state);
         force = true;
     }
@@ -141,13 +158,16 @@ export function localizedText(text: LocalizedText, locale: Locale | null): strin
     return (locale && text[locale]) || text.pt;
 }
 
-/** Guia de bolso de um projeto (aceita um id fixo, ref ou getter, ex.: `() => route.params.id`). */
+/** Guias de bolso de um projeto (aceita um id fixo, ref ou getter, ex.: `() => route.params.id`). */
 export function useGuide(projectId: MaybeRefOrGetter<string>) {
     const { currentLocale } = useTranslations();
     const state = computed(() => request(toValue(projectId)).value);
 
     return {
-        guide: computed(() => state.value.guide),
+        /** Guias do projeto (vazio enquanto carrega ou quando não há guia). */
+        guides: computed(() => state.value.data?.guides ?? []),
+        /** Data ISO da última atualização do arquivo. */
+        updatedAt: computed(() => state.value.data?.updatedAt ?? ""),
         status: computed(() => state.value.status),
         loading: computed(() => state.value.status === "loading"),
         error: computed(() => state.value.error),
