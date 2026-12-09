@@ -12,6 +12,8 @@ Dentro de `frontend/src/`: `components/`, `sections/`, `views/`, `composables/`,
 
 ## Comandos
 
+Atalhos na raiz (`package.json`): `npm run frontend` (dev server), `build`, `deploy`, `typecheck`, `install:all`.
+
 Frontend (`cd frontend`):
 
 - `npm install` — instala dependências
@@ -19,7 +21,7 @@ Frontend (`cd frontend`):
 - `npm run build` — build de produção em `frontend/dist`
 - `npm run preview` — serve o build localmente
 - `npm run deploy` — build + publica na branch `gh-pages`. **Só rodar se o usuário pedir.**
-- Type-check: `npx vue-tsc --noEmit`. Há um erro conhecido em `src/main.ts` (`null` não atribuível a `Locale`); não corrigir sem pedido.
+- Type-check: `npx vue-tsc --noEmit`. Deve passar sem erros (o CI também roda).
 
 Backend: definir aqui quando existir.
 
@@ -45,6 +47,27 @@ Toda mensagem de commit começa com um destes prefixos, seguido de `:` e uma des
 - Área opcional no texto: `feat: frontend - ...` / `fix: backend - ...`.
 - Não usar outros prefixos.
 
+## Branches, PRs e o board
+
+Automações do GitHub (`.github/workflows/`) movem os cards do Project "Website board" a partir do nome da branch e do PR.
+
+- **Todo card começa numa branch nova:** ao pegar um card/issue, crie uma branch própria a partir da `main` (atualizada) antes de mexer em qualquer arquivo. Um card = uma branch = um PR. Nunca trabalhar direto na `main` nem reaproveitar a branch de outro card. Se não houver issue para o trabalho, peça ao usuário para criar o card antes.
+- **Nome da branch:** `<tipo>/<nº da issue>-<descrição>`, em minúsculas (regex `^[a-z]+/([0-9]+)-`). Ex.: `feat/28-test-card`, `fix/12-corrige-menu`.
+  - Errado: `feat/test-card` (sem número), `feat/28test` (sem `-` após o número), `Feat/28-x` (maiúscula), `feat-28-x` (sem `/`).
+  - O número deve ser de uma issue que existe no repositório.
+- **Ao criar a branch:** a issue vai para "In progress" e é atribuída a quem criou.
+- **PR:** aberto vai para "In review"; rascunho, "In progress"; mergeado, "Deployed". Fechado sem merge não muda nada.
+- **Qual card move:** o das issues ligadas ao PR (`Closes #N` no corpo); se não houver, o da issue do nome da branch; se nenhum dos dois, nada se move e nenhum card é criado. A automação nunca cria card para o PR.
+- Use `Closes #N` no corpo do PR quando quiser que a issue feche sozinha no merge e apareça em "Development".
+- Título do PR segue o padrão de commits (`feat:`, `fix:`, ...): as labels de tipo e de área saem dele e das pastas alteradas.
+- **Antes de abrir o PR:** `npm run typecheck` e `npm run build` precisam passar (o CI repete isso).
+- **Corpo do PR** em português: o que mudou, como testar e `Closes #N`.
+- **Code review:** qualquer pessoa da equipe pode mergear, mas o ideal é pelo menos uma revisão de outra pessoa antes. Quem abriu o PR não revisa o próprio.
+- **Merge:** sempre **squash**. O título do PR vira a mensagem do commit na `main`, então ele precisa seguir o padrão (`feat: ...`). Apagar a branch depois do merge.
+- O Claude não faz merge sem o usuário pedir.
+- O CI (`ci.yml`) roda `vue-tsc --noEmit` e `npm run build` em PRs que mexem em `frontend/`.
+- A página da issue no GitHub não atualiza sozinha: recarregue para ver o status novo.
+
 ## Convenções do frontend
 
 - Vue 3 com Composition API e `<script setup lang="ts">`; TypeScript estrito, evitar `any`.
@@ -62,8 +85,11 @@ Toda mensagem de commit começa com um destes prefixos, seguido de `:` e uma des
 ## Performance
 
 - Animações e canvas não podem pesar a thread principal: usar `requestAnimationFrame`, pausar durante transições de página (já existe esse comportamento em `usePageTransition`) e respeitar `prefers-reduced-motion`.
-- Carregar componentes e rotas de forma assíncrona (lazy-load) quando forem pesados.
-- Imagens novas em `.webp` e otimizadas.
+- Rotas com `() => import(...)` e componentes não críticos com `defineAsyncComponent` (como em `router/index.ts` e `App.vue`). Libs pontuais (ex.: `emailjs`) entram por `import()` dinâmico, não no bundle principal.
+- **Imagens:** só `.webp`, com largura no máximo 2x o tamanho exibido. Nada de PNG/JPG com mais de ~200 KB em `src/assets` ou `public` (exceção: `og-banner.png`, que precisa ser PNG para redes sociais). Imagens fora da primeira dobra usam `loading="lazy"` e `decoding="async"`.
+- **Fundos e animações CSS contínuas** devem pausar fora da tela com `useOffscreenPause` (`composables/`; a classe `is-offscreen` está em `styles/main.css`) e respeitar `prefers-reduced-motion`.
+- Evitar `backdrop-filter` e blur grande (`blur-3xl`, `blur(80px)`...) sobre elementos em movimento: são o custo de GPU mais alto do site.
+- Loops de `requestAnimationFrame` devem dormir quando não há nada a animar (ver `CustomCursor`) e listeners de scroll/mouse usam `{ passive: true }`.
 - Não adicionar animações pesadas sem lazy-load.
 
 ## Easter eggs / interações ocultas
