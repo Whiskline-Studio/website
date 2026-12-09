@@ -31,6 +31,9 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
     scrollBehavior(to, from, savedPosition) {
+        // só a query mudou (ex.: filtros do feed): não mexe na rolagem
+        if (to.path === from.path && !to.hash) return false;
+
         if (to.hash) {
             return { el: to.hash, behavior: 'smooth' };
         }

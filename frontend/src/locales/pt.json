@@ -172,7 +172,8 @@
         },
         "log": {
             "showChanges": "Ver mudanças",
-            "hideChanges": "Ocultar mudanças"
+            "hideChanges": "Ocultar mudanças",
+            "devNotice": "Em desenvolvimento: sujeito a bugs e ajustes."
         },
         "logs": {
             "title": "Patch notes",
@@ -181,7 +182,25 @@
             "error": "Não foi possível carregar os patch notes.",
             "retry": "Tentar de novo",
             "empty": "Nenhum patch note publicado ainda.",
-            "loading": "Carregando patch notes"
+            "loading": "Carregando patch notes",
+            "searchLabel": "Buscar nos patch notes",
+            "searchPlaceholder": "Buscar por título, mudança ou versão...",
+            "projectLabel": "Projeto",
+            "allProjects": "Todos",
+            "statusLabel": "Status",
+            "allStatuses": "Todos",
+            "modeLabel": "Modo de leitura",
+            "modeQuick": "Leitura rápida",
+            "modeFull": "Changelog completo",
+            "resultsOne": "{n} resultado",
+            "resultsOther": "{n} resultados",
+            "clear": "Limpar filtros",
+            "emptyFiltered": "Nenhum patch note com esses filtros.",
+            "filtersToggle": "Filtros",
+            "removeFilter": "Remover filtro",
+            "countOne": "{n} patch note",
+            "countOther": "{n} patch notes",
+            "latest": "Mais recente"
         },
         "live": "No ar",
         "soon": "Em breve",

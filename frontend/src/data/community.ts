@@ -67,6 +67,9 @@ export type LogLocale = "pt" | "en" | "es";
 /** released = lançado · in_test = em testes · in_dev = em desenvolvimento */
 export type LogStatus = "released" | "in_test" | "in_dev";
 
+/** Todos os status, na ordem de exibição dos filtros. */
+export const LOG_STATUSES: LogStatus[] = ["released", "in_test", "in_dev"];
+
 /** Limite do resumo (também é o limite de texto das lojas). */
 export const LOG_SUMMARY_MAX = 180;
 

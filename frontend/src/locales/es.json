@@ -172,7 +172,8 @@
         },
         "log": {
             "showChanges": "Ver cambios",
-            "hideChanges": "Ocultar cambios"
+            "hideChanges": "Ocultar cambios",
+            "devNotice": "En desarrollo: sujeto a errores y ajustes."
         },
         "logs": {
             "title": "Notas de versión",
@@ -181,7 +182,25 @@
             "error": "No se pudieron cargar las notas de versión.",
             "retry": "Intentar de nuevo",
             "empty": "Aún no hay notas de versión publicadas.",
-            "loading": "Cargando notas de versión"
+            "loading": "Cargando notas de versión",
+            "searchLabel": "Buscar en las notas de versión",
+            "searchPlaceholder": "Buscar por título, cambio o versión...",
+            "projectLabel": "Proyecto",
+            "allProjects": "Todos",
+            "statusLabel": "Estado",
+            "allStatuses": "Todos",
+            "modeLabel": "Modo de lectura",
+            "modeQuick": "Lectura rápida",
+            "modeFull": "Changelog completo",
+            "resultsOne": "{n} resultado",
+            "resultsOther": "{n} resultados",
+            "clear": "Borrar filtros",
+            "emptyFiltered": "Ninguna nota de versión coincide con estos filtros.",
+            "filtersToggle": "Filtros",
+            "removeFilter": "Quitar filtro",
+            "countOne": "{n} nota",
+            "countOther": "{n} notas",
+            "latest": "Más reciente"
         },
         "live": "En vivo",
         "soon": "Próximamente",

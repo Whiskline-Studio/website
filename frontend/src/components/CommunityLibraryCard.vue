@@ -45,7 +45,7 @@ const btnOff = `${btn} bg-white/5 border-white/10 text-white/35 cursor-not-allow
         </router-link>
         <span v-else :class="btnOff" aria-disabled="true" :title="t('community.soon')">{{ t("community.hub.guide") }}</span>
 
-        <router-link v-if="entry.hasUpdates" to="/community/logs" :class="btnOn">
+        <router-link v-if="entry.hasUpdates" :to="`/community/logs?projeto=${project.id}`" :class="btnOn">
           {{ t("community.nav.updates") }}
         </router-link>
         <span v-else :class="btnOff" aria-disabled="true" :title="t('community.soon')">{{ t("community.nav.updates") }}</span>

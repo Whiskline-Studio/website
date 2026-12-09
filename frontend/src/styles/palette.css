@@ -1,0 +1,11 @@
+/* Espelho de brand-kit/01-press-kit/paleta/cores.css (o brand-kit é somente leitura).
+   Se a paleta oficial mudar, atualize aqui. Use var(--wl-*) em vez de hex solto. */
+:root {
+  --wl-mint: #43CB9C;
+  --wl-mint-light: #6AE5BB;
+  --wl-mint-dark: #36A880;
+  --wl-deep: #1A4D3B;
+  --wl-ink: #07110D;
+  --wl-ink-2: #0D1B15;
+  --wl-cream: #E8FBF4;
+}

@@ -5,6 +5,7 @@ import { useTranslations } from "./composables/useTranslations";
 import { createHead } from '@vueuse/head' 
 import { createPinia } from 'pinia' 
 import { initConsent } from "./composables/useConsent";
+import './styles/palette.css';
 import './styles/main.css';
 
 const app = createApp(App);
