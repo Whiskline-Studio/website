@@ -1,0 +1,1486 @@
+{
+  "projectId": "tales-of-bloomrise",
+  "version": 1,
+  "updatedAt": "2026-12-09",
+  "guides": [
+    {
+      "id": "como-aproveitar-bloomrise",
+      "title": {
+        "pt": "Como aproveitar Bloomrise ao máximo!",
+        "en": "Getting the most out of Bloomrise!",
+        "es": "¡Aprovecha Bloomrise al máximo!"
+      },
+      "author": "s0mke",
+      "sourceUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3706280341",
+      "categories": [
+        {
+          "id": "itens-aleatorios",
+          "kind": "items",
+          "title": {
+            "pt": "Itens aleatórios",
+            "en": "Random items",
+            "es": "Objetos aleatorios"
+          },
+          "entries": [
+            {
+              "id": "lixeiras",
+              "name": {
+                "pt": "Lixeiras da cidade",
+                "en": "City trash cans",
+                "es": "Papeleras de la ciudad"
+              },
+              "description": {
+                "pt": "Reviscar as lixeiras de qualquer parte da cidade pode render itens. Eles podem ser úteis ou não: só tentando para saber!",
+                "en": "Searching the trash cans anywhere in town can give you items. They may or may not be useful: you only find out by trying!",
+                "es": "Revisar las papeleras de cualquier parte de la ciudad puede darte objetos. Pueden ser útiles o no: ¡solo probando lo sabrás!"
+              }
+            },
+            {
+              "id": "barris-e-vasos",
+              "name": {
+                "pt": "Barris e vasos da dungeon",
+                "en": "Dungeon barrels and pots",
+                "es": "Barriles y vasijas de la mazmorra"
+              },
+              "description": {
+                "pt": "Quebrar barris e vasos nas dungeons também rende itens aleatórios.",
+                "en": "Breaking barrels and pots in the dungeons also gives random items.",
+                "es": "Romper barriles y vasijas en las mazmorras también da objetos aleatorios."
+              }
+            },
+            {
+              "id": "detector-de-metal",
+              "name": {
+                "pt": "Detector de metal",
+                "en": "Metal detector",
+                "es": "Detector de metales"
+              },
+              "description": {
+                "pt": "Use na praia para encontrar itens. Ele pode ser craftado na sua bancada.",
+                "en": "Use it on the beach to find items. It can be crafted at your workbench.",
+                "es": "Úsalo en la playa para encontrar objetos. Se puede fabricar en tu banco de trabajo."
+              }
+            }
+          ]
+        },
+        {
+          "id": "peixes",
+          "kind": "items",
+          "title": {
+            "pt": "Peixes e onde pescar",
+            "en": "Fish and where to catch them",
+            "es": "Peces y dónde pescarlos"
+          },
+          "entries": [
+            {
+              "id": "vara-de-pesca",
+              "name": {
+                "pt": "Vara de pesca",
+                "en": "Fishing rod",
+                "es": "Caña de pescar"
+              },
+              "description": {
+                "pt": "Pode ser comprada na loja do pescador, na praia.",
+                "en": "It can be bought at the fisherman's shop on the beach.",
+                "es": "Se puede comprar en la tienda del pescador, en la playa."
+              }
+            },
+            {
+              "id": "peixe-chub",
+              "name": {
+                "pt": "Chub",
+                "en": "Chub",
+                "es": "Chub"
+              },
+              "description": {
+                "pt": "Água doce: rios e lagoas.",
+                "en": "Freshwater: rivers and ponds.",
+                "es": "Agua dulce: ríos y lagunas."
+              }
+            },
+            {
+              "id": "peixe-tilapia",
+              "name": {
+                "pt": "Tilápia",
+                "en": "Tilapia",
+                "es": "Tilapia"
+              },
+              "description": {
+                "pt": "Água doce: rios e lagoas.",
+                "en": "Freshwater: rivers and ponds.",
+                "es": "Agua dulce: ríos y lagunas."
+              }
+            },
+            {
+              "id": "peixe-truta-arco-iris",
+              "name": {
+                "pt": "Truta arco-íris",
+                "en": "Rainbow trout",
+                "es": "Trucha arcoíris"
+              },
+              "description": {
+                "pt": "Água doce: rios e lagoas.",
+                "en": "Freshwater: rivers and ponds.",
+                "es": "Agua dulce: ríos y lagunas."
+              }
+            },
+            {
+              "id": "peixe-herring",
+              "name": {
+                "pt": "Herring",
+                "en": "Herring",
+                "es": "Herring"
+              },
+              "description": {
+                "pt": "Água salgada: no mar.",
+                "en": "Saltwater: in the sea.",
+                "es": "Agua salada: en el mar."
+              }
+            },
+            {
+              "id": "peixe-sardinha",
+              "name": {
+                "pt": "Sardinha",
+                "en": "Sardine",
+                "es": "Sardina"
+              },
+              "description": {
+                "pt": "Água salgada: no mar.",
+                "en": "Saltwater: in the sea.",
+                "es": "Agua salada: en el mar."
+              }
+            }
+          ]
+        },
+        {
+          "id": "historia",
+          "kind": "mechanics",
+          "title": {
+            "pt": "História de Bloomrise",
+            "en": "Bloomrise's story",
+            "es": "La historia de Bloomrise"
+          },
+          "entries": [
+            {
+              "id": "livros-da-biblioteca",
+              "name": {
+                "pt": "Leia os livros da biblioteca",
+                "en": "Read the library books",
+                "es": "Lee los libros de la biblioteca"
+              },
+              "description": {
+                "pt": "Eles trazem informações práticas para o jogo e contam a história da vila e dos personagens. Os diálogos ficam bem mais interessantes depois de saber o que já aconteceu.",
+                "en": "They contain practical tips for the game and tell the story of the village and its characters. Dialogues get much more interesting once you know what happened before.",
+                "es": "Traen información práctica para el juego y cuentan la historia del pueblo y de los personajes. Los diálogos son mucho más interesantes cuando sabes lo que ya ocurrió."
+              }
+            }
+          ]
+        }
+      ],
+      "checklists": [
+        {
+          "id": "peixes-pescados",
+          "title": {
+            "pt": "Peixes pescados",
+            "en": "Fish caught",
+            "es": "Peces pescados"
+          },
+          "items": [
+            {
+              "id": "chub",
+              "label": {
+                "pt": "Chub",
+                "en": "Chub",
+                "es": "Chub"
+              }
+            },
+            {
+              "id": "tilapia",
+              "label": {
+                "pt": "Tilápia",
+                "en": "Tilapia",
+                "es": "Tilapia"
+              }
+            },
+            {
+              "id": "truta-arco-iris",
+              "label": {
+                "pt": "Truta arco-íris",
+                "en": "Rainbow trout",
+                "es": "Trucha arcoíris"
+              }
+            },
+            {
+              "id": "herring",
+              "label": {
+                "pt": "Herring",
+                "en": "Herring",
+                "es": "Herring"
+              }
+            },
+            {
+              "id": "sardinha",
+              "label": {
+                "pt": "Sardinha",
+                "en": "Sardine",
+                "es": "Sardina"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fontes-de-itens",
+          "title": {
+            "pt": "Fontes de itens aleatórios",
+            "en": "Random item sources",
+            "es": "Fuentes de objetos aleatorios"
+          },
+          "items": [
+            {
+              "id": "lixeiras",
+              "label": {
+                "pt": "Revirei as lixeiras da cidade",
+                "en": "I searched the city trash cans",
+                "es": "Revisé las papeleras de la ciudad"
+              }
+            },
+            {
+              "id": "barris-e-vasos",
+              "label": {
+                "pt": "Quebrei barris e vasos na dungeon",
+                "en": "I broke barrels and pots in the dungeon",
+                "es": "Rompí barriles y vasijas en la mazmorra"
+              }
+            },
+            {
+              "id": "detector-de-metal",
+              "label": {
+                "pt": "Usei o detector de metal na praia",
+                "en": "I used the metal detector on the beach",
+                "es": "Usé el detector de metales en la playa"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "receitas-de-crafting",
+      "title": {
+        "pt": "Receitas de crafting",
+        "en": "Crafting recipes",
+        "es": "Recetas de fabricación"
+      },
+      "categories": [
+        {
+          "id": "workbench",
+          "kind": "recipes",
+          "title": {
+            "pt": "Bancada",
+            "en": "Workbench",
+            "es": "Banco de trabajo"
+          },
+          "entries": [
+            {
+              "id": "amuletocasacraft",
+              "name": {
+                "pt": "Amuleto de Viagem: Lar",
+                "en": "Travel Amulet: Home",
+                "es": "Amuleto de viaje: hogar"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Corda + 1x Barra de Ferro",
+                "en": "Ingredients: 2x Rope + 1x Iron Ore",
+                "es": "Ingredientes: 2x Cadena + 1x Barra de hierro"
+              }
+            },
+            {
+              "id": "amuletocavecraft",
+              "name": {
+                "pt": "Amuleto de Viagem: Caverna",
+                "en": "Travel Amulet: Cave",
+                "es": "Amuleto de viaje: cueva"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Corda + 1x Barra de Ferro",
+                "en": "Ingredients: 2x Rope + 1x Iron Ore",
+                "es": "Ingredientes: 2x Cadena + 1x Barra de hierro"
+              }
+            },
+            {
+              "id": "cpu",
+              "name": {
+                "pt": "CPU",
+                "en": "CPU",
+                "es": "UPC"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Barra de Ferro + 1x Barra de Ouro",
+                "en": "Ingredients: 1x Iron Ore + 1x Gold Ingot",
+                "es": "Ingredientes: 1x Barra de hierro + 1x Barra de oro"
+              }
+            },
+            {
+              "id": "common-arrow",
+              "name": {
+                "pt": "Flecha Comum",
+                "en": "Common Arrow",
+                "es": "Flecha común"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Madeira Refinada + 5x Pedra · Rende 5x",
+                "en": "Ingredients: 1x Refined Wood + 5x Stone · Yields 5x",
+                "es": "Ingredientes: 1x Madera Refinada + 5x Piedra · Rinde 5x"
+              }
+            },
+            {
+              "id": "rope",
+              "name": {
+                "pt": "Corda",
+                "en": "Rope",
+                "es": "Cadena"
+              },
+              "description": {
+                "pt": "Ingredientes: 5x Folha (ou Folha de Arcania)",
+                "en": "Ingredients: 5x Leaf (or Arcania Leaf)",
+                "es": "Ingredientes: 5x Hoja (o Hoja de Arcania)"
+              }
+            },
+            {
+              "id": "woodlog",
+              "name": {
+                "pt": "Madeira Refinada",
+                "en": "Refined Wood",
+                "es": "Madera Refinada"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Tronco de Madeira",
+                "en": "Ingredients: 2x Wood Log",
+                "es": "Ingredientes: 2x Tronco de madera"
+              }
+            },
+            {
+              "id": "bombcraft",
+              "name": {
+                "pt": "Bomba Clássica",
+                "en": "Classic Bomb",
+                "es": "Bomba Clásica"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Minério de Ferro + 1x Carvão",
+                "en": "Ingredients: 1x Iron Ore + 1x Coal",
+                "es": "Ingredientes: 1x Mineral de hierro + 1x Carbón"
+              }
+            },
+            {
+              "id": "detectormetal",
+              "name": {
+                "pt": "Detector de Metais",
+                "en": "Metal Detector",
+                "es": "Detector de metales"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x CPU + 2x Barra de Ferro + 2x Bateria",
+                "en": "Ingredients: 2x CPU + 2x Iron Ore + 2x Battery",
+                "es": "Ingredientes: 2x UPC + 2x Barra de hierro + 2x Batería"
+              }
+            },
+            {
+              "id": "woodaxe",
+              "name": {
+                "pt": "Machado de Madeira",
+                "en": "Wood Axe",
+                "es": "Hacha de madera"
+              },
+              "description": {
+                "pt": "Ingredientes: 4x Madeira Refinada + 2x Tronco de Madeira + 1x Corda",
+                "en": "Ingredients: 4x Refined Wood + 2x Wood Log + 1x Rope",
+                "es": "Ingredientes: 4x Madera Refinada + 2x Tronco de madera + 1x Cadena"
+              }
+            },
+            {
+              "id": "woodpickaxe",
+              "name": {
+                "pt": "Picareta de Madeira",
+                "en": "Wood Pickaxe",
+                "es": "Pico de madera"
+              },
+              "description": {
+                "pt": "Ingredientes: 5x Madeira Refinada + 2x Tronco de Madeira + 1x Corda",
+                "en": "Ingredients: 5x Refined Wood + 2x Wood Log + 1x Rope",
+                "es": "Ingredientes: 5x Madera Refinada + 2x Tronco de madera + 1x Cadena"
+              }
+            }
+          ]
+        },
+        {
+          "id": "stove",
+          "kind": "recipes",
+          "title": {
+            "pt": "Fogão",
+            "en": "Stove",
+            "es": "Cocina"
+          },
+          "entries": [
+            {
+              "id": "ensopadopeixe",
+              "name": {
+                "pt": "Ensopado de Peixe",
+                "en": "Fish Stew",
+                "es": "Guiso De Pescado"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Cenoura + 1x Chub + 1x Batata",
+                "en": "Ingredients: 1x Carrot + 1x Chub + 1x Potato",
+                "es": "Ingredientes: 1x Zanahoria + 1x Cacho + 1x Papa"
+              }
+            },
+            {
+              "id": "hamburger",
+              "name": {
+                "pt": "Sanduíche",
+                "en": "Sandwich",
+                "es": "Sándwich"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Pão + 1x Nabo + 2x Tomate + 1x Cebola",
+                "en": "Ingredients: 1x Bread + 1x Turnip + 2x Tomato + 1x Onion",
+                "es": "Ingredientes: 1x Pan + 1x Nabo + 2x Tomate + 1x Cebolla"
+              }
+            },
+            {
+              "id": "tilapiaassadacraft",
+              "name": {
+                "pt": "Tilápia Grelhada",
+                "en": "Grilled Tilapia",
+                "es": "Tilapia a la parrilla"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Tilápia",
+                "en": "Ingredients: 1x Tilapia",
+                "es": "Ingredientes: 1x Tilapia"
+              }
+            },
+            {
+              "id": "batataassadacraft",
+              "name": {
+                "pt": "Batata Assada",
+                "en": "Baked Potato",
+                "es": "Patata al horno"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Batata",
+                "en": "Ingredients: 2x Potato",
+                "es": "Ingredientes: 2x Papa"
+              }
+            },
+            {
+              "id": "batatafritacraft",
+              "name": {
+                "pt": "Batata Frita",
+                "en": "French Fries",
+                "es": "Papas fritas"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Batata + 1x Óleo vegetal (ou Óleo de Coco)",
+                "en": "Ingredients: 3x Potato + 1x Vegetable Oil (or Coconut oil)",
+                "es": "Ingredientes: 3x Papa + 1x Aceite vegetal (o Aceite de coco)"
+              }
+            },
+            {
+              "id": "bolocenoura",
+              "name": {
+                "pt": "Bolo de Cenoura",
+                "en": "Carrot Cake",
+                "es": "Pastel De Zanahoria"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Trigo + 2x Cenoura",
+                "en": "Ingredients: 2x Wheat + 2x Carrot",
+                "es": "Ingredientes: 2x Trigo + 2x Zanahoria"
+              }
+            },
+            {
+              "id": "donutsmistico",
+              "name": {
+                "pt": "Donut Místico",
+                "en": "Mystic Donut",
+                "es": "Donut místico"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Trigo + 3x Cogumelo Místico + 2x Cogumelo Fungi",
+                "en": "Ingredients: 3x Wheat + 3x Mystic Mushroom + 2x Fungi Mushroom",
+                "es": "Ingredientes: 3x Trigo + 3x Hongo místico + 2x Hongos Hongos"
+              }
+            },
+            {
+              "id": "ensopado",
+              "name": {
+                "pt": "Ensopado de Raízes",
+                "en": "Root Stew",
+                "es": "Guiso de raíz"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Cenoura + 1x Nabo + 1x Batata",
+                "en": "Ingredients: 1x Carrot + 1x Turnip + 1x Potato",
+                "es": "Ingredientes: 1x Zanahoria + 1x Nabo + 1x Papa"
+              }
+            },
+            {
+              "id": "filetrutaarcoiris",
+              "name": {
+                "pt": "Filé de Truta Arco-Íris",
+                "en": "Rainbow Trout Fillet",
+                "es": "Filete De Trucha Arco Iris"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Truta Arco-Íris + 1x Nabo + 1x Cenoura",
+                "en": "Ingredients: 1x Rainbow Trout + 1x Turnip + 1x Carrot",
+                "es": "Ingredientes: 1x Trucha arcoiris + 1x Nabo + 1x Zanahoria"
+              }
+            },
+            {
+              "id": "ovofrito",
+              "name": {
+                "pt": "Ovo Frito",
+                "en": "Fried Egg",
+                "es": "Huevo frito"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Ovo + 1x Óleo vegetal (ou Óleo de Coco)",
+                "en": "Ingredients: 2x Egg + 1x Vegetable Oil (or Coconut oil)",
+                "es": "Ingredientes: 2x Huevo + 1x Aceite vegetal (o Aceite de coco)"
+              }
+            },
+            {
+              "id": "pao",
+              "name": {
+                "pt": "Pão",
+                "en": "Bread",
+                "es": "Pan"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Trigo",
+                "en": "Ingredients: 2x Wheat",
+                "es": "Ingredientes: 2x Trigo"
+              }
+            },
+            {
+              "id": "paobatat",
+              "name": {
+                "pt": "Pão de Batata",
+                "en": "Potato Bread",
+                "es": "Pan De Patata"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Trigo + 1x Batata",
+                "en": "Ingredients: 2x Wheat + 1x Potato",
+                "es": "Ingredientes: 2x Trigo + 1x Papa"
+              }
+            },
+            {
+              "id": "peixefrito",
+              "name": {
+                "pt": "Peixe Frito",
+                "en": "Fried Fish",
+                "es": "Pescado Frito"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Tilápia + 1x Óleo vegetal (ou Óleo de Coco)",
+                "en": "Ingredients: 1x Tilapia + 1x Vegetable Oil (or Coconut oil)",
+                "es": "Ingredientes: 1x Tilapia + 1x Aceite vegetal (o Aceite de coco)"
+              }
+            },
+            {
+              "id": "pipocacraft",
+              "name": {
+                "pt": "Pipoca",
+                "en": "Popcorn",
+                "es": "Palomitas"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Milho + 1x Óleo vegetal (ou Óleo de Coco)",
+                "en": "Ingredients: 2x Corn + 1x Vegetable Oil (or Coconut oil)",
+                "es": "Ingredientes: 2x Maíz + 1x Aceite vegetal (o Aceite de coco)"
+              }
+            },
+            {
+              "id": "sardinhaassada",
+              "name": {
+                "pt": "Sardinha Grelhada",
+                "en": "Grilled Sardine",
+                "es": "Sardinas A La Parrilla"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Sardinha",
+                "en": "Ingredients: 1x Sardine",
+                "es": "Ingredientes: 1x Sardina"
+              }
+            },
+            {
+              "id": "sopaabobora",
+              "name": {
+                "pt": "Sopa de Abóbora",
+                "en": "Pumpkin Soup",
+                "es": "Sopa de calabaza"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Cebola + 2x Abóbora",
+                "en": "Ingredients: 1x Onion + 2x Pumpkin",
+                "es": "Ingredientes: 1x Cebolla + 2x Calabaza"
+              }
+            },
+            {
+              "id": "waffle",
+              "name": {
+                "pt": "Waffle",
+                "en": "Waffle",
+                "es": "Gofre"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Ovo Frito + 1x Trigo",
+                "en": "Ingredients: 2x Fried Egg + 1x Wheat",
+                "es": "Ingredientes: 2x Huevo frito + 1x Trigo"
+              }
+            }
+          ]
+        },
+        {
+          "id": "forge",
+          "kind": "recipes",
+          "title": {
+            "pt": "Forja",
+            "en": "Forge",
+            "es": "Forja"
+          },
+          "entries": [
+            {
+              "id": "carvaocraft",
+              "name": {
+                "pt": "Carvão",
+                "en": "Coal",
+                "es": "Carbón"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Tronco de Madeira",
+                "en": "Ingredients: 3x Wood Log",
+                "es": "Ingredientes: 3x Tronco de madera"
+              }
+            },
+            {
+              "id": "goldingot",
+              "name": {
+                "pt": "Barra de Ouro",
+                "en": "Gold Ingot",
+                "es": "Barra de oro"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Minério de Ouro + 1x Carvão",
+                "en": "Ingredients: 2x Gold Ore + 1x Coal",
+                "es": "Ingredientes: 2x Mineral de oro + 1x Carbón"
+              }
+            },
+            {
+              "id": "ironingot",
+              "name": {
+                "pt": "Barra de Ferro",
+                "en": "Iron Ore",
+                "es": "Barra de hierro"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Minério de Ferro + 1x Carvão",
+                "en": "Ingredients: 2x Iron Ore + 1x Coal",
+                "es": "Ingredientes: 2x Mineral de hierro + 1x Carbón"
+              }
+            }
+          ]
+        },
+        {
+          "id": "anvil",
+          "kind": "recipes",
+          "title": {
+            "pt": "Bigorna",
+            "en": "Anvil",
+            "es": "Yunque"
+          },
+          "entries": [
+            {
+              "id": "ametistsword",
+              "name": {
+                "pt": "Espada de Ametista",
+                "en": "Amethyst Sword",
+                "es": "Espada de amatista"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Espada de Ouro + 4x Ametista",
+                "en": "Ingredients: 1x Golden Sword + 4x Amethyst",
+                "es": "Ingredientes: 1x Espada de oro + 4x Amatista"
+              }
+            },
+            {
+              "id": "chromiteaxe",
+              "name": {
+                "pt": "Machado de Chromita",
+                "en": "Chromite Axe",
+                "es": "Hacha de cromita"
+              },
+              "description": {
+                "pt": "Ingredientes: 5x Chromita + 2x Barra de Ferro + 1x Machado de Ferro",
+                "en": "Ingredients: 5x Chromite + 2x Iron Ore + 1x Iron Axe",
+                "es": "Ingredientes: 5x Cromita + 2x Barra de hierro + 1x Hacha de hierro"
+              }
+            },
+            {
+              "id": "chromitepickaxe",
+              "name": {
+                "pt": "Picareta de Chromita",
+                "en": "Chromite Pickaxe",
+                "es": "Pico de cromita"
+              },
+              "description": {
+                "pt": "Ingredientes: 5x Chromita + 2x Barra de Ferro + 1x Picareta de Ferro",
+                "en": "Ingredients: 5x Chromite + 2x Iron Ore + 1x Iron Pickaxe",
+                "es": "Ingredientes: 5x Cromita + 2x Barra de hierro + 1x Pico de hierro"
+              }
+            },
+            {
+              "id": "goldsword",
+              "name": {
+                "pt": "Espada de Ouro",
+                "en": "Golden Sword",
+                "es": "Espada de oro"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Espada da Rayy + 4x Barra de Ouro",
+                "en": "Ingredients: 1x Rayy's Sword + 4x Gold Ingot",
+                "es": "Ingredientes: 1x La espada de Rayy + 4x Barra de oro"
+              }
+            },
+            {
+              "id": "ironaxe",
+              "name": {
+                "pt": "Machado de Ferro",
+                "en": "Iron Axe",
+                "es": "Hacha de hierro"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Madeira Refinada + 4x Barra de Ferro",
+                "en": "Ingredients: 2x Refined Wood + 4x Iron Ore",
+                "es": "Ingredientes: 2x Madera Refinada + 4x Barra de hierro"
+              }
+            },
+            {
+              "id": "ironpickaxe",
+              "name": {
+                "pt": "Picareta de Ferro",
+                "en": "Iron Pickaxe",
+                "es": "Pico de hierro"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Madeira Refinada + 4x Barra de Ferro",
+                "en": "Ingredients: 2x Refined Wood + 4x Iron Ore",
+                "es": "Ingredientes: 2x Madera Refinada + 4x Barra de hierro"
+              }
+            },
+            {
+              "id": "soulmetistsword",
+              "name": {
+                "pt": "Espada de Esmeralma",
+                "en": "Soulmerald Sword",
+                "es": "Espada Esmeralda"
+              },
+              "description": {
+                "pt": "Ingredientes: 1x Espada de Ametista + 4x Esmeralma",
+                "en": "Ingredients: 1x Amethyst Sword + 4x Soulmerald",
+                "es": "Ingredientes: 1x Espada de amatista + 4x Esmeralda"
+              }
+            }
+          ]
+        },
+        {
+          "id": "alchemytable",
+          "kind": "recipes",
+          "title": {
+            "pt": "Mesa de alquimia",
+            "en": "Alchemy table",
+            "es": "Mesa de alquimia"
+          },
+          "entries": [
+            {
+              "id": "potion-damage-reduce-craft",
+              "name": {
+                "pt": "Poção de Defesa",
+                "en": "Defense Potion",
+                "es": "Poción de defensa"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Veneno de Cobra + 2x Cérebro de Zumbi + 1x Osso",
+                "en": "Ingredients: 2x Snake Venom + 2x Zombie Brain + 1x Bone",
+                "es": "Ingredientes: 2x Veneno de serpiente + 2x Cerebro zombi + 1x Hueso"
+              }
+            },
+            {
+              "id": "potion-damager-craft",
+              "name": {
+                "pt": "Poção de Dano",
+                "en": "Potion of Damage",
+                "es": "Poción de daño"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Bola de Slime + 1x Presa de Goblin + 3x Asa de Morcego",
+                "en": "Ingredients: 3x Slime Ball + 1x Goblin Fang + 3x Bat Wing",
+                "es": "Ingredientes: 3x Bola de limo + 1x Colmillo de duende + 3x Ala de murciélago"
+              }
+            },
+            {
+              "id": "potion-heal-small-craft",
+              "name": {
+                "pt": "Poção de Vida Básica",
+                "en": "Basic Health Potion",
+                "es": "Poción de salud básica"
+              },
+              "description": {
+                "pt": "Ingredientes: 5x Folha (ou Folha de Arcania) + 2x Osso + 1x Concha Rosa",
+                "en": "Ingredients: 5x Leaf (or Arcania Leaf) + 2x Bone + 1x Pink Shell",
+                "es": "Ingredientes: 5x Hoja (o Hoja de Arcania) + 2x Hueso + 1x Concha rosa"
+              }
+            },
+            {
+              "id": "potion-stamina-craft",
+              "name": {
+                "pt": "Poção de Stamina",
+                "en": "Stamina Potion",
+                "es": "Poción de resistencia"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Rabo de Rato + 2x Concha Azul + 1x FizzCola",
+                "en": "Ingredients: 2x Rat Tail + 2x Blue Shell + 1x FizzCola",
+                "es": "Ingredientes: 2x Cola de rata + 2x Concha azul + 1x FizzCola"
+              }
+            }
+          ]
+        },
+        {
+          "id": "winebarrel",
+          "kind": "recipes",
+          "title": {
+            "pt": "Barril de vinho",
+            "en": "Wine barrel",
+            "es": "Barril de vino"
+          },
+          "entries": [
+            {
+              "id": "sucodeuva",
+              "name": {
+                "pt": "Suco de Uva",
+                "en": "Grape Juice",
+                "es": "Jugo de uva"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Uva",
+                "en": "Ingredients: 2x Grape",
+                "es": "Ingredientes: 2x Uva"
+              }
+            },
+            {
+              "id": "vinho",
+              "name": {
+                "pt": "Vinho",
+                "en": "Wine",
+                "es": "Vino"
+              },
+              "description": {
+                "pt": "Ingredientes: 4x Uva",
+                "en": "Ingredients: 4x Grape",
+                "es": "Ingredientes: 4x Uva"
+              }
+            }
+          ]
+        },
+        {
+          "id": "composter",
+          "kind": "recipes",
+          "title": {
+            "pt": "Composteira",
+            "en": "Composter",
+            "es": "Compostera"
+          },
+          "entries": [
+            {
+              "id": "farmpllot",
+              "name": {
+                "pt": "Pacote de Terra",
+                "en": "Farm Plot",
+                "es": "Paquete Tierra"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Folha (ou Folha de Arcania)",
+                "en": "Ingredients: 3x Leaf (or Arcania Leaf)",
+                "es": "Ingredientes: 3x Hoja (o Hoja de Arcania)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "oilmaker",
+          "kind": "recipes",
+          "title": {
+            "pt": "Prensa de óleo",
+            "en": "Oil press",
+            "es": "Prensa de aceite"
+          },
+          "entries": [
+            {
+              "id": "oleocococraft",
+              "name": {
+                "pt": "Óleo de Coco",
+                "en": "Coconut oil",
+                "es": "Aceite de coco"
+              },
+              "description": {
+                "pt": "Ingredientes: 3x Coco",
+                "en": "Ingredients: 3x Coconut",
+                "es": "Ingredientes: 3x Coco"
+              }
+            },
+            {
+              "id": "oleocraft",
+              "name": {
+                "pt": "Óleo vegetal",
+                "en": "Vegetable Oil",
+                "es": "Aceite vegetal"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Girassol",
+                "en": "Ingredients: 2x Sunflower",
+                "es": "Ingredientes: 2x Girasol"
+              }
+            }
+          ]
+        },
+        {
+          "id": "furnance",
+          "kind": "recipes",
+          "title": {
+            "pt": "Fornalha",
+            "en": "Furnace",
+            "es": "Horno"
+          },
+          "entries": [
+            {
+              "id": "pizza",
+              "name": {
+                "pt": "Pizza",
+                "en": "Pizza",
+                "es": "Pizza"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Tomate + 2x Trigo + 2x Ovo",
+                "en": "Ingredients: 2x Tomato + 2x Wheat + 2x Egg",
+                "es": "Ingredientes: 2x Tomate + 2x Trigo + 2x Huevo"
+              }
+            },
+            {
+              "id": "tortaberrycraft",
+              "name": {
+                "pt": "Torta de Cereja",
+                "en": "Cherry Pie",
+                "es": "Pastel de cereza"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Trigo + 5x Cereja Rubi",
+                "en": "Ingredients: 2x Wheat + 5x Ruby Cherry",
+                "es": "Ingredientes: 2x Trigo + 5x Cereza rubí"
+              }
+            },
+            {
+              "id": "tortaabobora",
+              "name": {
+                "pt": "Torta de Abóbora",
+                "en": "Pumpkin Pie",
+                "es": "Pastel de calabaza"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Trigo + 2x Abóbora",
+                "en": "Ingredients: 2x Wheat + 2x Pumpkin",
+                "es": "Ingredientes: 2x Trigo + 2x Calabaza"
+              }
+            }
+          ]
+        },
+        {
+          "id": "jammaker",
+          "kind": "recipes",
+          "title": {
+            "pt": "Máquina de geleia",
+            "en": "Jam maker",
+            "es": "Máquina de mermelada"
+          },
+          "entries": [
+            {
+              "id": "geleiauva",
+              "name": {
+                "pt": "Geleia de Uva",
+                "en": "Grape Jelly",
+                "es": "Jalea de uva"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Uva",
+                "en": "Ingredients: 2x Grape",
+                "es": "Ingredientes: 2x Uva"
+              }
+            },
+            {
+              "id": "geleiaberrycraft",
+              "name": {
+                "pt": "Geleia de Cereja",
+                "en": "Cherry Jam",
+                "es": "Mermelada de cereza"
+              },
+              "description": {
+                "pt": "Ingredientes: 4x Cereja Rubi",
+                "en": "Ingredients: 4x Ruby Cherry",
+                "es": "Ingredientes: 4x Cereza rubí"
+              }
+            },
+            {
+              "id": "geleiaberrysafiracraft",
+              "name": {
+                "pt": "Geleia Safira",
+                "en": "Sapphire Jelly",
+                "es": "Jalea de zafiro"
+              },
+              "description": {
+                "pt": "Ingredientes: 4x Cereja Safira",
+                "en": "Ingredients: 4x Sapphire Cherry",
+                "es": "Ingredientes: 4x Cereza de zafiro"
+              }
+            },
+            {
+              "id": "geleiamorango",
+              "name": {
+                "pt": "Geleia de Morango",
+                "en": "Strawberry Jam",
+                "es": "Mermelada De Fresa"
+              },
+              "description": {
+                "pt": "Ingredientes: 2x Morango",
+                "en": "Ingredients: 2x Strawberry",
+                "es": "Ingredientes: 2x Fresa"
+              }
+            }
+          ]
+        }
+      ],
+      "checklists": []
+    },
+    {
+      "id": "cultivo",
+      "title": {
+        "pt": "Cultivo e colheita",
+        "en": "Farming and harvest",
+        "es": "Cultivo y cosecha"
+      },
+      "categories": [
+        {
+          "id": "plantas",
+          "kind": "items",
+          "title": {
+            "pt": "Plantas",
+            "en": "Crops",
+            "es": "Cultivos"
+          },
+          "entries": [
+            {
+              "id": "abobora",
+              "name": {
+                "pt": "Abóbora",
+                "en": "Pumpkin",
+                "es": "Calabaza"
+              },
+              "description": {
+                "pt": "Cresce em 10 min · Rebrota a cada 5 min · Até 5 colheitas · Murcha: sim",
+                "en": "Grows in 10 min · Regrows every 5 min · Up to 5 harvests · Wilts: yes",
+                "es": "Crece en 10 min · Rebrota cada 5 min · Hasta 5 cosechas · Se marchita: sí"
+              }
+            },
+            {
+              "id": "cenoura",
+              "name": {
+                "pt": "Cenoura",
+                "en": "Carrot",
+                "es": "Zanahoria"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            },
+            {
+              "id": "girassol",
+              "name": {
+                "pt": "Girassol",
+                "en": "Sunflower",
+                "es": "Girasol"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            },
+            {
+              "id": "milho",
+              "name": {
+                "pt": "Milho",
+                "en": "Corn",
+                "es": "Maíz"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 3 colheitas · Murcha: sim",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 3 harvests · Wilts: yes",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 3 cosechas · Se marchita: sí"
+              }
+            },
+            {
+              "id": "morango",
+              "name": {
+                "pt": "Morango",
+                "en": "Strawberry",
+                "es": "Fresa"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 3 colheitas · Murcha: sim",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 3 harvests · Wilts: yes",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 3 cosechas · Se marchita: sí"
+              }
+            },
+            {
+              "id": "tomate",
+              "name": {
+                "pt": "Tomate",
+                "en": "Tomato",
+                "es": "Tomate"
+              },
+              "description": {
+                "pt": "Cresce em 10 min · Rebrota a cada 5 min · Até 3 colheitas · Murcha: sim",
+                "en": "Grows in 10 min · Regrows every 5 min · Up to 3 harvests · Wilts: yes",
+                "es": "Crece en 10 min · Rebrota cada 5 min · Hasta 3 cosechas · Se marchita: sí"
+              }
+            },
+            {
+              "id": "uva",
+              "name": {
+                "pt": "Uva",
+                "en": "Grape",
+                "es": "Uva"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 3 colheitas · Murcha: sim",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 3 harvests · Wilts: yes",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 3 cosechas · Se marchita: sí"
+              }
+            },
+            {
+              "id": "batata",
+              "name": {
+                "pt": "Batata",
+                "en": "Potato",
+                "es": "Papa"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            },
+            {
+              "id": "cebola",
+              "name": {
+                "pt": "Cebola",
+                "en": "Onion",
+                "es": "Cebolla"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            },
+            {
+              "id": "nabo",
+              "name": {
+                "pt": "Nabo",
+                "en": "Turnip",
+                "es": "Nabo"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            },
+            {
+              "id": "trigo",
+              "name": {
+                "pt": "Trigo",
+                "en": "Wheat",
+                "es": "Trigo"
+              },
+              "description": {
+                "pt": "Cresce em 5 min · Rebrota a cada 2,5 min · Até 1 colheitas · Murcha: não",
+                "en": "Grows in 5 min · Regrows every 2.5 min · Up to 1 harvests · Wilts: no",
+                "es": "Crece en 5 min · Rebrota cada 2,5 min · Hasta 1 cosechas · Se marchita: no"
+              }
+            }
+          ]
+        }
+      ],
+      "checklists": []
+    },
+    {
+      "id": "bestiario",
+      "title": {
+        "pt": "Bestiário",
+        "en": "Bestiary",
+        "es": "Bestiario"
+      },
+      "categories": [
+        {
+          "id": "monstros",
+          "kind": "characters",
+          "title": {
+            "pt": "Monstros",
+            "en": "Monsters",
+            "es": "Monstruos"
+          },
+          "entries": [
+            {
+              "id": "bat",
+              "name": {
+                "pt": "Morcego",
+                "en": "Bat",
+                "es": "Murciélago"
+              },
+              "description": {
+                "pt": "Vida: 6 HP · Dano: 1 HP · Local: Dungeon",
+                "en": "Health: 6 HP · Damage: 1 HP · Location: Dungeon",
+                "es": "Vida: 6 HP · Daño: 1 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "fungi",
+              "name": {
+                "pt": "Fungi",
+                "en": "Fungi",
+                "es": "Hongos"
+              },
+              "description": {
+                "pt": "Vida: 6 HP · Dano: 2 HP · Local: Minas",
+                "en": "Health: 6 HP · Damage: 2 HP · Location: Mines",
+                "es": "Vida: 6 HP · Daño: 2 HP · Lugar: Minas"
+              }
+            },
+            {
+              "id": "ghost1",
+              "name": {
+                "pt": "Fantasma",
+                "en": "Ghost",
+                "es": "Fantasma"
+              },
+              "description": {
+                "pt": "Vida: 6 HP · Dano: 1 HP · Local: Floresta Misteriosa",
+                "en": "Health: 6 HP · Damage: 1 HP · Location: Mysterious Forest",
+                "es": "Vida: 6 HP · Daño: 1 HP · Lugar: Bosque misterioso"
+              }
+            },
+            {
+              "id": "goblinpequeno",
+              "name": {
+                "pt": "Goblin",
+                "en": "Goblin",
+                "es": "Duende"
+              },
+              "description": {
+                "pt": "Vida: 11 HP · Dano: 2 HP · Local: Dungeon",
+                "en": "Health: 11 HP · Damage: 2 HP · Location: Dungeon",
+                "es": "Vida: 11 HP · Daño: 2 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "orbinaut",
+              "name": {
+                "pt": "Orbinauta",
+                "en": "Orbinauta",
+                "es": "Orbinauta"
+              },
+              "description": {
+                "pt": "Vida: ??? · Dano: 2 HP · Local: Dungeon",
+                "en": "Health: ??? · Damage: 2 HP · Location: Dungeon",
+                "es": "Vida: ??? · Daño: 2 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "rat",
+              "name": {
+                "pt": "Rato",
+                "en": "Rat",
+                "es": "Ratón"
+              },
+              "description": {
+                "pt": "Vida: 6 HP · Dano: 2 HP · Local: Dungeon",
+                "en": "Health: 6 HP · Damage: 2 HP · Location: Dungeon",
+                "es": "Vida: 6 HP · Daño: 2 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "skeleton",
+              "name": {
+                "pt": "Esqueleto",
+                "en": "Skeleton",
+                "es": "Esqueleto"
+              },
+              "description": {
+                "pt": "Vida: 8 HP · Dano: 2 HP · Local: Dungeon",
+                "en": "Health: 8 HP · Damage: 2 HP · Location: Dungeon",
+                "es": "Vida: 8 HP · Daño: 2 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "slime",
+              "name": {
+                "pt": "Slime",
+                "en": "Slime",
+                "es": "Limo"
+              },
+              "description": {
+                "pt": "Vida: 2 HP · Dano: 7 HP · Local: Dungeon",
+                "en": "Health: 2 HP · Damage: 7 HP · Location: Dungeon",
+                "es": "Vida: 2 HP · Daño: 7 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "snake",
+              "name": {
+                "pt": "Cobra",
+                "en": "Snake",
+                "es": "Serpiente"
+              },
+              "description": {
+                "pt": "Vida: 8 HP · Dano: 2 HP · Local: Dungeon",
+                "en": "Health: 8 HP · Damage: 2 HP · Location: Dungeon",
+                "es": "Vida: 8 HP · Daño: 2 HP · Lugar: Mazmorra"
+              }
+            },
+            {
+              "id": "zombie",
+              "name": {
+                "pt": "Zumbi",
+                "en": "Zombie",
+                "es": "Zombi"
+              },
+              "description": {
+                "pt": "Vida: 10 HP · Dano: 3 HP · Local: Dungeon",
+                "en": "Health: 10 HP · Damage: 3 HP · Location: Dungeon",
+                "es": "Vida: 10 HP · Daño: 3 HP · Lugar: Mazmorra"
+              }
+            }
+          ]
+        }
+      ],
+      "checklists": [
+        {
+          "id": "monstros-descobertos",
+          "title": {
+            "pt": "Monstros descobertos",
+            "en": "Monsters discovered",
+            "es": "Monstruos descubiertos"
+          },
+          "items": [
+            {
+              "id": "bat",
+              "label": {
+                "pt": "Morcego",
+                "en": "Bat",
+                "es": "Murciélago"
+              }
+            },
+            {
+              "id": "fungi",
+              "label": {
+                "pt": "Fungi",
+                "en": "Fungi",
+                "es": "Hongos"
+              }
+            },
+            {
+              "id": "ghost1",
+              "label": {
+                "pt": "Fantasma",
+                "en": "Ghost",
+                "es": "Fantasma"
+              }
+            },
+            {
+              "id": "goblinpequeno",
+              "label": {
+                "pt": "Goblin",
+                "en": "Goblin",
+                "es": "Duende"
+              }
+            },
+            {
+              "id": "orbinaut",
+              "label": {
+                "pt": "Orbinauta",
+                "en": "Orbinauta",
+                "es": "Orbinauta"
+              }
+            },
+            {
+              "id": "rat",
+              "label": {
+                "pt": "Rato",
+                "en": "Rat",
+                "es": "Ratón"
+              }
+            },
+            {
+              "id": "skeleton",
+              "label": {
+                "pt": "Esqueleto",
+                "en": "Skeleton",
+                "es": "Esqueleto"
+              }
+            },
+            {
+              "id": "slime",
+              "label": {
+                "pt": "Slime",
+                "en": "Slime",
+                "es": "Limo"
+              }
+            },
+            {
+              "id": "snake",
+              "label": {
+                "pt": "Cobra",
+                "en": "Snake",
+                "es": "Serpiente"
+              }
+            },
+            {
+              "id": "zombie",
+              "label": {
+                "pt": "Zumbi",
+                "en": "Zombie",
+                "es": "Zombi"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
