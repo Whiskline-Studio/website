@@ -176,6 +176,40 @@
                 "mechanics": "Mechanics"
             }
         },
+        "studio": {
+            "title": "Studio",
+            "subtitle": "Internal team tools to prepare Community content.",
+            "internal": "Internal area",
+            "setupTitle": "Set PIN",
+            "setupHint": "Choose a PIN of {min} to {max} digits. It is saved (as a hash only) in this browser.",
+            "unlockTitle": "Restricted access",
+            "pinLabel": "PIN",
+            "confirmLabel": "Confirm PIN",
+            "setupSubmit": "Set PIN and enter",
+            "unlockSubmit": "Enter",
+            "errInvalid": "The PIN must have {min} to {max} digits.",
+            "errMismatch": "The PINs don't match.",
+            "errWrong": "Wrong PIN. Attempts left: {n}.",
+            "errLocked": "Too many attempts. Try again in {s} s.",
+            "errUnsupported": "This browser can't verify the PIN securely (HTTPS is required).",
+            "forgot": "Forgot PIN",
+            "forgotWarning": "This erases the PIN saved in this browser. You'll be able to set a new one.",
+            "forgotConfirm": "Erase PIN",
+            "cancel": "Cancel",
+            "logout": "Log out",
+            "notice": "The PIN is only a convenience barrier, not real security: it lives in this browser and the site code is public. Studio holds nothing sensitive and never writes to public data (it only generates text/JSON to copy).",
+            "changeTitle": "Change PIN",
+            "currentLabel": "Current PIN",
+            "newLabel": "New PIN",
+            "changeSubmit": "Change PIN",
+            "changeDone": "PIN changed.",
+            "errCurrent": "Current PIN is wrong.",
+            "tools": {
+                "patch": "Patch notes generator",
+                "limits": "Store limits and validations",
+                "export": "Export manifest JSON"
+            }
+        },
         "vault": {
             "title": "Vault",
             "subtitle": "Official wallpapers in the Goodies Vault and a terminal to send bugs and suggestions.",

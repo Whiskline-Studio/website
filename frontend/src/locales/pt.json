@@ -176,6 +176,40 @@
                 "mechanics": "Mecânicas"
             }
         },
+        "studio": {
+            "title": "Studio",
+            "subtitle": "Ferramentas internas da equipe para preparar o conteúdo do Community.",
+            "internal": "Área interna",
+            "setupTitle": "Definir PIN",
+            "setupHint": "Defina um PIN de {min} a {max} dígitos. Ele fica salvo (só como hash) neste navegador.",
+            "unlockTitle": "Acesso restrito",
+            "pinLabel": "PIN",
+            "confirmLabel": "Confirmar PIN",
+            "setupSubmit": "Definir PIN e entrar",
+            "unlockSubmit": "Entrar",
+            "errInvalid": "O PIN deve ter de {min} a {max} dígitos.",
+            "errMismatch": "Os PINs não conferem.",
+            "errWrong": "PIN incorreto. Tentativas restantes: {n}.",
+            "errLocked": "Muitas tentativas. Tente de novo em {s} s.",
+            "errUnsupported": "Este navegador não permite a verificação segura do PIN (precisa de HTTPS).",
+            "forgot": "Esqueci o PIN",
+            "forgotWarning": "Isso apaga o PIN salvo neste navegador. Você poderá definir um novo.",
+            "forgotConfirm": "Apagar PIN",
+            "cancel": "Cancelar",
+            "logout": "Sair",
+            "notice": "O PIN é só uma barreira de conveniência, não é segurança: fica neste navegador e o código do site é público. O Studio não tem nada sensível e nunca grava em dados públicos (só gera texto/JSON para copiar).",
+            "changeTitle": "Trocar PIN",
+            "currentLabel": "PIN atual",
+            "newLabel": "Novo PIN",
+            "changeSubmit": "Trocar PIN",
+            "changeDone": "PIN alterado.",
+            "errCurrent": "PIN atual incorreto.",
+            "tools": {
+                "patch": "Gerador de patch notes",
+                "limits": "Limites e validações de loja",
+                "export": "Exportar JSON do manifest"
+            }
+        },
         "vault": {
             "title": "Vault",
             "subtitle": "Wallpapers oficiais no Cofre de Mimos e um terminal para enviar bugs e sugestões.",

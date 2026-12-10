@@ -176,6 +176,40 @@
                 "mechanics": "Mecánicas"
             }
         },
+        "studio": {
+            "title": "Studio",
+            "subtitle": "Herramientas internas del equipo para preparar el contenido de Community.",
+            "internal": "Área interna",
+            "setupTitle": "Definir PIN",
+            "setupHint": "Define un PIN de {min} a {max} dígitos. Se guarda (solo como hash) en este navegador.",
+            "unlockTitle": "Acceso restringido",
+            "pinLabel": "PIN",
+            "confirmLabel": "Confirmar PIN",
+            "setupSubmit": "Definir PIN y entrar",
+            "unlockSubmit": "Entrar",
+            "errInvalid": "El PIN debe tener de {min} a {max} dígitos.",
+            "errMismatch": "Los PIN no coinciden.",
+            "errWrong": "PIN incorrecto. Intentos restantes: {n}.",
+            "errLocked": "Demasiados intentos. Inténtalo de nuevo en {s} s.",
+            "errUnsupported": "Este navegador no permite verificar el PIN de forma segura (requiere HTTPS).",
+            "forgot": "Olvidé el PIN",
+            "forgotWarning": "Esto borra el PIN guardado en este navegador. Podrás definir uno nuevo.",
+            "forgotConfirm": "Borrar PIN",
+            "cancel": "Cancelar",
+            "logout": "Salir",
+            "notice": "El PIN es solo una barrera de comodidad, no es seguridad: está en este navegador y el código del sitio es público. Studio no tiene nada sensible y nunca escribe en datos públicos (solo genera texto/JSON para copiar).",
+            "changeTitle": "Cambiar PIN",
+            "currentLabel": "PIN actual",
+            "newLabel": "Nuevo PIN",
+            "changeSubmit": "Cambiar PIN",
+            "changeDone": "PIN cambiado.",
+            "errCurrent": "El PIN actual es incorrecto.",
+            "tools": {
+                "patch": "Generador de patch notes",
+                "limits": "Límites y validaciones de tienda",
+                "export": "Exportar JSON del manifest"
+            }
+        },
         "vault": {
             "title": "Vault",
             "subtitle": "Wallpapers oficiales en la Bóveda de Regalitos y una terminal para enviar bugs y sugerencias.",

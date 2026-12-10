@@ -97,6 +97,11 @@ Site disponível em **português, inglês e espanhol**.
 ### 🕵️ Interatividade oculta
 Além da navegação visual, há uma camada de interação por comandos que permite explorar os "Labs" do estúdio de forma alternativa e técnica. Descubra como acessá-la. 😉
 
+### 🔐 Studio (área interna)
+A rota `/community/studio` (fora do menu, do sitemap e com `noindex`) reúne as ferramentas internas da equipe e pede um PIN de 4 a 8 dígitos.
+
+> **Limitação de segurança:** o PIN é só uma barreira de conveniência, **não é segurança de verdade**. O site é estático: o código é público e o PIN (guardado como hash SHA-256 com salt no `localStorage`) pode ser lido ou apagado por qualquer pessoa no próprio navegador. Por isso o Studio **não contém nada sensível** e **nenhuma ferramenta grava em dados públicos**: elas só geram texto/JSON para copiar. A sessão fica no `sessionStorage` (expira ao fechar a aba) e há bloqueio de 60 s após 5 tentativas erradas.
+
 ---
 
 ## 📂 Organização do repositório

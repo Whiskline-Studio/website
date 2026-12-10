@@ -1,4 +1,4 @@
-export type ChangeGroup = { label: string; items: string[] };
+type ChangeGroup = { label: string; items: string[] };
 
 // Separador entre a categoria e o texto nas mudanças do manifest ("Co-op online · Convide um amigo...")
 const SEPARATOR = " · ";
