@@ -4,12 +4,13 @@ import { useRoute, useRouter } from "vue-router";
 import { useSeo } from "../composables/useSeo";
 import { useTranslations } from "../composables/useTranslations";
 import { useGuide } from "../composables/useGuide";
+import { useGuideSearch } from "../composables/useGuideSearch";
 import { useCommunityManifest } from "../composables/useCommunityManifest";
 import { useProjectStore } from "../stores/projectStore";
 import CommunityPageShell from "../components/CommunityPageShell.vue";
 import CommunityStateBox from "../components/CommunityStateBox.vue";
 import LogStatusBadge from "../components/LogStatusBadge.vue";
-import GuideCategorySection from "../components/GuideCategorySection.vue";
+import GuideTable from "../components/GuideTable.vue";
 import GuideChecklists from "../components/GuideChecklists.vue";
 import GuidePicker from "../components/GuidePicker.vue";
 
@@ -43,10 +44,14 @@ const tab = ref<Tab>(route.query.aba === "checklist" ? "checklist" : "guide");
 // sem checklists no guia escolhido, só há a aba "Guia" (e as abas nem aparecem)
 const hasChecklists = computed(() => !!guide.value?.checklists.length);
 const activeTab = computed<Tab>(() => (hasChecklists.value ? tab.value : "guide"));
-watch([() => guide.value?.id, activeTab], ([id, current]) => {
+// busca (?q=) e categoria (?cat=) também ficam na URL; esta página é a única dona da query string
+const search = useGuideSearch(guide, currentLocale);
+watch([() => guide.value?.id, activeTab, search.term, search.category], ([id, current, q, cat]) => {
   const query: Record<string, string> = {};
   if (id && id !== guides.value[0]?.id) query.guia = id;
   if (current === "checklist") query.aba = current;
+  if (q) query.q = q;
+  if (cat) query.cat = cat;
   router.replace({ query });
 });
 const tabId = (value: Tab) => `guide-tab-${value}`;
@@ -131,9 +136,7 @@ useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("se
       </div>
 
       <div id="guide-panel-guide" role="tabpanel" :aria-labelledby="tabId('guide')" :hidden="activeTab !== 'guide'">
-        <div class="space-y-6">
-          <GuideCategorySection v-for="category in guide.categories" :key="category.id" :category="category" />
-        </div>
+        <GuideTable :search="search" />
       </div>
       <div id="guide-panel-checklist" role="tabpanel" :aria-labelledby="tabId('checklist')" :hidden="activeTab !== 'checklist'">
         <GuideChecklists v-if="hasChecklists" :checklists="guide.checklists" />
