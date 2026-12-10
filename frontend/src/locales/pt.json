@@ -185,7 +185,24 @@
                 "mimos": "Cofre de Mimos",
                 "terminal": "Terminal"
             },
-            "mimosSoon": "O Cofre de Mimos está sendo montado. Volte em breve!",
+            "studio": "Whiskline",
+            "format": {
+                "desktop": "Desktop",
+                "mobile": "Mobile"
+            },
+            "close": "Fechar",
+            "alt": "Wallpaper {title} ({format})",
+            "view": "Ampliar {title} ({format})",
+            "download": "Baixar em alta resolução",
+            "loading": "Carregando wallpapers",
+            "error": "Não foi possível carregar os wallpapers agora.",
+            "retry": "Tentar de novo",
+            "empty": "Ainda não há wallpapers publicados. Volte em breve!",
+            "emptyFiltered": "Nenhum wallpaper com esses filtros.",
+            "clear": "Limpar filtros",
+            "formatLabel": "Formato",
+            "projectLabel": "Projeto",
+            "all": "Todos",
             "terminalSoon": "O Terminal está sendo montado. Volte em breve!"
         },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
