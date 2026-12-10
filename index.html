@@ -34,6 +34,7 @@
 
   <!-- Tipo de conteúdo -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Whiskline Studio" />
 
   <!-- URL do site -->
   <meta property="og:url" content="https://whisklinestudio.com/" />
@@ -42,7 +43,43 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <title>Whiskline Studio</title>
-  <script type="module" crossorigin src="/assets/index-HqU0xEL4.js"></script>
+  <link rel="canonical" href="https://whisklinestudio.com/" />
+
+  <!-- Dados estruturados (Google): estúdio, site e jogo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://whisklinestudio.com/#organization",
+        "name": "Whiskline Studio",
+        "url": "https://whisklinestudio.com/",
+        "logo": "https://whisklinestudio.com/icons/icon-512.webp",
+        "description": "Um estúdio de jogos indie brasileiro com foco em criar experiências únicas e memoráveis.",
+        "email": "whisklinestudio@gmail.com",
+        "founder": { "@type": "Person", "name": "José Minelli" },
+        "sameAs": ["https://www.instagram.com/whisklinestudio/"],
+        "address": { "@type": "PostalAddress", "addressCountry": "BR" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://whisklinestudio.com/#website",
+        "name": "Whiskline Studio",
+        "url": "https://whisklinestudio.com/",
+        "inLanguage": ["pt-BR", "en", "es"],
+        "publisher": { "@id": "https://whisklinestudio.com/#organization" }
+      },
+      {
+        "@type": "VideoGame",
+        "name": "Tales of Bloomrise",
+        "url": "https://talesofbloomrise.com/",
+        "publisher": { "@id": "https://whisklinestudio.com/#organization" }
+      }
+    ]
+  }
+  </script>
+  <script type="module" crossorigin src="/assets/index-BYzG8Om1.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vue-CUDQGFvT.js">
   <link rel="modulepreload" crossorigin href="/assets/vueuse-CxZx_o31.js">
   <link rel="stylesheet" crossorigin href="/assets/index-D5AW0yJR.css">
@@ -52,32 +89,6 @@
 <body class="bg-white">
   <div id="app"></div>
 </body>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Whiskline Studio",
-  "url": "https://whisklinestudio.com/",
-  "logo": "https://github.com/Whiskline-Studio/website/blob/main/src/assets/whiskline.png?raw=true",
-  "description": "Um estúdio de jogos indie brasileiro com foco em criar experiências únicas e memoráveis.",
-  "email": "whisklinestudio@gmail.com",
-  "founder": {
-    "@type": "Person",
-    "name": "José Minelli"
-  },
-  "brand": {
-    "@type": "Brand",
-    "name": "Tales of Bloomrise",
-    "url": "https://talesofbloomrise.com/"
-  },
-  "sameAs": [
-    "https://www.instagram.com/whisklinestudio/"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "BR"
-  }
-}
-</script>
+
 
 </html>
