@@ -5,6 +5,7 @@ import { useTranslations } from "./composables/useTranslations";
 import { createHead } from '@vueuse/head' 
 import { createPinia } from 'pinia' 
 import { initConsent } from "./composables/useConsent";
+import { vImgSkeleton } from "./composables/useImgSkeleton";
 import './styles/palette.css';
 import './styles/main.css';
 
@@ -22,6 +23,7 @@ if (savedLocale) {
   currentLocale.value = null;
 }
 
+app.directive("img-skeleton", vImgSkeleton)
 app.use(pinia)
 app.use(head)
 app.mount("#app");

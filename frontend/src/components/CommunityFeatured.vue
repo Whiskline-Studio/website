@@ -18,6 +18,7 @@ const text = computed(() => (currentLocale.value ? props.project[currentLocale.v
     <picture>
       <source v-if="project.bannerImageMobile" media="(max-width: 767px)" :srcset="project.bannerImageMobile" />
       <img
+        v-img-skeleton
         :src="project.bannerImage"
         alt=""
         loading="lazy"

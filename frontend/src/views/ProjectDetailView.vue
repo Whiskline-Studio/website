@@ -129,7 +129,7 @@ watch(() => route.path, () => {
         </div>
 
         <header class="relative h-[70vh] flex items-center justify-center text-center overflow-hidden">
-            <img :src="bannerImageUrl" class="absolute inset-0 w-full h-full object-cover animate-kenburns" />
+            <img v-img-skeleton :src="bannerImageUrl" class="absolute inset-0 w-full h-full object-cover animate-kenburns" />
             <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[#0a0a0a] z-10"></div>
 
             <div class="relative z-20 px-6 max-w-4xl">
@@ -199,7 +199,7 @@ watch(() => route.path, () => {
                         {{ t('projectPage.gallery') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                        <img v-for="(img, index) in project.gallery" loading="lazy" :key="img" :src="img"
+                        <img v-for="(img, index) in project.gallery" v-img-skeleton loading="lazy" :key="img" :src="img"
                             class="gallery-image shadow-2xl" @click="openImage(index)" />
                     </div>
                 </div>

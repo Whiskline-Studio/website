@@ -35,6 +35,22 @@ html {
 .is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
 html.pt-cover main *, html.pt-cover main *::before, html.pt-cover main *::after { animation-play-state: paused !important; }
 
+/* skeleton de imagem (v-img-skeleton): shimmer na própria <img> até ela carregar */
+.img-skeleton {
+    background-color: rgba(255, 255, 255, 0.05);
+    background-image: linear-gradient(100deg, transparent 20%, rgba(67, 203, 156, 0.12) 50%, transparent 80%);
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    animation: img-skeleton-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes img-skeleton-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .img-skeleton { animation: none; }
+}
+
 /* cursor da marca substitui o do sistema em telas com mouse (campos de texto mantem o cursor de texto) */
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
     *, *::before, *::after { cursor: none !important; }
