@@ -39,6 +39,14 @@ onMounted(() => {
 
 const socialLinks = [
   {
+    label: 'Instagram',
+    url: 'https://www.instagram.com/whisklinestudio/',
+    // contorno arredondado + lente + ponto do flash (subpaths em sentidos opostos formam os vazados)
+    path: 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM7 3.8a3.2 3.2 0 0 0-3.2 3.2v10a3.2 3.2 0 0 0 3.2 3.2h10a3.2 3.2 0 0 0 3.2-3.2V7a3.2 3.2 0 0 0-3.2-3.2zM12 7a5 5 0 1 1 0 10a5 5 0 1 1 0-10zM12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4zM17.5 5.3a1.2 1.2 0 1 1 0 2.4a1.2 1.2 0 1 1 0-2.4z',
+    viewBox: '0 0 24 24',
+    scale: 'scale(1)'
+  },
+  {
     label: 'Play Store',
     url: 'https://play.google.com/store/apps/dev?id=5944494200528190284',
     path: 'M16.03,15l-11.53,11.53c-0.13,-0.27 -0.19,-0.57 -0.19,-0.88v-21.3c0,-0.31 0.06,-0.61 0.19,-0.88zM17.41,16.22l3.85,3.85l-13.69,7.38c-0.32,0.17 -0.68,0.26 -1.03,0.26c-0.19,0 -0.38,-0.02 -0.56,-0.07zM17.41,13.78l-11.42,-11.42c0.53,-0.15 1.09,-0.09 1.59,0.18l13.69,7.38zM28.37,15c0,0.8 -0.44,1.53 -1.14,1.91l-4.33,2.34l-4.25,-4.25l4.25,-4.25l4.33,2.34c0.7,0.38 1.14,1.11 1.14,1.91z',
