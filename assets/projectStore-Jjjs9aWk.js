@@ -1,0 +1,1 @@
+import{a3 as o}from"./vue-DxYQ1wAH.js";import{p as s}from"./index-i_TrfpZu.js";const i=o("projects",{state:()=>({projectList:s}),getters:{getProjectById:t=>e=>t.projectList.find(r=>r.id===e)}});export{i as u};
