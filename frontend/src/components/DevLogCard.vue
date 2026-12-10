@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { useTranslations, type Locale } from "../composables/useTranslations";
 import { useProjectStore } from "../stores/projectStore";
 import { localizedLog } from "../composables/useCommunityManifest";
+import { groupChanges } from "../composables/useChangeGroups";
 import type { DevLog } from "../data/community";
 import LogStatusBadge from "./LogStatusBadge.vue";
 
@@ -17,6 +18,7 @@ const isFull = computed(() => props.mode === "full");
 const showChanges = computed(() => isFull.value || open.value);
 
 const content = computed(() => localizedLog(props.log, currentLocale.value));
+const changeGroups = computed(() => groupChanges(content.value.changes));
 
 const project = computed(() => projectStore.getProjectById(props.log.projectId));
 
@@ -96,12 +98,21 @@ const panelId = computed(() => `devlog-${props.log.id}`);
     </p>
 
     <div v-show="showChanges" :id="panelId" class="relative px-6 md:px-8 pl-8 md:pl-10 pb-6 md:pb-8">
-      <ul class="space-y-2 border-t border-white/10 pt-5 text-sm text-gray-300 leading-relaxed">
-        <li v-for="(change, i) in content.changes" :key="i" class="flex gap-3">
-          <span class="shrink-0" :style="{ color: 'var(--accent-soft)' }" aria-hidden="true">›</span>
-          <span>{{ change }}</span>
-        </li>
-      </ul>
+      <div class="space-y-6 border-t border-white/10 pt-5 text-sm text-gray-300 leading-relaxed">
+        <section v-for="group in changeGroups" :key="group.label">
+          <h4 v-if="group.label" class="group-title mb-2 flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em]" :style="{ color: 'var(--accent-soft)' }">
+            {{ group.label }}
+            <span class="h-px flex-1 bg-white/10" aria-hidden="true"></span>
+            <span class="text-white/40">{{ group.items.length }}</span>
+          </h4>
+          <ul class="space-y-2">
+            <li v-for="(change, i) in group.items" :key="i" class="flex gap-3">
+              <span class="shrink-0" :style="{ color: 'var(--accent-soft)' }" aria-hidden="true">›</span>
+              <span>{{ change }}</span>
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
   </article>
 </template>
