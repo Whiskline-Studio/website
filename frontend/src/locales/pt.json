@@ -168,6 +168,20 @@
             "tabGuide": "Guia",
             "tabChecklist": "Checklist",
             "noEntries": "Nenhuma entrada nesta categoria ainda.",
+            "tableLabel": "Entradas do guia",
+            "searchLabel": "Buscar no guia",
+            "searchPlaceholder": "Buscar por nome ou descrição...",
+            "categoryLabel": "Categoria",
+            "allCategories": "Todas",
+            "resultsOne": "{n} resultado",
+            "resultsOther": "{n} resultados",
+            "clear": "Limpar filtros",
+            "emptyFiltered": "Nenhuma entrada com esses filtros.",
+            "col": {
+                "name": "Nome",
+                "category": "Categoria",
+                "description": "Descrição"
+            },
             "itemsCount": "{n} itens",
             "kind": {
                 "recipes": "Receitas",
