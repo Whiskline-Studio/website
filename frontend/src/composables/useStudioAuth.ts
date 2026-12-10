@@ -18,7 +18,7 @@ const SESSION_KEY = "wl-studio-session";
 type StoredPin = { salt: string; hash: string };
 type LockState = { fails: number; until: number };
 
-export type UnlockResult = "ok" | "wrong" | "locked";
+type UnlockResult = "ok" | "wrong" | "locked";
 
 const isValidPin = (pin: string) => new RegExp(`^\\d{${PIN_MIN},${PIN_MAX}}$`).test(pin);
 
