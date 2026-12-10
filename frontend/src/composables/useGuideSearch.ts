@@ -5,9 +5,9 @@ import { localizedText } from "./useGuide";
 import type { Locale } from "./useTranslations";
 
 export type GuideSortKey = "name" | "category";
-export type GuideSortDir = "asc" | "desc";
+type GuideSortDir = "asc" | "desc";
 
-export type GuideRow = {
+type GuideRow = {
     id: string;
     name: string;
     description: string;
