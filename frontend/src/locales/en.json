@@ -185,7 +185,24 @@
                 "mimos": "Goodies Vault",
                 "terminal": "Terminal"
             },
-            "mimosSoon": "The Goodies Vault is being built. Check back soon!",
+            "studio": "Whiskline",
+            "format": {
+                "desktop": "Desktop",
+                "mobile": "Mobile"
+            },
+            "close": "Close",
+            "alt": "{title} wallpaper ({format})",
+            "view": "Enlarge {title} ({format})",
+            "download": "Download in high resolution",
+            "loading": "Loading wallpapers",
+            "error": "Couldn't load the wallpapers right now.",
+            "retry": "Try again",
+            "empty": "No wallpapers published yet. Check back soon!",
+            "emptyFiltered": "No wallpapers match these filters.",
+            "clear": "Clear filters",
+            "formatLabel": "Format",
+            "projectLabel": "Project",
+            "all": "All",
             "terminalSoon": "The Terminal is being built. Check back soon!"
         },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",

@@ -1,3 +1,5 @@
+import type { Wallpaper } from "./communityWallpapers";
+
 export type CommunityIcon = "bolt" | "book" | "gift";
 
 export type CommunitySection = {
@@ -118,6 +120,8 @@ export type CommunityManifest = {
     logs: DevLog[];
     /** Guias disponíveis. Opcional: manifest sem este campo = nenhum projeto tem guia. */
     guides?: ManifestGuide[];
+    /** Wallpapers oficiais do Vault. Opcional: sem o campo = nenhum wallpaper publicado. */
+    wallpapers?: Wallpaper[];
 };
 
 // ---------------------------------------------------------------------------

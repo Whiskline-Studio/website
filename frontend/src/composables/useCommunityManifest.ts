@@ -10,6 +10,7 @@ import {
     type ManifestProject,
 } from "../data/community";
 import { fetchJson, isRecord } from "../data/communityJson";
+import { isWallpaper, type Wallpaper } from "../data/communityWallpapers";
 
 // Único ponto que sabe de onde vêm os devlogs (hoje: JSON estático; ver issue #7).
 const MANIFEST_URL = `${import.meta.env.BASE_URL}data/community/manifest.json`;
@@ -63,7 +64,8 @@ function isManifest(value: unknown): value is CommunityManifest {
         value.projects.every(isManifestProject) &&
         Array.isArray(value.logs) &&
         value.logs.every(isDevLog) &&
-        (value.guides === undefined || (Array.isArray(value.guides) && value.guides.every(isManifestGuide)))
+        (value.guides === undefined || (Array.isArray(value.guides) && value.guides.every(isManifestGuide))) &&
+        (value.wallpapers === undefined || (Array.isArray(value.wallpapers) && value.wallpapers.every(isWallpaper)))
     );
 }
 
@@ -130,11 +132,13 @@ export function useCommunityManifest() {
     );
     const projects = computed<ManifestProject[]>(() => manifest.value?.projects ?? []);
     const guides = computed<ManifestGuide[]>(() => manifest.value?.guides ?? []);
+    const wallpapers = computed<Wallpaper[]>(() => manifest.value?.wallpapers ?? []);
 
     return {
         logs,
         projects,
         guides,
+        wallpapers,
         loading,
         error,
         /** Tenta carregar de novo (botão "tentar de novo" da UI). */

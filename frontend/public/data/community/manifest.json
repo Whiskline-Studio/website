@@ -227,5 +227,149 @@
       "projectId": "tales-of-bloomrise",
       "version": 1
     }
+  ],
+  "wallpapers": [
+    {
+      "id": "bloomrise-praia",
+      "title": {
+        "pt": "Praia",
+        "en": "Beach",
+        "es": "Playa"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/bloomrise-praia-desktop.webp",
+          "preview": "preview/bloomrise-praia-desktop.webp",
+          "file": "original/bloomrise-praia-desktop.webp",
+          "width": 1920,
+          "height": 1200
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "bloomrise-entrada-dungeon",
+      "title": {
+        "pt": "Entrada da Dungeon",
+        "en": "Dungeon Entrance",
+        "es": "Entrada de la mazmorra"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/bloomrise-entrada-dungeon-desktop.webp",
+          "preview": "preview/bloomrise-entrada-dungeon-desktop.webp",
+          "file": "original/bloomrise-entrada-dungeon-desktop.webp",
+          "width": 1920,
+          "height": 1200
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "bloomrise-fantasmas",
+      "title": {
+        "pt": "Fantasmas",
+        "en": "Ghosts",
+        "es": "Fantasmas"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/bloomrise-fantasmas-desktop.webp",
+          "preview": "preview/bloomrise-fantasmas-desktop.webp",
+          "file": "original/bloomrise-fantasmas-desktop.webp",
+          "width": 1920,
+          "height": 1200
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "bloomrise-dentro-dungeon",
+      "title": {
+        "pt": "Dentro da Dungeon",
+        "en": "Inside the Dungeon",
+        "es": "Dentro de la mazmorra"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/bloomrise-dentro-dungeon-desktop.webp",
+          "preview": "preview/bloomrise-dentro-dungeon-desktop.webp",
+          "file": "original/bloomrise-dentro-dungeon-desktop.webp",
+          "width": 2880,
+          "height": 1620
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "bloomrise-arcania",
+      "title": {
+        "pt": "Arcania",
+        "en": "Arcania",
+        "es": "Arcania"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/bloomrise-arcania-desktop.webp",
+          "preview": "preview/bloomrise-arcania-desktop.webp",
+          "file": "original/bloomrise-arcania-desktop.webp",
+          "width": 2880,
+          "height": 1620
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "bloomrise-vila",
+      "title": {
+        "pt": "Vila Bloomrise",
+        "en": "Bloomrise Village",
+        "es": "Aldea Bloomrise"
+      },
+      "formats": {
+        "mobile": {
+          "thumb": "thumb/bloomrise-vila-mobile.webp",
+          "preview": "preview/bloomrise-vila-mobile.webp",
+          "file": "original/bloomrise-vila-mobile.webp",
+          "width": 1620,
+          "height": 2880
+        }
+      },
+      "projectId": "tales-of-bloomrise"
+    },
+    {
+      "id": "whiskline-studio",
+      "title": {
+        "pt": "Whiskline Studio",
+        "en": "Whiskline Studio",
+        "es": "Whiskline Studio"
+      },
+      "formats": {
+        "desktop": {
+          "thumb": "thumb/whiskline-studio-desktop.webp",
+          "preview": "preview/whiskline-studio-desktop.webp",
+          "file": "original/whiskline-studio-desktop.webp",
+          "width": 3840,
+          "height": 2160
+        }
+      }
+    },
+    {
+      "id": "whiskline-1-aniversario",
+      "title": {
+        "pt": "1º Aniversário",
+        "en": "1st Anniversary",
+        "es": "1.er Aniversario"
+      },
+      "formats": {
+        "mobile": {
+          "thumb": "thumb/whiskline-1-aniversario-mobile.webp",
+          "preview": "preview/whiskline-1-aniversario-mobile.webp",
+          "file": "original/whiskline-1-aniversario-mobile.webp",
+          "width": 870,
+          "height": 1933
+        }
+      }
+    }
   ]
 }

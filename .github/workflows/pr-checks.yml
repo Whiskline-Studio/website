@@ -3,7 +3,7 @@ name: PR - padrões do projeto
 # Valida o que as automações do board e o CLAUDE.md pressupõem:
 #  - título no padrão de commits (vira a mensagem do squash)
 #  - nome da branch <tipo>/<nº da issue>-<descrição> (move o card sozinho)
-#  - imagens novas leves (só .webp, até 200 KB)
+#  - imagens novas leves (só .webp, até 200 KB; wallpapers para download em wallpapers/original/, até 2,5 MB)
 
 on:
   pull_request:
@@ -39,7 +39,7 @@ jobs:
             exit 1
           fi
 
-      - name: Imagens novas (webp, até 200 KB)
+      - name: Imagens novas (webp, até 200 KB; wallpapers originais, até 2,5 MB)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -56,8 +56,11 @@ jobs:
                 fail=1 ;;
               *.webp)
                 size=$(stat -c %s "$f")
-                if [ "$size" -gt 204800 ]; then
-                  echo "::error file=$f::$((size/1024)) KB: acima do limite de 200 KB."
+                limit=204800
+                # arquivos finais da galeria do Vault são baixados sob demanda (nunca carregados na página)
+                case "$f" in frontend/public/data/community/wallpapers/original/*) limit=2621440 ;; esac
+                if [ "$size" -gt "$limit" ]; then
+                  echo "::error file=$f::$((size/1024)) KB: acima do limite de $((limit/1024)) KB."
                   fail=1
                 fi ;;
             esac

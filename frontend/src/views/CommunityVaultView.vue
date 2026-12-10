@@ -5,6 +5,7 @@ import { useSeo } from "../composables/useSeo";
 import { useTranslations } from "../composables/useTranslations";
 import CommunityPageShell from "../components/CommunityPageShell.vue";
 import CommunityStateBox from "../components/CommunityStateBox.vue";
+import VaultWallpapers from "../components/VaultWallpapers.vue";
 
 const TABS = ["mimos", "terminal"] as const;
 type Tab = (typeof TABS)[number];
@@ -56,9 +57,9 @@ const onTabKey = (event: KeyboardEvent) => {
       </button>
     </div>
 
-    <!-- conteúdo de cada área entra nos cards #17 (Cofre de Mimos) e #19 (Terminal) -->
+    <!-- Terminal entra no card #19 -->
     <div id="vault-panel-mimos" role="tabpanel" :aria-labelledby="tabId('mimos')" :hidden="tab !== 'mimos'">
-      <CommunityStateBox :message="t('community.vault.mimosSoon')" />
+      <VaultWallpapers />
     </div>
     <div id="vault-panel-terminal" role="tabpanel" :aria-labelledby="tabId('terminal')" :hidden="tab !== 'terminal'">
       <CommunityStateBox :message="t('community.vault.terminalSoon')" />

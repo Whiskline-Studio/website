@@ -185,7 +185,24 @@
                 "mimos": "Bóveda de Regalitos",
                 "terminal": "Terminal"
             },
-            "mimosSoon": "La Bóveda de Regalitos se está armando. ¡Vuelve pronto!",
+            "studio": "Whiskline",
+            "format": {
+                "desktop": "Escritorio",
+                "mobile": "Móvil"
+            },
+            "close": "Cerrar",
+            "alt": "Wallpaper {title} ({format})",
+            "view": "Ampliar {title} ({format})",
+            "download": "Descargar en alta resolución",
+            "loading": "Cargando wallpapers",
+            "error": "No se pudieron cargar los wallpapers ahora.",
+            "retry": "Intentar de nuevo",
+            "empty": "Aún no hay wallpapers publicados. ¡Vuelve pronto!",
+            "emptyFiltered": "Ningún wallpaper con estos filtros.",
+            "clear": "Limpiar filtros",
+            "formatLabel": "Formato",
+            "projectLabel": "Proyecto",
+            "all": "Todos",
             "terminalSoon": "La Terminal se está armando. ¡Vuelve pronto!"
         },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
