@@ -1,0 +1,1 @@
+import{r as t,A as o,B as i}from"./vue-DxYQ1wAH.js";function a(r){const n=t(!1);let e;return o(()=>{r.value&&(e=new IntersectionObserver(([s])=>{s.isIntersecting&&(n.value=!0,e.unobserve(s.target))},{threshold:.1}),e.observe(r.value))}),i(()=>{e&&e.disconnect()}),{isVisible:n}}export{a as u};
