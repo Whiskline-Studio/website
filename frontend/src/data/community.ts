@@ -36,7 +36,7 @@ export const communitySections: CommunitySection[] = [
         titleKey: "community.nav.vault",
         descKey: "community.sections.vault",
         icon: "gift",
-        ready: false,
+        ready: true,
     },
 ];
 

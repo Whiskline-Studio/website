@@ -176,6 +176,18 @@
                 "mechanics": "Mechanics"
             }
         },
+        "vault": {
+            "title": "Vault",
+            "subtitle": "Official wallpapers in the Goodies Vault and a terminal to send bugs and suggestions.",
+            "backHub": "Back to hub",
+            "tabsLabel": "Vault areas",
+            "tab": {
+                "mimos": "Goodies Vault",
+                "terminal": "Terminal"
+            },
+            "mimosSoon": "The Goodies Vault is being built. Check back soon!",
+            "terminalSoon": "The Terminal is being built. Check back soon!"
+        },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Behind the scenes, patch notes and news from our projects, all in one place.",
@@ -251,6 +263,9 @@
             },
             "logs": {
                 "description": "Patch notes and development updates for Whiskline Studio games, in chronological order."
+            },
+            "vault": {
+                "description": "A goodies vault with official wallpapers and a terminal to send bugs and suggestions for Whiskline Studio games."
             },
             "guide": {
                 "description": "Pocket guide and checklists for {name}: recipes, items, characters and mechanics."

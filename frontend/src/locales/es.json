@@ -176,6 +176,18 @@
                 "mechanics": "Mecánicas"
             }
         },
+        "vault": {
+            "title": "Vault",
+            "subtitle": "Wallpapers oficiales en la Bóveda de Regalitos y una terminal para enviar bugs y sugerencias.",
+            "backHub": "Volver al hub",
+            "tabsLabel": "Áreas del Vault",
+            "tab": {
+                "mimos": "Bóveda de Regalitos",
+                "terminal": "Terminal"
+            },
+            "mimosSoon": "La Bóveda de Regalitos se está armando. ¡Vuelve pronto!",
+            "terminalSoon": "La Terminal se está armando. ¡Vuelve pronto!"
+        },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Bastidores, patch notes y novedades de nuestros proyectos, en un solo lugar.",
@@ -251,6 +263,9 @@
             },
             "logs": {
                 "description": "Notas de parche y novedades de desarrollo de los juegos de Whiskline Studio, en orden cronológico."
+            },
+            "vault": {
+                "description": "Una bóveda con wallpapers oficiales y una terminal para enviar bugs y sugerencias de los juegos de Whiskline Studio."
             },
             "guide": {
                 "description": "Guía de bolsillo y checklists de {name}: recetas, objetos, personajes y mecánicas."

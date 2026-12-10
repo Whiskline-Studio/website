@@ -12,6 +12,7 @@ const routes: Array<RouteRecordRaw> = [
         ? [
             { path: '/community', name: 'community', component: () => import('../views/CommunityView.vue') },
             { path: '/community/logs', name: 'communityLogs', component: () => import('../views/CommunityLogsView.vue') },
+            { path: '/community/vault', name: 'communityVault', component: () => import('../views/CommunityVaultView.vue') },
             { path: '/community/archives', name: 'communityArchives', component: () => import('../views/CommunityArchivesView.vue') },
             { path: '/community/archives/:projectId', name: 'communityGuide', component: () => import('../views/CommunityGuideView.vue') },
         ]
