@@ -104,7 +104,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img loading="lazy" decoding="async" src="@/assets/cat1.webp" alt="Ollie"
+                                    <img v-img-skeleton loading="lazy" decoding="async" src="@/assets/cat1.webp" alt="Ollie"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
@@ -118,7 +118,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
-                                    <img loading="lazy" decoding="async" src="@/assets/cat2.webp" alt="Smoke"
+                                    <img v-img-skeleton loading="lazy" decoding="async" src="@/assets/cat2.webp" alt="Smoke"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
                                     <div
                                         class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
@@ -147,7 +147,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                 class="absolute -top-10 -right-2 z-0 font-black italic text-[7rem] leading-none text-white/[0.04] select-none pointer-events-none">0{{ i + 1 }}</span>
                             <div class="team-glow"></div>
                             <div class="team-photo" :class="['-rotate-3', 'rotate-2', '-rotate-2'][i]">
-                                <img :src="member.avatar" :alt="member.name" loading="lazy" class="w-full h-full object-contain" />
+                                <img v-img-skeleton :src="member.avatar" :alt="member.name" loading="lazy" class="w-full h-full object-contain" />
                             </div>
                             <div
                                 class="relative z-10 -mt-10 mx-4 rounded-2xl bg-[#0d1b15]/80 backdrop-blur-xl border border-white/10 p-6 transition-all duration-500 team-info">

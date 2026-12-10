@@ -46,7 +46,7 @@ const handleMouseLeave = () => {
 
             <div class="relative rounded-2xl mb-6 overflow-hidden border border-white/10 shadow-2xl"
                 style="transform: translateZ(40px)">
-                <img v-if="hasMedia" :src="experiment.media"
+                <img v-if="hasMedia" v-img-skeleton :src="experiment.media"
                     class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy" />
                 <div v-else class="h-48 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.28),#0d1b15_75%)]">

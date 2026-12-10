@@ -25,6 +25,7 @@ const btnOff = `${btn} bg-white/5 border-white/10 text-white/35 cursor-not-allow
     <router-link :to="projectRoute" class="block relative aspect-[16/10] overflow-hidden bg-black" :aria-label="text?.title">
       <img
         v-if="project.image"
+        v-img-skeleton
         :src="project.image"
         alt=""
         loading="lazy"

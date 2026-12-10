@@ -32,7 +32,7 @@ const { currentLocale } = useTranslations();
         <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#43cb9c]/25 blur-[100px] pointer-events-none"></div>
         <div class="relative grid lg:grid-cols-5 gap-0">
           <div class="lg:col-span-3 relative overflow-hidden min-h-[16rem]">
-            <img :src="featured.bannerImage" decoding="async" :alt="currentLocale ? featured[currentLocale].title : ''"
+            <img v-img-skeleton :src="featured.bannerImage" decoding="async" :alt="currentLocale ? featured[currentLocale].title : ''"
               class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#07110d]/70 hidden lg:block"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#07110d]/70 to-transparent lg:hidden"></div>
