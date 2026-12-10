@@ -21,12 +21,37 @@ function sitemapRoutes(communityEnabled) {
   return routes
 }
 
-export default defineConfig(({ mode }) => ({
+// GitHub Pages só serve arquivos que existem: /sobre sem arquivo responde HTTP 404 (o 404.html
+// só redireciona via JS) e o Google não indexa páginas com 404. Gera dist/<rota>/index.html
+// (cópia da home) para cada rota do sitemap: o servidor responde 200 e o Vue Router assume.
+// O 404.html continua valendo para as rotas inexistentes.
+function spaRouteFiles(routes) {
+  let outDir = 'dist'
+  return {
+    name: 'spa-route-files',
+    apply: 'build',
+    configResolved: (config) => {
+      outDir = config.build.outDir
+    },
+    closeBundle() {
+      const html = fs.readFileSync(`${outDir}/index.html`)
+      for (const route of routes) {
+        fs.mkdirSync(`${outDir}${route}`, { recursive: true })
+        fs.writeFileSync(`${outDir}${route}/index.html`, html)
+      }
+    },
+  }
+}
+
+export default defineConfig(({ mode }) => {
+  const routes = sitemapRoutes(loadEnv(mode, process.cwd(), '').VITE_COMMUNITY_ENABLED === 'true')
+  return {
   plugins: [
     vue(),
+    spaRouteFiles(routes),
     Sitemap({
       hostname: 'https://whisklinestudio.com',
-      dynamicRoutes: sitemapRoutes(loadEnv(mode, process.cwd(), '').VITE_COMMUNITY_ENABLED === 'true'),
+      dynamicRoutes: routes,
       exclude: ['/404'],
       trailingSlash: false,
       generateRobotsTxt: true,
@@ -52,4 +77,5 @@ export default defineConfig(({ mode }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-}))
+}
+})
