@@ -235,5 +235,26 @@
         "live": "No ar",
         "soon": "Em breve",
         "open": "Abrir"
+    },
+    "seo": {
+        "home": {
+            "title": "Whiskline Studio | Onde o Design encontra o Código",
+            "description": "Estúdio brasileiro de jogos indie, sites e apps. Criamos experiências digitais únicas, de Tales of Bloomrise aos nossos experimentos no Labs."
+        },
+        "labs": {
+            "description": "Protótipos, demos e experimentos criativos da Whiskline Studio. Veja o que estamos testando no laboratório."
+        },
+        "community": {
+            "hub": {
+                "title": "Community",
+                "description": "O hub da comunidade Whiskline: novidades, guias de bolso e materiais dos nossos jogos."
+            },
+            "logs": {
+                "description": "Patch notes e novidades de desenvolvimento dos jogos da Whiskline Studio, em ordem cronológica."
+            },
+            "guide": {
+                "description": "Guia de bolso e checklists de {name}: receitas, itens, personagens e mecânicas."
+            }
+        }
     }
 }

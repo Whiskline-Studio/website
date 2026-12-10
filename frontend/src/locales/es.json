@@ -235,5 +235,26 @@
         "live": "En vivo",
         "soon": "Próximamente",
         "open": "Abrir"
+    },
+    "seo": {
+        "home": {
+            "title": "Whiskline Studio | Donde el Diseño se encuentra con el Código",
+            "description": "Estudio brasileño de juegos indie, sitios web y apps. Creamos experiencias digitales únicas, desde Tales of Bloomrise hasta nuestros experimentos en Labs."
+        },
+        "labs": {
+            "description": "Prototipos, demos y experimentos creativos de Whiskline Studio. Mira lo que estamos probando en el laboratorio."
+        },
+        "community": {
+            "hub": {
+                "title": "Community",
+                "description": "El hub de la comunidad Whiskline: novedades, guías de bolsillo y materiales de nuestros juegos."
+            },
+            "logs": {
+                "description": "Notas de parche y novedades de desarrollo de los juegos de Whiskline Studio, en orden cronológico."
+            },
+            "guide": {
+                "description": "Guía de bolsillo y checklists de {name}: recetas, objetos, personajes y mecánicas."
+            }
+        }
     }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useHead } from '@vueuse/head';
+import { useSeo } from '../composables/useSeo';
 import { useTranslations } from '../composables/useTranslations';
 import { useCommunityManifest } from '../composables/useCommunityManifest';
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
@@ -36,7 +36,7 @@ const projectOptions = computed(() =>
 // destaque no lançamento mais recente, só quando o feed está completo (sem filtros)
 const latestId = computed(() => (hasFilters.value ? '' : (logs.value[0]?.id ?? '')));
 
-useHead({ title: () => `${t('community.logs.title')} | Whiskline Community` });
+useSeo({ title: () => `${t('community.logs.title')} | Community`, description: () => t('seo.community.logs.description') });
 
 // entrada suave só no cabeçalho e na lista (nada animado por item, para o feed longo rolar leve)
 const headerRef = ref<HTMLElement | null>(null);

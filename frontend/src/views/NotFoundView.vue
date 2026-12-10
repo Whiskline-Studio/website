@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ref, computed, onBeforeUnmount } from "vue";
 import { useTranslations } from "../composables/useTranslations";
+import { useSeo } from "../composables/useSeo";
 import MascotCat from '../components/MascotCat.vue';
 import AuroraBackground from '../components/anims/AuroraBackground.vue';
 const { t } = useTranslations();
+useSeo({ title: () => t('notFound.title'), description: () => t('notFound.description'), noindex: true });
 
 // ---- mini-jogo: pegue o laser ----
 const DURATION = 30;

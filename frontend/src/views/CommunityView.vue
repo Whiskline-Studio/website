@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useTranslations } from '../composables/useTranslations';
+import { useSeo } from '../composables/useSeo';
 import { useProjectStore } from '../stores/projectStore';
 import { communityProjects, communitySections } from '../data/community';
 import GlowBackground from '../components/anims/GlowBackground.vue';
@@ -11,6 +12,7 @@ import DevLogCard from '../components/DevLogCard.vue';
 import { useCommunityManifest } from '../composables/useCommunityManifest';
 
 const { t } = useTranslations();
+useSeo({ title: () => t('seo.community.hub.title'), description: () => t('seo.community.hub.description') });
 const projectStore = useProjectStore();
 const { logs, loading, error, reload } = useCommunityManifest();
 const latestLogs = computed(() => logs.value.slice(0, 3));
