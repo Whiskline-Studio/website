@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useHead } from "@vueuse/head";
+import { useSeo } from "../composables/useSeo";
 import { useTranslations } from "../composables/useTranslations";
 import { useCommunityManifest } from "../composables/useCommunityManifest";
 import { useProjectStore } from "../stores/projectStore";
@@ -30,7 +30,7 @@ const items = computed(() =>
   }),
 );
 
-useHead({ title: () => `${t("community.archives.title")} | Whiskline Community` });
+useSeo({ title: () => `${t("community.archives.title")} | Community`, description: () => t("community.archives.subtitle") });
 </script>
 
 <template>

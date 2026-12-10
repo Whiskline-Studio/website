@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useTranslations } from '../composables/useTranslations';
+import { useSeo } from '../composables/useSeo';
 import { experiments } from '../data/experiments';
 import GlowBackground from '../components/anims/GlowBackground.vue';
 import ExperimentCard from '../components/ExperimentCard.vue';
 
 const { t, currentLocale } = useTranslations();
 const experimentList = ref(experiments);
+useSeo({ title: () => t('labsPage.title'), description: () => t('seo.labs.description') });
 </script>
 
 <template>

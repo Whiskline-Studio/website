@@ -235,5 +235,26 @@
         "live": "Live",
         "soon": "Coming soon",
         "open": "Open"
+    },
+    "seo": {
+        "home": {
+            "title": "Whiskline Studio | Where Design meets Code",
+            "description": "Brazilian studio making indie games, websites and apps. We craft unique digital experiences, from Tales of Bloomrise to our Labs experiments."
+        },
+        "labs": {
+            "description": "Prototypes, demos and creative experiments from Whiskline Studio. See what we are testing in the lab."
+        },
+        "community": {
+            "hub": {
+                "title": "Community",
+                "description": "The Whiskline community hub: updates, pocket guides and materials for our games."
+            },
+            "logs": {
+                "description": "Patch notes and development updates for Whiskline Studio games, in chronological order."
+            },
+            "guide": {
+                "description": "Pocket guide and checklists for {name}: recipes, items, characters and mechanics."
+            }
+        }
     }
 }

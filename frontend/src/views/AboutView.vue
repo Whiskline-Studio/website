@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
-import { useHead } from '@vueuse/head';
+import { ref } from 'vue';
+import { useSeo } from '../composables/useSeo';
 import { useTranslations } from "../composables/useTranslations";
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import AuroraBackground from '../components/anims/AuroraBackground.vue';
@@ -19,15 +19,7 @@ const { isVisible: isOriginVisible } = useAnimateOnScroll(originRef);
 const { isVisible: isTeamVisible } = useAnimateOnScroll(teamRef);
 const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
 
-useHead({
-    title: computed(() => `Whiskline Studio | ${t('about.title')} `),
-    meta: [
-        {
-            name: 'description',
-            content: computed(() => t('aboutPage.metaDescription')),
-        },
-    ],
-})
+useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDescription') });
 </script>
 
 <template>

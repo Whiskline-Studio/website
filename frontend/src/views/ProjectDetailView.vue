@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
-import { useHead } from '@vueuse/head';
+import { useSeo } from '../composables/useSeo';
 import { useRoute, useRouter } from 'vue-router';
 import { useTranslations } from "../composables/useTranslations";
 import { useProjectStore } from '../stores/projectStore';
@@ -112,14 +112,9 @@ onUnmounted(() => {
     window.removeEventListener('resize', handleResize);
 });
 
-useHead({
-    title: computed(() => `Whiskline Studio | ${project.value ? project.value.pt.title : 'Projeto'}`),
-    meta: [
-        {
-            name: 'description',
-            content: computed(() => project.value ? project.value.pt.shortDescription : 'Um projeto da Whiskline Studio')
-        },
-    ],
+useSeo({
+    title: () => project.value ? project.value[currentLocale.value ?? 'pt'].title : t('seo.home.title'),
+    description: () => project.value ? project.value[currentLocale.value ?? 'pt'].shortDescription : t('seo.home.description'),
 })
 
 watch(() => route.path, () => {

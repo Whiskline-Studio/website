@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useHead } from "@vueuse/head";
+import { useSeo } from "../composables/useSeo";
 import { useTranslations } from "../composables/useTranslations";
 import { useGuide } from "../composables/useGuide";
 import { useCommunityManifest } from "../composables/useCommunityManifest";
@@ -67,7 +67,7 @@ const updatedAt = computed(() =>
     : "",
 );
 
-useHead({ title: () => `${pageTitle.value} | Whiskline Community` });
+useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("seo.community.guide.description", { name: projectName.value }) });
 </script>
 
 <template>
