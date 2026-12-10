@@ -176,6 +176,18 @@
                 "mechanics": "Mecânicas"
             }
         },
+        "vault": {
+            "title": "Vault",
+            "subtitle": "Wallpapers oficiais no Cofre de Mimos e um terminal para enviar bugs e sugestões.",
+            "backHub": "Voltar ao hub",
+            "tabsLabel": "Áreas do Vault",
+            "tab": {
+                "mimos": "Cofre de Mimos",
+                "terminal": "Terminal"
+            },
+            "mimosSoon": "O Cofre de Mimos está sendo montado. Volte em breve!",
+            "terminalSoon": "O Terminal está sendo montado. Volte em breve!"
+        },
         "statusBar": "WHISKLINE_CORE_OS[+] // COMMUNITY_MODULE • ● ONLINE",
         "title": "Whiskline Community",
         "subtitle": "Bastidores, patch notes e novidades dos nossos projetos, em um só lugar.",
@@ -251,6 +263,9 @@
             },
             "logs": {
                 "description": "Patch notes e novidades de desenvolvimento dos jogos da Whiskline Studio, em ordem cronológica."
+            },
+            "vault": {
+                "description": "Cofre de Mimos com wallpapers oficiais e um terminal para enviar bugs e sugestões dos jogos da Whiskline Studio."
             },
             "guide": {
                 "description": "Guia de bolso e checklists de {name}: receitas, itens, personagens e mecânicas."

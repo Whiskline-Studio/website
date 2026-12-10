@@ -16,7 +16,7 @@ function sitemapRoutes(communityEnabled) {
       .readdirSync('public/data/community/guides')
       .filter((file) => file.endsWith('.json'))
       .map((file) => file.replace(/\.json$/, ''))
-    routes.push('/community', '/community/logs', '/community/archives', ...guideIds.map((id) => `/community/archives/${id}`))
+    routes.push('/community', '/community/logs', '/community/archives', '/community/vault', ...guideIds.map((id) => `/community/archives/${id}`))
   }
   return routes
 }
