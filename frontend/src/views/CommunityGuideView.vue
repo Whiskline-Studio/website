@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { useSeo } from "../composables/useSeo";
 import { useTranslations } from "../composables/useTranslations";
 import { useGuide } from "../composables/useGuide";
+import { useChecklistProgress } from "../composables/useChecklistProgress";
 import { useGuideSearch } from "../composables/useGuideSearch";
 import { useCommunityManifest } from "../composables/useCommunityManifest";
 import { useProjectStore } from "../stores/projectStore";
@@ -35,7 +36,10 @@ const pageTitle = computed(() => {
   return guide.value ? text(guide.value.title) : t("community.archives.guideOf", { name: projectName.value });
 });
 
-const { guides, updatedAt: updatedIso, loading, error, noGuide, reload, text } = useGuide(projectId);
+const { guides, version, updatedAt: updatedIso, loading, error, noGuide, reload, text } = useGuide(projectId);
+
+// progresso dos checklists: salvo no navegador, um por projeto
+const progress = useChecklistProgress(projectId, () => (guides.value.length ? { version: version.value, guides: guides.value } : null));
 
 // guia e aba na URL (?guia=receitas-de-crafting&aba=checklist): o link abre direto no lugar certo
 const guideId = ref(String(route.query.guia ?? ""));
@@ -139,7 +143,7 @@ useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("se
         <GuideTable :search="search" />
       </div>
       <div id="guide-panel-checklist" role="tabpanel" :aria-labelledby="tabId('checklist')" :hidden="activeTab !== 'checklist'">
-        <GuideChecklists v-if="hasChecklists" :checklists="guide.checklists" />
+        <GuideChecklists v-if="hasChecklists" :guide-id="guide.id" :checklists="guide.checklists" :progress="progress" />
       </div>
     </template>
   </CommunityPageShell>

@@ -183,6 +183,13 @@
                 "description": "Descrição"
             },
             "itemsCount": "{n} itens",
+            "progressTotal": "Progresso",
+            "progressCount": "{done} / {total} concluídos",
+            "clearProgress": "Limpar progresso",
+            "clearConfirm": "Apagar o progresso deste guia?",
+            "clearYes": "Apagar",
+            "clearNo": "Cancelar",
+            "storageWarning": "Não foi possível salvar o progresso neste navegador (modo privado ou armazenamento cheio). Ele vale só até você fechar a página.",
             "kind": {
                 "recipes": "Receitas",
                 "items": "Itens",
