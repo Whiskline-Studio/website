@@ -61,6 +61,7 @@ Automações do GitHub (`.github/workflows/`) movem os cards do Project "Website
 - **Qual card move:** o das issues ligadas ao PR (`Closes #N` no corpo); se não houver, o da issue do nome da branch; se nenhum dos dois, nada se move e nenhum card é criado. A automação nunca cria card para o PR.
 - Use `Closes #N` no corpo do PR quando quiser que a issue feche sozinha no merge e apareça em "Development".
 - Título do PR segue o padrão de commits (`feat:`, `fix:`, ...): as labels de tipo e de área saem dele e das pastas alteradas.
+- **Label de área é obrigatória em toda issue**, porque as views do board filtram por ela: `area:frontend` (`frontend/`), `area:backend` (`backend/`) ou `area:ambiente` (CI, `.github/`, `.claude/` e ferramentas). Sem label de área o card não aparece em nenhuma view. Nos PRs a automação aplica a label sozinha pelas pastas alteradas.
 - **Antes de abrir o PR:** `npm run typecheck` e `npm run build` precisam passar (o CI repete isso).
 - **Corpo do PR** em português: o que mudou, como testar e `Closes #N`.
 - **Code review:** qualquer pessoa da equipe pode mergear, mas o ideal é pelo menos uma revisão de outra pessoa antes. Quem abriu o PR não revisa o próprio.

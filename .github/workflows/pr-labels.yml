@@ -27,6 +27,8 @@ jobs:
           FILES=$(gh pr view "$PR_NUMBER" --json files --jq '.files[].path')
           grep -q '^frontend/' <<<"$FILES" && LABELS+=("area:frontend")
           grep -q '^backend/'  <<<"$FILES" && LABELS+=("area:backend")
+          # CI, workflows e skills
+          grep -qE '^(\.github/|\.claude/)' <<<"$FILES" && LABELS+=("area:ambiente")
 
           case "$PR_TITLE" in
             feat:*|feat\ *)       LABELS+=("enhancement") ;;
@@ -36,6 +38,7 @@ jobs:
           esac
 
           # Garante que as labels de tipo existam
+          gh label create "area:ambiente" --color "A78BFA" --description "Ambiente do projeto: CI, workflows, skills e ferramentas" 2>/dev/null || true
           gh label create chore   --color "CFD3D7" --description "Manutenção e configuração" 2>/dev/null || true
           gh label create fixture --color "FBCA04" --description "Dados de exemplo, mocks e seeds" 2>/dev/null || true
 
