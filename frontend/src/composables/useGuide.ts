@@ -166,6 +166,8 @@ export function useGuide(projectId: MaybeRefOrGetter<string>) {
     return {
         /** Guias do projeto (vazio enquanto carrega ou quando não há guia). */
         guides: computed(() => state.value.data?.guides ?? []),
+        /** Versão dos ids do arquivo (o progresso salvo dos checklists usa ela). */
+        version: computed(() => state.value.data?.version ?? 0),
         /** Data ISO da última atualização do arquivo. */
         updatedAt: computed(() => state.value.data?.updatedAt ?? ""),
         status: computed(() => state.value.status),

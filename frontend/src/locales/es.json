@@ -183,6 +183,13 @@
                 "description": "Descripción"
             },
             "itemsCount": "{n} elementos",
+            "progressTotal": "Progreso",
+            "progressCount": "{done} / {total} completados",
+            "clearProgress": "Borrar progreso",
+            "clearConfirm": "¿Borrar el progreso de esta guía?",
+            "clearYes": "Borrar",
+            "clearNo": "Cancelar",
+            "storageWarning": "No se pudo guardar el progreso en este navegador (modo privado o almacenamiento lleno). Solo dura hasta que cierres la página.",
             "kind": {
                 "recipes": "Recetas",
                 "items": "Objetos",

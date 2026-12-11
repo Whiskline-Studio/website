@@ -183,6 +183,13 @@
                 "description": "Description"
             },
             "itemsCount": "{n} items",
+            "progressTotal": "Progress",
+            "progressCount": "{done} / {total} completed",
+            "clearProgress": "Clear progress",
+            "clearConfirm": "Erase this guide's progress?",
+            "clearYes": "Erase",
+            "clearNo": "Cancel",
+            "storageWarning": "Couldn't save progress in this browser (private mode or storage full). It only lasts until you close the page.",
             "kind": {
                 "recipes": "Recipes",
                 "items": "Items",
