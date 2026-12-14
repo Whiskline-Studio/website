@@ -12,9 +12,13 @@ const props = defineProps<{
   mode: LogViewMode;
   /** Id do log com destaque de "mais recente" (vazio = nenhum). */
   latestId: string;
+  /** Log aberto por link direto (#id): recebe destaque temporário. */
+  focusedId?: string;
 }>();
 
-const { currentLocale } = useTranslations();
+const emit = defineEmits<{ share: [id: string] }>();
+
+const { t, currentLocale } = useTranslations();
 const projectStore = useProjectStore();
 
 // datas no idioma ativo (UTC: a data é ISO sem horário e não pode "voltar um dia")
@@ -46,14 +50,19 @@ const accentOf = (log: DevLog) => projectStore.getProjectById(log.projectId)?.ac
   <section v-for="group in groups" :key="group.key" class="month">
     <h2 class="month-title">{{ group.label }}</h2>
     <ul class="timeline">
-      <li v-for="log in group.items" :key="log.id" class="entry" :style="{ '--accent': accentOf(log) }">
+      <li v-for="log in group.items" :id="log.id" :key="log.id" class="entry" :class="{ focused: log.id === focusedId }" :style="{ '--accent': accentOf(log) }">
         <time :datetime="log.date" class="rail">
           <span class="rail-day">{{ day(log) }}</span>
           <span class="rail-week">{{ weekday(log) }}</span>
           <span class="rail-full">{{ fullDate(log) }}</span>
         </time>
         <span class="node" aria-hidden="true"></span>
-        <DevLogCard :log="log" :mode="mode" hide-date :latest="log.id === latestId" />
+        <div class="card-wrap">
+          <DevLogCard :log="log" :mode="mode" hide-date :latest="log.id === latestId" />
+          <button type="button" class="share" :aria-label="`${t('community.logs.copyLinkLabel')}: ${log.id}`" @click="emit('share', log.id)">
+            <span aria-hidden="true">🔗</span> {{ t("community.logs.copyLink") }}
+          </button>
+        </div>
       </li>
     </ul>
   </section>
@@ -90,6 +99,46 @@ const accentOf = (log: DevLog) => projectStore.getProjectById(log.projectId)?.ac
     padding: 0.9rem 1rem;
     content-visibility: auto;
     contain-intrinsic-size: auto 260px;
+}
+
+/* link direto: o card aberto pela âncora pisca o contorno (sem animação em movimento reduzido) */
+.card-wrap {
+    position: relative;
+}
+.entry.focused .card-wrap {
+    border-radius: 1rem;
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    animation: focus-pulse 1.4s ease-in-out 2;
+}
+@keyframes focus-pulse {
+    50% {
+        outline-color: transparent;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .entry.focused .card-wrap {
+        animation: none;
+    }
+}
+.share {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 0.2s, border-color 0.2s;
+}
+.share:hover,
+.share:focus-visible {
+    color: var(--wl-mint);
+    border-color: var(--wl-mint);
+    outline: none;
 }
 
 /* celular: a data vira uma linha acima do card */

@@ -331,6 +331,10 @@
         },
         "logs": {
             "title": "Notas de versión",
+            "copyLink": "Copiar enlace",
+            "copyLinkLabel": "Copiar enlace del parche",
+            "linkCopied": "¡Enlace copiado!",
+            "copyFailed": "No se pudo copiar. Copia el enlace manualmente:",
             "subtitle": "Todo lo que cambió en nuestros proyectos, de lo más reciente a lo más antiguo.",
             "back": "Volver al hub",
             "error": "No se pudieron cargar las notas de versión.",

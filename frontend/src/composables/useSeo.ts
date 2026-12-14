@@ -12,6 +12,8 @@ interface SeoOptions {
   description: MaybeRefOrGetter<string>;
   /** Usa o título exatamente como veio (ex.: home). */
   raw?: boolean;
+  /** Imagem da prévia social (URL absoluta ou caminho do site). Padrão: og-banner. */
+  image?: MaybeRefOrGetter<string | undefined>;
   /** Páginas que não devem aparecer no Google (404 etc.). */
   noindex?: boolean;
 }
@@ -31,6 +33,11 @@ export function useSeo(options: SeoOptions) {
   const description = computed(() => toValue(options.description));
   // sem query nem hash: ?guia=...&aba=... não vira página duplicada
   const url = computed(() => (route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path.replace(/\/$/, "")}`));
+  const image = computed(() => {
+    const value = toValue(options.image);
+    if (!value) return OG_IMAGE;
+    return /^https?:\/\//.test(value) ? value : `${SITE_URL}${value}`;
+  });
   const locale = computed(() => OG_LOCALES[currentLocale.value ?? "pt"]);
 
   useHead({
@@ -44,10 +51,10 @@ export function useSeo(options: SeoOptions) {
       { property: "og:url", content: url },
       { property: "og:locale", content: locale },
       { property: "og:site_name", content: SITE_NAME },
-      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image", content: image },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image", content: image },
     ],
   });
 }

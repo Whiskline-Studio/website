@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useTranslations } from "../composables/useTranslations";
 import { useProjectStore } from '../stores/projectStore';
 import { projects } from '../data/projects';
+import { ogImagePath } from '../data/seo';
 
 import playstoreIcon from "@/assets/playstore.png";
 import steamIcon from "@/assets/steam.svg";
@@ -115,6 +116,7 @@ onUnmounted(() => {
 useSeo({
     title: () => project.value ? project.value[currentLocale.value ?? 'pt'].title : t('seo.home.title'),
     description: () => project.value ? project.value[currentLocale.value ?? 'pt'].shortDescription : t('seo.home.description'),
+    image: () => (project.value ? ogImagePath('projeto', project.value.id) : undefined),
 })
 
 watch(() => route.path, () => {

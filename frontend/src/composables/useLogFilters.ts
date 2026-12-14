@@ -50,7 +50,7 @@ export function useLogFilters(
         apply("projeto", project.value);
         apply("status", status.value);
         apply("q", query.value.trim());
-        if (JSON.stringify(next) !== JSON.stringify(route.query)) void router.replace({ query: next });
+        if (JSON.stringify(next) !== JSON.stringify(route.query)) void router.replace({ query: next, hash: route.hash });
     });
 
     // URL -> estado (botão voltar/avançar ou link colado na mesma página)
