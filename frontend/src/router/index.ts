@@ -6,6 +6,7 @@ const routes: Array<RouteRecordRaw> = [
     { path: '/', name: 'home', component: () => import('../views/HomeView.vue') },
     { path: '/sobre', name: 'about', component: () => import('../views/AboutView.vue') },
     { path: '/projeto/:id', name: 'projectDetail', component: () => import('../views/ProjectDetailView.vue'), props: true },
+    { path: '/brand', name: 'brand', component: () => import('../views/BrandView.vue') },
     { path: '/labs', name: 'labs', component: () => import('../views/LabsView.vue') },
     // Community só existe quando a feature flag estiver ligada (ver data/config.ts)
     ...(communityEnabled

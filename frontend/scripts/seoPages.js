@@ -3,7 +3,8 @@
 // rota de projeto e de guia ganha o próprio index.html, com as meta tags já trocadas.
 // O Vue Router assume normalmente depois de carregar (continua sendo o mesmo SPA).
 import { projects } from '../src/data/projects.ts'
-import { SITE_NAME, SITE_URL, ogImagePath } from '../src/data/seo.ts'
+import { SITE_NAME, SITE_URL, OG_IMAGE, ogImagePath } from '../src/data/seo.ts'
+import pt from '../src/locales/pt.json' with { type: 'json' }
 
 const escapeAttr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -33,7 +34,15 @@ export function applyPageMeta(html, { title, description, url, image, imageAlt }
 
 // rota -> meta da página (idioma padrão do site: pt). Rotas sem entrada usam a home.
 export function pageMetaByRoute(guideProjectIds) {
-  const meta = {}
+  const meta = {
+    '/brand': {
+      title: `${pt.brand.seoTitle} | ${SITE_NAME}`,
+      description: pt.brand.seoDescription,
+      url: `${SITE_URL}/brand`,
+      image: OG_IMAGE,
+      imageAlt: SITE_NAME,
+    },
+  }
   for (const project of projects) {
     const banner = absoluteUrl(project.bannerImage)
     const accent = project.accentColor.slice(0, 7)

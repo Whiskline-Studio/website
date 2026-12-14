@@ -33,7 +33,7 @@ watch(isOpen, (val) => {
       
       <transition name="nav-content-swap" mode="out-in">
         <NavbarProject v-if="currentProject" :key="currentProject.id" />
-        <NavbarAbout v-else-if="route.name === 'about'" key="about-nav" />
+        <NavbarAbout v-else-if="route.name === 'about' || route.name === 'brand'" key="about-nav" :title="route.name === 'brand' ? 'Brand' : 'About'" />
         <NavBarLabs v-else-if="route.name === 'labs'" key="labs-nav" />
         <NavbarCommunity v-else-if="isCommunity" key="community-nav" />
         <NavbarHome v-else key="home-nav" :compact="shrunk" />

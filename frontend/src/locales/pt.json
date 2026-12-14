@@ -387,5 +387,108 @@
                 "description": "Guia de bolso e checklists de {name}: receitas, itens, personagens e mecânicas."
             }
         }
+    },
+    "brand": {
+        "formatMenu": "Escolher o formato do arquivo",
+        "original": "original",
+        "jpgNote": "fundo da prévia",
+        "converting": "Convertendo…",
+        "convertFailed": "Não deu para converter. Baixe o formato original.",
+        "seoTitle": "Brand kit",
+        "seoDescription": "Logos, ícones, paleta de cores e regras de uso da marca Whiskline Studio, com downloads para imprensa e parceiros.",
+        "eyebrow": "Brand kit",
+        "title": "Nossa marca, do jeito certo.",
+        "subtitle": "Logos, cores e regras de uso da Whiskline Studio. Tudo o que imprensa, parceiros e clientes precisam para usar a marca com cuidado.",
+        "ctaLogos": "Ver logos",
+        "ctaContact": "Falar com a gente",
+        "assetsTitle": "Logos e ícones",
+        "assetsSubtitle": "Cada versão tem um uso. Prefira SVG quando existir; o WebP serve para telas e documentos.",
+        "download": "Baixar",
+        "assets": {
+            "logoHorizontalWhite": {
+                "name": "Logo horizontal branco",
+                "use": "Todo branco, para fundos na cor Menta, imagens escuras e aplicações de uma cor só."
+            },
+            "letteringWhite": {
+                "name": "Lettering branco",
+                "use": "Só o nome manuscrito em branco, sobre Menta ou fotos escuras."
+            },
+            "logoHorizontal": {
+                "name": "Logo horizontal",
+                "use": "Uso principal: cabeçalhos, apresentações e assinaturas."
+            },
+            "logoStacked": {
+                "name": "Logo empilhado",
+                "use": "Para formatos quadrados ou verticais."
+            },
+            "lettering": {
+                "name": "Lettering",
+                "use": "Só o nome manuscrito, quando o ícone já aparece por perto."
+            },
+            "icon": {
+                "name": "Ícone",
+                "use": "Avatar, favicon e ícone de aplicativo."
+            },
+            "iconNoGlow": {
+                "name": "Ícone sem brilho",
+                "use": "Para impressão e aplicações em que o brilho não funciona."
+            },
+            "iconWhite": {
+                "name": "Ícone branco",
+                "use": "Para fundos na cor Menta ou imagens escuras."
+            },
+            "mark": {
+                "name": "Marca",
+                "use": "Versão simplificada do rosto, para tamanhos bem pequenos."
+            },
+            "labsHorizontal": {
+                "name": "Labs horizontal",
+                "use": "Identidade da área de experimentos."
+            },
+            "labs": {
+                "name": "Labs empilhado",
+                "use": "Identidade do Labs em formato vertical."
+            },
+            "wScript": {
+                "name": "Monograma W",
+                "use": "O W manuscrito da plaquinha da coleira, para selos e detalhes pequenos."
+            }
+        },
+        "paletteTitle": "Paleta Carbono e Neo-Mint",
+        "paletteSubtitle": "Tons escuros com acento Menta, pensados para contraste e leitura em baixa luminosidade. Clique numa cor para copiar o código.",
+        "copyHex": "Copiar {hex}",
+        "copied": "Copiado!",
+        "copyFailed": "Não deu para copiar",
+        "paletteDownload": "Baixar a paleta",
+        "roles": {
+            "mint": "Cor principal da marca",
+            "mintLight": "Destaques e gradientes",
+            "mintDark": "Sombras e gradientes",
+            "deep": "Detalhes escuros e a piscadinha",
+            "ink": "Fundo principal escuro",
+            "ink2": "Cards e superfícies escuras",
+            "cream": "Textos sobre fundo escuro"
+        },
+        "typeTitle": "Tipografia",
+        "typeBody": "Montserrat para títulos e textos. O lettering manuscrito “Whiskline” aparece apenas nos logos e não deve ser usado como fonte.",
+        "rulesTitle": "Regras de uso",
+        "rulesSubtitle": "Poucas regras, para a marca aparecer sempre reconhecível.",
+        "doTitle": "Faça",
+        "dontTitle": "Não faça",
+        "do": {
+            "clearSpace": "Deixe ao redor do logo um espaço livre equivalente à altura da letra W.",
+            "minSize": "Respeite o tamanho mínimo: 120 px de largura no logo horizontal e 24 px no ícone.",
+            "backgrounds": "Use a versão colorida sobre Ink e as versões brancas sobre Menta ou imagens escuras.",
+            "files": "Use sempre os arquivos originais desta página, sem refazer o logo."
+        },
+        "dont": {
+            "stretch": "Não estique nem distorça",
+            "recolor": "Não troque as cores",
+            "effects": "Não gire nem aplique sombras e brilhos",
+            "contrast": "Não use sobre fundo de baixo contraste"
+        },
+        "contactTitle": "Imprensa e parcerias",
+        "contactBody": "Precisa de outro formato, de mais resolução ou tem dúvida sobre o uso da marca? Fale com a gente.",
+        "contactCta": "Entrar em contato"
     }
 }
