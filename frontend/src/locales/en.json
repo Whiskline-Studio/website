@@ -331,6 +331,10 @@
         },
         "logs": {
             "title": "Patch notes",
+            "copyLink": "Copy link",
+            "copyLinkLabel": "Copy patch note link",
+            "linkCopied": "Link copied!",
+            "copyFailed": "Couldn't copy. Copy the link manually:",
             "subtitle": "Everything that changed in our projects, from newest to oldest.",
             "back": "Back to hub",
             "error": "Couldn't load the patch notes.",

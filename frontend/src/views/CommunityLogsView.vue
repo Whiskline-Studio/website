@@ -5,6 +5,7 @@ import { useTranslations } from '../composables/useTranslations';
 import { useCommunityManifest } from '../composables/useCommunityManifest';
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import { useLogFilters } from '../composables/useLogFilters';
+import { useLogFocus, useLogShare } from '../composables/useLogShare';
 import { useProjectStore } from '../stores/projectStore';
 import GlowBackground from '../components/anims/GlowBackground.vue';
 import CommunityLogTimeline from '../components/CommunityLogTimeline.vue';
@@ -32,6 +33,9 @@ const projectOptions = computed(() =>
         };
     }),
 );
+
+const { focusedId } = useLogFocus(logs, filtered, clear);
+const { notice, copyLink } = useLogShare();
 
 // destaque no lançamento mais recente, só quando o feed está completo (sem filtros)
 const latestId = computed(() => (hasFilters.value ? '' : (logs.value[0]?.id ?? '')));
@@ -115,10 +119,17 @@ const { isVisible: listVisible } = useAnimateOnScroll(listRef);
                         </button>
                     </div>
 
-                    <CommunityLogTimeline v-else :logs="filtered" :mode="mode" :latest-id="latestId" />
+                    <CommunityLogTimeline v-else :logs="filtered" :mode="mode" :latest-id="latestId" :focused-id="focusedId" @share="copyLink" />
                 </template>
                 </div>
             </div>
+        </div>
+        <!-- aviso do botão "Copiar link" (leitores de tela anunciam via aria-live) -->
+        <div class="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4" role="status" aria-live="polite">
+            <p v-if="notice" class="pointer-events-auto rounded-full border border-white/15 bg-[var(--wl-ink)] px-5 py-2 text-sm text-white shadow-lg">
+                <template v-if="notice.kind === 'copied'">✓ {{ t('community.logs.linkCopied') }}</template>
+                <template v-else>{{ t('community.logs.copyFailed') }} <span class="select-all font-mono text-xs">{{ notice.url }}</span></template>
+            </p>
         </div>
     </div>
 </template>

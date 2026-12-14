@@ -40,7 +40,7 @@ export default tseslint.config(
   },
 
   // arquivos de configuracao rodam no Node
-  { files: ['*.config.{js,ts}'], languageOptions: { globals: { ...globals.node } } },
+  { files: ['*.config.{js,ts}', 'scripts/**/*.js'], languageOptions: { globals: { ...globals.node } } },
 
   // shim padrao do Vue para importar .vue no TypeScript
   { files: ['src/env.d.ts'], rules: { '@typescript-eslint/no-empty-object-type': 'off', '@typescript-eslint/no-explicit-any': 'off' } },

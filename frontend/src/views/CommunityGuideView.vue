@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useSeo } from "../composables/useSeo";
+import { ogImagePath } from "../data/seo";
 import { useTranslations } from "../composables/useTranslations";
 import { useGuide } from "../composables/useGuide";
 import { useChecklistProgress } from "../composables/useChecklistProgress";
@@ -76,7 +77,7 @@ const updatedAt = computed(() =>
     : "",
 );
 
-useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("seo.community.guide.description", { name: projectName.value }) });
+useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("seo.community.guide.description", { name: projectName.value }), image: () => (project.value ? ogImagePath('guia', project.value.id) : undefined) });
 </script>
 
 <template>

@@ -4,6 +4,16 @@ import vue from '@vitejs/plugin-vue'
 import { fileURLToPath } from 'url'
 import fs from 'fs'
 import Sitemap from 'vite-plugin-sitemap'
+import { applyPageMeta, pageMetaByRoute } from './scripts/seoPages.js'
+import { generateOgImages } from './scripts/ogImages.js'
+
+// ids dos projetos que têm guia (public/data/community/guides/<id>.json)
+function guideProjectIds() {
+  return fs
+    .readdirSync('public/data/community/guides')
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => file.replace(/\.json$/, ''))
+}
 
 // Rotas do sitemap saem dos dados reais, para não ficarem desatualizadas à mão:
 // ids dos projetos (src/data/projects.ts) e dos guias (public/data/community/guides/*.json).
@@ -25,7 +35,8 @@ function sitemapRoutes(communityEnabled) {
 // só redireciona via JS) e o Google não indexa páginas com 404. Gera dist/<rota>/index.html
 // (cópia da home) para cada rota do sitemap: o servidor responde 200 e o Vue Router assume.
 // O 404.html continua valendo para as rotas inexistentes.
-function spaRouteFiles(routes) {
+// Rotas de projeto e de guia recebem também a prévia social própria (scripts/seoPages.js).
+function spaRouteFiles(routes, metaByRoute = {}) {
   let outDir = 'dist'
   return {
     name: 'spa-route-files',
@@ -33,12 +44,16 @@ function spaRouteFiles(routes) {
     configResolved: (config) => {
       outDir = config.build.outDir
     },
-    closeBundle() {
-      const html = fs.readFileSync(`${outDir}/index.html`)
+    async closeBundle() {
+      const html = fs.readFileSync(`${outDir}/index.html`, 'utf-8')
       for (const route of routes) {
         fs.mkdirSync(`${outDir}${route}`, { recursive: true })
-        fs.writeFileSync(`${outDir}${route}/index.html`, html)
+        const meta = metaByRoute[route]
+        fs.writeFileSync(`${outDir}${route}/index.html`, meta ? applyPageMeta(html, meta) : html)
       }
+      // imagens de prévia social (só das rotas que entraram no build)
+      const cards = routes.map((route) => metaByRoute[route]?.card).filter(Boolean)
+      await generateOgImages(outDir, cards)
     },
   }
 }
@@ -48,7 +63,7 @@ export default defineConfig(({ mode }) => {
   return {
   plugins: [
     vue(),
-    spaRouteFiles(routes),
+    spaRouteFiles(routes, pageMetaByRoute(guideProjectIds())),
     Sitemap({
       hostname: 'https://whisklinestudio.com',
       dynamicRoutes: routes,
