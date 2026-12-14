@@ -10,6 +10,8 @@ const W = 1200
 const H = 630
 const BANNER_W = 520
 const LOGO = path.resolve('../brand-kit/01-press-kit/logos/logo-horizontal.png')
+const MASCOT = path.resolve('src/assets/brand/icon-no-glow.webp')
+const MASCOT_SIZE = 430
 const CACHE_DIR = path.resolve('node_modules/.cache/og-banners')
 const FONT = "'Segoe UI', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif"
 
@@ -57,9 +59,9 @@ async function loadBanner(source) {
   }
 }
 
-function textLayer({ label, title, description, accent }) {
+function textLayer({ label, title, description, accent, mascot }) {
   const titleLines = wrapText(title, 15, 2)
-  const descLines = wrapText(description, 36, 3)
+  const descLines = wrapText(description, 36, mascot ? 4 : 3)
   const titleSize = titleLines.length > 1 || title.length > 12 ? 64 : 80
   const titleY = 250
   const descY = titleY + (titleLines.length - 1) * (titleSize + 4) + 70
@@ -103,7 +105,12 @@ const fadeLayer = `
 
 async function renderOgImage(card) {
   const layers = []
-  const banner = await loadBanner(card.banner)
+  if (card.mascot) {
+    // páginas fixas: o mascote da marca no lugar do banner de projeto
+    const mascot = await sharp(MASCOT).resize(MASCOT_SIZE, MASCOT_SIZE, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer()
+    layers.push({ input: mascot, left: W - BANNER_W + (BANNER_W - MASCOT_SIZE) / 2, top: (H - MASCOT_SIZE) / 2 })
+  }
+  const banner = card.mascot ? null : await loadBanner(card.banner)
   if (banner) {
     const image = await sharp(banner).resize(BANNER_W, H, { fit: 'cover', position: 'centre' }).toBuffer()
     layers.push({ input: image, left: W - BANNER_W, top: 0 }, { input: Buffer.from(fadeLayer), left: W - BANNER_W, top: 0 })
