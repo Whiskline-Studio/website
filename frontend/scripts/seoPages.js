@@ -3,7 +3,7 @@
 // rota de projeto e de guia ganha o próprio index.html, com as meta tags já trocadas.
 // O Vue Router assume normalmente depois de carregar (continua sendo o mesmo SPA).
 import { projects } from '../src/data/projects.ts'
-import { SITE_NAME, SITE_URL, OG_IMAGE, ogImagePath } from '../src/data/seo.ts'
+import { SITE_NAME, SITE_URL, OG_PAGES, ogImagePath } from '../src/data/seo.ts'
 import pt from '../src/locales/pt.json' with { type: 'json' }
 
 const escapeAttr = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -32,17 +32,39 @@ export function applyPageMeta(html, { title, description, url, image, imageAlt }
   return out
 }
 
+// cabe em 4 linhas da arte; acima disso usa só a primeira frase
+const CARD_DESCRIPTION_MAX = 140
+const firstSentence = (text) => text.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? text
+
+// Páginas fixas (sobre, brand, community...): textos do pt.json, os mesmos que as views passam ao useSeo.
+function staticPageMeta() {
+  const c = pt.community
+  const pages = {
+    '/sobre': { title: pt.about.title, description: pt.aboutPage.metaDescription, label: 'SOBRE', cardTitle: pt.about.title },
+    '/brand': { title: pt.brand.seoTitle, description: pt.brand.seoDescription, label: 'MARCA', cardTitle: pt.brand.seoTitle },
+    '/community': { title: pt.seo.community.hub.title, description: pt.seo.community.hub.description, label: 'COMMUNITY', cardTitle: c.title },
+    '/community/logs': { title: `${c.logs.title} | Community`, description: pt.seo.community.logs.description, label: 'COMMUNITY', cardTitle: c.logs.title },
+    '/community/archives': { title: `${c.archives.title} | Community`, description: c.archives.subtitle, label: 'COMMUNITY', cardTitle: c.archives.title },
+    '/community/vault': { title: `${c.vault.title} | Community`, description: pt.seo.community.vault.description, label: 'COMMUNITY', cardTitle: c.vault.title },
+  }
+  const meta = {}
+  for (const [route, page] of Object.entries(pages)) {
+    const file = ogImagePath('pagina', OG_PAGES[route])
+    meta[route] = {
+      title: `${page.title} | ${SITE_NAME}`, // igual ao useSeo: o nome do estúdio sempre é anexado
+      description: page.description,
+      url: `${SITE_URL}${route}`,
+      image: `${SITE_URL}${file}`,
+      imageAlt: page.cardTitle,
+      card: { file, label: page.label, title: page.cardTitle, description: page.description.length <= CARD_DESCRIPTION_MAX ? page.description : firstSentence(page.description), accent: '#43CB9C', mascot: true },
+    }
+  }
+  return meta
+}
+
 // rota -> meta da página (idioma padrão do site: pt). Rotas sem entrada usam a home.
 export function pageMetaByRoute(guideProjectIds) {
-  const meta = {
-    '/brand': {
-      title: `${pt.brand.seoTitle} | ${SITE_NAME}`,
-      description: pt.brand.seoDescription,
-      url: `${SITE_URL}/brand`,
-      image: OG_IMAGE,
-      imageAlt: SITE_NAME,
-    },
-  }
+  const meta = staticPageMeta()
   for (const project of projects) {
     const banner = absoluteUrl(project.bannerImage)
     const accent = project.accentColor.slice(0, 7)

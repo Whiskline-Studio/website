@@ -2,7 +2,7 @@ import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { useRoute } from "vue-router";
 import { useHead } from "@vueuse/head";
 import { useTranslations } from "./useTranslations";
-import { SITE_NAME, SITE_URL, OG_IMAGE } from "../data/seo";
+import { SITE_NAME, SITE_URL, OG_IMAGE, OG_PAGES, ogImagePath } from "../data/seo";
 
 const OG_LOCALES = { pt: "pt_BR", en: "en_US", es: "es_ES" } as const;
 
@@ -34,7 +34,8 @@ export function useSeo(options: SeoOptions) {
   // sem query nem hash: ?guia=...&aba=... não vira página duplicada
   const url = computed(() => (route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path.replace(/\/$/, "")}`));
   const image = computed(() => {
-    const value = toValue(options.image);
+    const pageId = OG_PAGES[route.path.replace(/\/$/, "")];
+    const value = toValue(options.image) ?? (pageId ? ogImagePath("pagina", pageId) : undefined);
     if (!value) return OG_IMAGE;
     return /^https?:\/\//.test(value) ? value : `${SITE_URL}${value}`;
   });
