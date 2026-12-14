@@ -20,6 +20,10 @@ A pasta `exemplos/` traz cada arte já exportada com o texto de exemplo.
 
 ## Exportar em PNG
 
+**Jeito mais simples:** cada arte tem um botão **Baixar PNG** ao lado do título (e há **Baixar todas** na barra do topo). O arquivo sai em tamanho real, com o texto que você editou. Use Chrome ou Edge e deixe a fonte Montserrat instalada, senão o texto sai em fonte reserva.
+
+Outras opções:
+
 **Pelo DevTools (qualquer arte, tamanho real):**
 1. Abra `templates.html?solo#a-sq` (troque o final por `a-pt`, `a-st`, `a-li` ou `a-yt`). A arte aparece em tamanho real, sem a barra.
 2. F12 → clique com o botão direito no elemento `<div class="art">` → *Capture node screenshot*.
