@@ -2,12 +2,13 @@
 import { useTranslations } from "../composables/useTranslations";
 import { useStudioAuth } from "../composables/useStudioAuth";
 import StudioChangePin from "./StudioChangePin.vue";
+import StudioPatchNotes from "./StudioPatchNotes.vue";
 
 const { t } = useTranslations();
 const { logout } = useStudioAuth();
 
-// ferramentas do Studio entram nos cards seguintes (#21 gerador de patch notes, #22 validações, #23 exportar JSON)
-const TOOLS = ["patch", "limits", "export"] as const;
+// ferramentas do Studio que entram nos cards seguintes (#22 validações, #23 exportar JSON)
+const TOOLS = ["limits", "export"] as const;
 </script>
 
 <template>
@@ -25,7 +26,9 @@ const TOOLS = ["patch", "limits", "export"] as const;
       </button>
     </div>
 
-    <ul class="grid gap-6 sm:grid-cols-3">
+    <StudioPatchNotes />
+
+    <ul class="grid gap-6 sm:grid-cols-2">
       <li v-for="tool in TOOLS" :key="tool" class="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-6">
         <span class="mb-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">{{ t("community.soon") }}</span>
         <h3 class="font-black uppercase italic tracking-tight">{{ t(`community.studio.tools.${tool}`) }}</h3>
