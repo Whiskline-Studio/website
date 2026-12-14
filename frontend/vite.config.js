@@ -20,7 +20,7 @@ function guideProjectIds() {
 function sitemapRoutes(communityEnabled) {
   const projects = fs.readFileSync('src/data/projects.ts', 'utf-8')
   const projectIds = [...projects.matchAll(/^ {4}id: "([^"]+)"/gm)].map((m) => m[1])
-  const routes = ['/sobre', '/labs', ...projectIds.map((id) => `/projeto/${id}`)]
+  const routes = ['/sobre', '/labs', '/brand', ...projectIds.map((id) => `/projeto/${id}`)]
   if (communityEnabled) {
     const guideIds = fs
       .readdirSync('public/data/community/guides')

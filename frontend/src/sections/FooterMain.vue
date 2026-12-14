@@ -144,6 +144,8 @@ onUnmounted(() => {
           <a href="https://github.com/joseminelli" target="_blank"
             class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">José Minelli</a>
           <span class="opacity-40">|</span>
+          <router-link to="/brand" class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">Brand</router-link>
+          <span class="opacity-40">|</span>
           <a href="https://www.linkedin.com/in/joseminelli" target="_blank"
             class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">LinkedIn</a>
         </div>

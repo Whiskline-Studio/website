@@ -1,32 +1,13 @@
 import { nextTick, onBeforeUnmount, ref, watch, type Ref } from "vue";
 import { useRoute } from "vue-router";
 import type { DevLog } from "../data/community";
+import { copyText } from "./useClipboard";
 
 const FLASH_MS = 2800;
 const NOTICE_MS = 2600;
-// a Clipboard API pode ficar pendente (permissão não respondida): depois disso vale o fallback
-const CLIPBOARD_TIMEOUT_MS = 1200;
 
 /** Link direto de um log: /community/logs#<id> (sem query, filtros nem dados pessoais). */
 const logLink = (id: string) => `${window.location.origin}/community/logs#${encodeURIComponent(id)}`;
-
-// Fallback sem a Clipboard API (HTTP, navegador antigo ou permissão negada)
-function legacyCopy(text: string): boolean {
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.setAttribute("readonly", "");
-  area.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-  document.body.appendChild(area);
-  area.select();
-  let ok = false;
-  try {
-    ok = document.execCommand("copy");
-  } catch {
-    ok = false;
-  }
-  area.remove();
-  return ok;
-}
 
 /** Copia o link do log e expõe o resultado para o aviso na tela ("copiado" ou "copie manualmente"). */
 export function useLogShare() {
@@ -35,16 +16,7 @@ export function useLogShare() {
 
   async function copyLink(id: string) {
     const url = logLink(id);
-    let ok = false;
-    try {
-      await Promise.race([
-        navigator.clipboard.writeText(url),
-        new Promise((_, reject) => setTimeout(() => reject(new Error("clipboard timeout")), CLIPBOARD_TIMEOUT_MS)),
-      ]);
-      ok = true;
-    } catch {
-      ok = legacyCopy(url);
-    }
+    const ok = await copyText(url);
     notice.value = { kind: ok ? "copied" : "failed", url };
     clearTimeout(timer);
     timer = setTimeout(() => (notice.value = null), ok ? NOTICE_MS : NOTICE_MS * 3);

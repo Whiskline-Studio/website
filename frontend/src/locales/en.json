@@ -387,5 +387,108 @@
                 "description": "Pocket guide and checklists for {name}: recipes, items, characters and mechanics."
             }
         }
+    },
+    "brand": {
+        "formatMenu": "Choose the file format",
+        "original": "original",
+        "jpgNote": "preview background",
+        "converting": "Converting…",
+        "convertFailed": "Couldn't convert. Download the original format.",
+        "seoTitle": "Brand kit",
+        "seoDescription": "Logos, icons, color palette and usage rules for the Whiskline Studio brand, with downloads for press and partners.",
+        "eyebrow": "Brand kit",
+        "title": "Our brand, done right.",
+        "subtitle": "Whiskline Studio logos, colors and usage rules. Everything press, partners and clients need to use the brand with care.",
+        "ctaLogos": "See logos",
+        "ctaContact": "Talk to us",
+        "assetsTitle": "Logos and icons",
+        "assetsSubtitle": "Each version has its use. Prefer SVG when available; WebP is for screens and documents.",
+        "download": "Download",
+        "assets": {
+            "logoHorizontalWhite": {
+                "name": "White horizontal logo",
+                "use": "All white, for Mint backgrounds, dark images and one-color uses."
+            },
+            "letteringWhite": {
+                "name": "White lettering",
+                "use": "Just the handwritten name in white, over Mint or dark photos."
+            },
+            "logoHorizontal": {
+                "name": "Horizontal logo",
+                "use": "Main use: headers, presentations and signatures."
+            },
+            "logoStacked": {
+                "name": "Stacked logo",
+                "use": "For square or vertical formats."
+            },
+            "lettering": {
+                "name": "Lettering",
+                "use": "Just the handwritten name, when the icon already appears nearby."
+            },
+            "icon": {
+                "name": "Icon",
+                "use": "Avatar, favicon and app icon."
+            },
+            "iconNoGlow": {
+                "name": "Icon without glow",
+                "use": "For print and uses where the glow doesn't work."
+            },
+            "iconWhite": {
+                "name": "White icon",
+                "use": "For Mint backgrounds or dark images."
+            },
+            "mark": {
+                "name": "Mark",
+                "use": "Simplified face, for very small sizes."
+            },
+            "labsHorizontal": {
+                "name": "Labs horizontal",
+                "use": "Identity of the experiments area."
+            },
+            "labs": {
+                "name": "Labs stacked",
+                "use": "Labs identity in vertical format."
+            },
+            "wScript": {
+                "name": "W monogram",
+                "use": "The handwritten W from the collar tag, for stamps and small details."
+            }
+        },
+        "paletteTitle": "Carbon and Neo-Mint palette",
+        "paletteSubtitle": "Dark tones with a Mint accent, built for contrast and readability in low light. Click a color to copy its code.",
+        "copyHex": "Copy {hex}",
+        "copied": "Copied!",
+        "copyFailed": "Couldn't copy",
+        "paletteDownload": "Download the palette",
+        "roles": {
+            "mint": "Main brand color",
+            "mintLight": "Highlights and gradients",
+            "mintDark": "Shadows and gradients",
+            "deep": "Dark details and the wink",
+            "ink": "Main dark background",
+            "ink2": "Cards and dark surfaces",
+            "cream": "Text on dark backgrounds"
+        },
+        "typeTitle": "Typography",
+        "typeBody": "Montserrat for titles and text. The handwritten “Whiskline” lettering appears only in the logos and must not be used as a font.",
+        "rulesTitle": "Usage rules",
+        "rulesSubtitle": "A few rules to keep the brand always recognizable.",
+        "doTitle": "Do",
+        "dontTitle": "Don't",
+        "do": {
+            "clearSpace": "Leave clear space around the logo equal to the height of the W.",
+            "minSize": "Respect the minimum size: 120 px wide for the horizontal logo and 24 px for the icon.",
+            "backgrounds": "Use the colored version on Ink and the white versions on Mint or dark images.",
+            "files": "Always use the original files from this page; never redraw the logo."
+        },
+        "dont": {
+            "stretch": "Don't stretch or distort",
+            "recolor": "Don't change the colors",
+            "effects": "Don't rotate or add shadows and glows",
+            "contrast": "Don't use on low-contrast backgrounds"
+        },
+        "contactTitle": "Press and partnerships",
+        "contactBody": "Need another format, higher resolution, or have a question about using the brand? Get in touch.",
+        "contactCta": "Get in touch"
     }
 }

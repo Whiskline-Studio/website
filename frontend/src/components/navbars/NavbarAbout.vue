@@ -1,7 +1,8 @@
 <script setup lang="ts">
 
 import { useTranslations } from "../../composables/useTranslations";
-const { t, currentLocale } = useTranslations();
+defineProps<{ title?: string }>();
+const { t } = useTranslations();
 </script>
 <template>
     <div class="w-full h-full flex items-center justify-between gap-4">
@@ -18,13 +19,13 @@ const { t, currentLocale } = useTranslations();
 
         <div class="absolute left-1/2 -translate-x-1/2">
             <span class="text-white font-black italic uppercase tracking-[0.4em] text-xs">
-                About<span class="text-[#43cb9c]">.</span>
+                {{ title ?? "About" }}<span class="text-[#43cb9c]">.</span>
             </span>
         </div>
 
         <router-link :to="{ name: 'home' }"
             class="flex items-center gap-3 opacity-60 hover:opacity-100 transition-opacity">
-            <img src="@/assets/brand/lettering.webp" alt="Whiskline" class="h-8 object-contain" />
+            <img src="@/assets/brand/lettering.webp" alt="Whiskline" class="h-6 object-contain" />
         </router-link>
     </div>
 </template>
