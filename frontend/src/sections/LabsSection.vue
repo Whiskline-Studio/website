@@ -10,7 +10,7 @@ const { t } = useTranslations();
 
 <template>
     <section id="labs"
-        class="relative w-full h-screen snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
+        class="relative w-full min-h-[75vh] snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
         <div class="absolute inset-0 z-0 shapes-container">
             <div v-for="n in 8" :key="n" class="shape" :class="`shape-${n}`"></div>
         </div>
