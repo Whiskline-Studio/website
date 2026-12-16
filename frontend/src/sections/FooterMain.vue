@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 import { useScroll } from '../composables/useScroll';
+import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import { navLinks, type NavLink } from '../data/config';
 import { useTranslations } from "../composables/useTranslations";
 import LanguageSwitcher from '../components/LanguageSwitcher.vue';
 
 const Aurora = defineAsyncComponent(() => import('../components/vue-bits/Aurora.vue'));
 const auroraStops = ['#36a880', '#43cb9c', '#6ae5bb']; // rampa Carbono/Neo-Mint (brand-kit cores.css)
+
+// reveal da marca gigante: cada letra sobe com blur quando o footer entra na tela (uma vez)
+const MARK = [...'Whiskline'];
+const markRef = ref<HTMLElement | null>(null);
+const { isVisible: markVisible } = useAnimateOnScroll(markRef);
 
 const routeList = navLinks;
 
@@ -58,7 +64,9 @@ const socialLinks = [
   <footer class="relative bg-[#07110d]/90 text-gray-500 pt-20 pb-40 md:pb-56 px-6 border-t border-white/10 rounded-t-[3rem] bg-gradient-to-b from-white/[0.04] to-transparent overflow-hidden">
     <Aurora class="!absolute inset-x-0 bottom-0 z-0 h-[70%] pointer-events-none" direction="bottom" :color-stops="auroraStops"
       :height="0.3" :brightness="0.6" :glow="0.3" :opacity="0.55" :mouse-interaction="false" />
-    <span aria-hidden="true" class="footer-mark">Whiskline</span>
+    <span ref="markRef" aria-hidden="true" class="footer-mark" :class="{ 'is-revealed': markVisible }">
+      <span v-for="(char, i) in MARK" :key="i" class="footer-mark__char" :style="{ '--i': i }">{{ char }}</span>
+    </span>
 
     <div class="max-w-7xl mx-auto relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -155,6 +163,33 @@ const socialLinks = [
   -webkit-text-stroke: 1.5px rgba(67, 203, 156, 0.5);
   pointer-events: none;
   user-select: none;
+}
+
+.footer-mark__char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(45%);
+  filter: blur(4px);
+  transition:
+    opacity var(--duration-slow) ease-in-out,
+    transform calc(var(--duration-slow) * 1.6) var(--ease-smooth-out),
+    filter var(--duration-slow) ease-in-out;
+  transition-delay: calc(var(--i) * 60ms);
+}
+
+.is-revealed .footer-mark__char {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-mark__char {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 .nav-link {

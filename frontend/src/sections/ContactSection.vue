@@ -38,7 +38,7 @@ const setContactReason = (reason: ContactReason) => {
 <template>
     <FullScreenLoader :show="sending" />
 
-    <section id="contato" class="relative pb-24 pt-20 md:pt-24 overflow-hidden bg-[#07110d] flex items-center">
+    <section id="contato" class="relative pb-24 pt-24 md:pt-32 overflow-hidden bg-[#07110d] flex items-center">
         <GlowBackground />
         <GradientASCII class="!absolute inset-x-0 top-0 z-0 h-[70%] opacity-40 [mask-image:radial-gradient(ellipse_60%_100%_at_50%_0%,#000_20%,transparent_72%)]"
             :colors="asciiColors" :cell-size="14" :density="0.6" :glyph-opacity="0.7" :grain="0" :click-effect="'none'" />
