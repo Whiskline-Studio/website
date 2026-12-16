@@ -19,7 +19,7 @@ const scrollToSection = (id: string) => {
 </script>
 <template>
   <section id="home"
-    class="relative w-full h-screen snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
+    class="hero-section relative w-full min-h-screen snap-start flex flex-col justify-center items-center text-center px-6 overflow-hidden">
 
     <GlowBackground />
     <div class="absolute inset-0 z-0 opacity-50">
@@ -45,7 +45,7 @@ const scrollToSection = (id: string) => {
     </div>
 
     <h1 data-animate="title"
-      class="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-white mb-8 leading-[0.95] max-w-4xl">
+      class="hero-title font-black uppercase italic tracking-tighter text-white mb-8 leading-[0.95] max-w-4xl">
       {{ t('hero.title').split('{0}')[0] }}
       <span
         class="text-transparent bg-clip-text bg-gradient-to-br from-[#43cb9c] via-[#36a880] to-[#1a4d3b] drop-shadow-[0_0_30px_rgba(67,203,156,0.2)]">
@@ -163,12 +163,39 @@ const scrollToSection = (id: string) => {
   }
 }
 
+/* reserva espaço da navbar (topo) e do indicador de scroll (base) para o conteúdo nunca sobrepor */
 .hero-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+}
+
+/* o título escala pela largura E pela altura da tela (notebooks com zoom 125% têm ~730px de altura) */
+.hero-title {
+  font-size: clamp(3rem, min(9vw, 11.5vh), 6rem);
+}
+
+/* telas baixas: compacta os espaçamentos verticais do hero */
+@media (max-height: 800px) and (min-width: 769px) {
+  .hero-section {
+    padding-top: 7rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-section [data-animate="badge"] {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-section [data-animate="title"] {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-section [data-animate="description"] {
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-section [data-animate="buttons"] {
+    margin-bottom: 0;
+  }
 }
 
 @media (max-width: 768px) {
