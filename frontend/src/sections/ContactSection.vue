@@ -46,9 +46,9 @@ const setContactReason = (reason: ContactReason) => {
         <div class="max-w-4xl mx-auto px-6 relative z-10 w-full">
             <div class="mb-16 flex flex-col gap-12 text-left md:flex-row md:items-start md:justify-between">
                 <div>
-                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))]"></span><span class="text-[11px] font-bold text-accent uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
+                <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
                 <h2 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
-                    {{ t('contact.title') }}<span class="text-accent">.</span>
+                    {{ t('contact.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>
                 </div>
                 <FolderFloat class="max-md:!hidden mt-16 self-start md:self-auto" :items="topics" :label="t('contact.folderLabel')" :sublabel="t('contact.folderSub')"
@@ -59,7 +59,7 @@ const setContactReason = (reason: ContactReason) => {
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div class="group relative">
                         <label
-                            class="text-[10px] uppercase font-black italic tracking-[0.2em] text-accent mb-2 block">
+                            class="text-[10px] uppercase font-black italic tracking-[0.2em] text-[#43cb9c] mb-2 block">
                             01. {{ t('contact.formName') }}
                         </label>
                         <div class="relative">
@@ -71,7 +71,7 @@ const setContactReason = (reason: ContactReason) => {
 
                     <div class="group relative">
                         <label
-                            class="text-[10px] uppercase font-black italic tracking-[0.2em] text-accent mb-2 block">
+                            class="text-[10px] uppercase font-black italic tracking-[0.2em] text-[#43cb9c] mb-2 block">
                             02. {{ t('contact.formEmail') }}
                         </label>
                         <div class="relative">
@@ -83,7 +83,7 @@ const setContactReason = (reason: ContactReason) => {
                 </div>
 
                 <div class="group relative">
-                    <label class="text-[10px] uppercase font-black italic tracking-[0.2em] text-accent mb-2 block">
+                    <label class="text-[10px] uppercase font-black italic tracking-[0.2em] text-[#43cb9c] mb-2 block">
                         03. {{ t('contact.formMessageProject') }}
                     </label>
                     <div class="relative">
@@ -95,7 +95,7 @@ const setContactReason = (reason: ContactReason) => {
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
                     <button type="submit" data-mascot-target :disabled="sending"
-                        class="group rounded-2xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-accent hover:text-white hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
+                        class="group rounded-2xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
                         <div
                             class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
                         </div>
@@ -129,7 +129,7 @@ const setContactReason = (reason: ContactReason) => {
 
             <p class="mt-12 text-sm font-light text-gray-400">
                 {{ t('contact.orEmail') }}
-                <a :href="`mailto:${CONTACT_EMAIL}`" class="font-semibold text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-[#6ae5bb]">{{ CONTACT_EMAIL }}</a>
+                <a :href="`mailto:${CONTACT_EMAIL}`" class="font-semibold text-[#43cb9c] underline decoration-[#43cb9c]/30 underline-offset-4 transition-colors hover:text-[#6ae5bb]">{{ CONTACT_EMAIL }}</a>
             </p>
         </div>
 
@@ -154,7 +154,7 @@ form::after {
     content: "";
     position: absolute;
     inset: -10%;
-    background: radial-gradient(circle at center, rgb(var(--wl-accent-rgb) / 0.05) 0%, transparent 70%);
+    background: radial-gradient(circle at center, rgba(67, 203, 156, 0.05) 0%, transparent 70%);
     z-index: -1;
     pointer-events: none;
 }

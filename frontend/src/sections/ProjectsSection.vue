@@ -18,10 +18,10 @@ const { currentLocale } = useTranslations();
 
     <div class="relative z-10 max-w-7xl mx-auto px-6">
       <header class="mb-20 text-left">
-        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))]"></span><span class="text-[11px] font-bold text-accent uppercase tracking-[0.25em]">{{ t('nav.portfolio') }}</span></div>
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.portfolio') }}</span></div>
         
         <h2 class="text-6xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-[0.85] mb-6">
-          {{ t('portfolio.title') }}<span class="text-accent">.</span>
+          {{ t('portfolio.title') }}<span class="text-[#43cb9c]">.</span>
         </h2>
         
         
@@ -29,7 +29,7 @@ const { currentLocale } = useTranslations();
 
       <router-link v-if="featured" :to="{ name: 'projectDetail', params: { id: featured.id } }"
         class="featured group relative block mb-12 lg:mb-16 rounded-[2.5rem] overflow-hidden border border-white/15 bg-white/[0.08]">
-        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent/25 blur-[100px] pointer-events-none"></div>
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#43cb9c]/25 blur-[100px] pointer-events-none"></div>
         <div class="relative grid lg:grid-cols-5 gap-0">
           <div class="lg:col-span-3 relative overflow-hidden min-h-[16rem]">
             <img v-img-skeleton :src="featured.bannerImage" decoding="async" :alt="currentLocale ? featured[currentLocale].title : ''"
@@ -38,7 +38,7 @@ const { currentLocale } = useTranslations();
             <div class="absolute inset-0 bg-gradient-to-t from-[#07110d]/70 to-transparent lg:hidden"></div>
           </div>
           <div class="lg:col-span-2 relative p-8 md:p-12 flex flex-col justify-center">
-            <span class="self-start mb-5 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/30 text-[11px] font-bold uppercase tracking-[0.25em] text-accent">
+            <span class="self-start mb-5 px-4 py-1.5 rounded-full bg-[#43cb9c]/15 border border-[#43cb9c]/30 text-[11px] font-bold uppercase tracking-[0.25em] text-[#43cb9c]">
               {{ t('portfolio.featured') }}
             </span>
             <h3 class="text-4xl md:text-5xl font-black uppercase italic tracking-tighter text-white leading-[0.95] mb-4">
@@ -51,7 +51,7 @@ const { currentLocale } = useTranslations();
               <span v-for="tag in featured.tags" :key="tag"
                 class="text-[11px] text-white/80 border border-white/15 bg-white/5 px-3 py-1 rounded-full font-semibold">{{ tag }}</span>
             </div>
-            <span class="self-start inline-flex items-center gap-3 px-8 py-3 rounded-full bg-white text-black font-black uppercase italic text-[11px] tracking-[0.2em] transition-all duration-300 group-hover:bg-accent group-hover:text-white">
+            <span class="self-start inline-flex items-center gap-3 px-8 py-3 rounded-full bg-white text-black font-black uppercase italic text-[11px] tracking-[0.2em] transition-all duration-300 group-hover:bg-[#43cb9c] group-hover:text-white">
               {{ t('portfolio.seeDetails') }}
               <svg class="h-3 w-3 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
             </span>

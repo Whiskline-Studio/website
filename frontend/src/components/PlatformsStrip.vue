@@ -15,7 +15,7 @@ const platforms = [...counts.entries()].sort((a, b) => b[1] - a[1]);
         <ul class="flex flex-wrap gap-2">
             <li v-for="[name, n] in platforms" :key="name"
                 class="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
-                {{ name }}<span class="font-mono text-accent">×{{ n }}</span>
+                {{ name }}<span class="font-mono text-[#43cb9c]">×{{ n }}</span>
             </li>
         </ul>
     </div>

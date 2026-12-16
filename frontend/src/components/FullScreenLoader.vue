@@ -76,7 +76,7 @@ const label = computed(() => (currentLocale.value ? t('loader.loading') : 'Loadi
     width: min(90vw, 44rem);
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgb(var(--wl-accent-rgb) / 0.30), rgb(var(--wl-accent-rgb) / 0.12) 40%, rgb(var(--wl-accent-rgb) / 0.03) 75%, transparent 100%);
+    background: radial-gradient(closest-side, rgba(67, 203, 156, 0.30), rgba(67, 203, 156, 0.12) 40%, rgba(67, 203, 156, 0.03) 75%, transparent 100%);
     animation: glow-pulse 3s ease-in-out infinite;
 }
 
@@ -132,7 +132,7 @@ const label = computed(() => (currentLocale.value ? t('loader.loading') : 'Loadi
     height: 0.32em;
     margin-left: 0.28em;
     border-radius: 50%;
-    background: var(--wl-accent);
+    background: #43cb9c;
     animation: dot 1.2s ease-in-out infinite;
 }
 

@@ -8,7 +8,8 @@
   --wl-ink: #07110D;
   --wl-ink-2: #0D1B15;
   --wl-cream: #E8FBF4;
-  /* acento de contraste (experimento): igual ao mint por padrão; troque com ?accent=amber|coral|violet|pink|sky|<hex> */
-  --wl-accent-rgb: 67 203 156;
+  /* cor de destaque (ciano #80DFFF): usada em hovers, badges e estados ativos; a cor principal continua o mint.
+     Pendente: incluir no brand-kit. Para testar outra, use ?accent=mint|amber|coral|violet|pink|sky|<hex> */
+  --wl-accent-rgb: 128 223 255;
   --wl-accent: rgb(var(--wl-accent-rgb));
 }

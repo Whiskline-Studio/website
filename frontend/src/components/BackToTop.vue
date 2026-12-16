@@ -26,7 +26,7 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); cancelAn
         <button v-if="show" type="button" class="btt" :aria-label="t('nav.backToTop')" :title="t('nav.backToTop')" @click="toTop">
             <svg class="btt-ring" viewBox="0 0 48 48" aria-hidden="true">
                 <circle cx="24" cy="24" :r="R" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2.5" />
-                <circle cx="24" cy="24" :r="R" fill="none" class="stroke-accent" stroke-width="2.5" stroke-linecap="round"
+                <circle cx="24" cy="24" :r="R" fill="none" stroke="#43cb9c" stroke-width="2.5" stroke-linecap="round"
                     :stroke-dasharray="C" :stroke-dashoffset="C * (1 - progress)" transform="rotate(-90 24 24)" />
             </svg>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,8 +48,8 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); cancelAn
 }
 @media (min-width: 768px) { .btt { right: 28px; bottom: 64px; } }
 .btt { outline: none; -webkit-tap-highlight-color: transparent; }
-.btt:focus-visible { box-shadow: 0 0 0 2px #07110d, 0 0 0 4px var(--wl-accent); }
-.btt:hover { background: rgb(var(--wl-accent-rgb) / .22); color: var(--wl-accent); transform: translateY(-4px); }
+.btt:focus-visible { box-shadow: 0 0 0 2px #07110d, 0 0 0 4px #43cb9c; }
+.btt:hover { background: rgba(67, 203, 156, .22); color: #43cb9c; transform: translateY(-4px); }
 .btt:active { transform: scale(.92); }
 .btt-ring { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); }
 .arrow { position: relative; width: 20px; height: 20px; transition: transform .3s; }

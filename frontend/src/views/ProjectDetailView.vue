@@ -135,8 +135,8 @@ watch(() => route.path, () => {
 
 <template>
     <div v-if="project" class="project-detail-page page-enter relative">
-        <div class="fixed top-0 left-0 w-full h-[2px] bg-accent/20 z-[60]">
-            <div class="h-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))] transition-all duration-300" style="width: 100%"></div>
+        <div class="fixed top-0 left-0 w-full h-[2px] bg-[#43cb9c]/20 z-[60]">
+            <div class="h-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c] transition-all duration-300" style="width: 100%"></div>
         </div>
 
         <header class="relative h-[70vh] flex items-center justify-center text-center overflow-hidden">
@@ -144,10 +144,10 @@ watch(() => route.path, () => {
             <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[#0a0a0a] z-10"></div>
 
             <div class="relative z-20 px-6 max-w-4xl">
-                <span class="inline-block px-4 py-1 rounded-full bg-accent/20 text-accent text-xs font-bold uppercase tracking-widest mb-6 border border-accent/30">
+                <span class="inline-block px-4 py-1 rounded-full bg-[#43cb9c]/20 text-[#43cb9c] text-xs font-bold uppercase tracking-widest mb-6 border border-[#43cb9c]/30">
                     {{ project.platform }}
                 </span>
-                <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter animate-reveal text-white drop-shadow-[0_0_30px_rgb(var(--wl-accent-rgb)/0.3)]">
+                <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter animate-reveal text-white drop-shadow-[0_0_30px_rgba(67,203,156,0.3)]">
                     {{ currentLocale ? project[currentLocale].title : '' }}
                 </h1>
                 <div class="flex flex-wrap justify-center gap-3 mt-8">
@@ -163,15 +163,15 @@ watch(() => route.path, () => {
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
                 <aside class="lg:col-span-1 space-y-8 sticky top-32 h-fit">
                     <div class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm shadow-xl relative overflow-hidden group">
-                        <div class="absolute top-0 left-0 w-6 h-6 border-t border-l border-accent/30"></div>
+                        <div class="absolute top-0 left-0 w-6 h-6 border-t border-l border-[#43cb9c]/30"></div>
                         
                         <div class="space-y-8 relative z-10">
                             <div v-if="currentLocale && project[currentLocale].client">
-                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-accent font-bold mb-1">{{ t('projectPage.client') }}</h3>
+                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">{{ t('projectPage.client') }}</h3>
                                 <p class="text-xl font-black italic text-white uppercase">{{ project[currentLocale].client }}</p>
                             </div>
                             <div>
-                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-accent font-bold mb-1">{{ t('projectPage.platform') }}</h3>
+                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">{{ t('projectPage.platform') }}</h3>
                                 <p class="text-xl font-black italic text-white uppercase">{{ project.platform }}</p>
                             </div>
 
@@ -189,23 +189,23 @@ watch(() => route.path, () => {
                 <div class="lg:col-span-2">
                     <SectionKicker :index="1" :total="2" />
                     <h2 class="text-3xl font-black uppercase italic tracking-tighter text-white mb-6 leading-none">
-                        {{ t('projectPage.aboutProject') }}<span class="text-accent">.</span>
+                        {{ t('projectPage.aboutProject') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <p class="text-gray-400 leading-relaxed whitespace-pre-line font-light text-lg">
                         {{ currentLocale ? project[currentLocale].fullDescription : '' }}
                     </p>
 
-                    <div v-if="project.testimonial" class="mt-12 p-8 rounded-2xl bg-accent/5 border-l-4 border-accent relative">
-                        <span class="absolute top-4 right-8 text-6xl font-serif text-accent/20">“</span>
+                    <div v-if="project.testimonial" class="mt-12 p-8 rounded-2xl bg-[#43cb9c]/5 border-l-4 border-[#43cb9c] relative">
+                        <span class="absolute top-4 right-8 text-6xl font-serif text-[#43cb9c]/20">“</span>
                         <p class="text-xl italic text-white leading-relaxed relative z-10">{{ project.testimonial.text }}</p>
-                        <cite class="block text-right mt-6 not-italic font-black uppercase tracking-widest text-xs text-accent">
+                        <cite class="block text-right mt-6 not-italic font-black uppercase tracking-widest text-xs text-[#43cb9c]">
                             // {{ project.testimonial.author }}
                         </cite>
                     </div>
 
                     <SectionKicker v-if="project.gallery.length > 0" :index="2" :total="2" class="mt-16" />
                     <h2 v-if="project.gallery.length > 0" class="text-3xl font-black uppercase italic tracking-tighter text-white mb-8 leading-none">
-                        {{ t('projectPage.gallery') }}<span class="text-accent">.</span>
+                        {{ t('projectPage.gallery') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                         <img v-for="(img, index) in project.gallery" v-img-skeleton loading="lazy" :key="img" :src="img"
@@ -224,7 +224,7 @@ watch(() => route.path, () => {
                     <div class="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent"></div>
 
                     <div class="relative z-10">
-                        <span class="text-[10px] uppercase tracking-[0.4em] text-accent font-bold mb-2 block opacity-70 group-hover:opacity-100 transition-opacity">
+                        <span class="text-[10px] uppercase tracking-[0.4em] text-[#43cb9c] font-bold mb-2 block opacity-70 group-hover:opacity-100 transition-opacity">
                             &larr; {{ t('projectPage.prevProject') }}
                         </span>
                         <h4 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white group-hover:translate-x-3 transition-transform duration-500">
@@ -245,7 +245,7 @@ watch(() => route.path, () => {
                     <div class="absolute inset-0 bg-gradient-to-l from-black via-black/60 to-transparent"></div>
 
                     <div class="relative z-10">
-                        <span class="text-[10px] uppercase tracking-[0.4em] text-accent font-bold mb-2 block opacity-70 group-hover:opacity-100 transition-opacity">
+                        <span class="text-[10px] uppercase tracking-[0.4em] text-[#43cb9c] font-bold mb-2 block opacity-70 group-hover:opacity-100 transition-opacity">
                             {{ t('projectPage.nextProject') }} &rarr;
                         </span>
                         <h4 class="text-3xl md:text-5xl font-black uppercase italic tracking-tighter text-white group-hover:-translate-x-3 transition-transform duration-500">
@@ -282,13 +282,13 @@ watch(() => route.path, () => {
 .animate-reveal { animation: reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
 @keyframes divider-pulse {
-    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scaleY(1); box-shadow: 0 0 15px var(--wl-accent); }
-    50% { opacity: 1; transform: translate(-50%, -50%) scaleY(1.2); box-shadow: 0 0 30px var(--wl-accent); }
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scaleY(1); box-shadow: 0 0 15px #43cb9c; }
+    50% { opacity: 1; transform: translate(-50%, -50%) scaleY(1.2); box-shadow: 0 0 30px #43cb9c; }
 }
 .divider-line {
     width: 2px;
     height: 120px;
-    background: var(--wl-accent);
+    background: #43cb9c;
     border-radius: 99px;
     animation: divider-pulse 3s infinite ease-in-out;
 }
@@ -307,8 +307,8 @@ watch(() => route.path, () => {
 @media (min-width: 768px) { .gallery-block { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; } }
 .gallery-image:hover {
     transform: translateY(-2px);
-    border-color: var(--wl-accent);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 20px rgb(var(--wl-accent-rgb) / 0.2);
+    border-color: #43cb9c;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 20px rgba(67, 203, 156, 0.2);
 }
 
 .lightbox-backdrop {
@@ -323,7 +323,7 @@ watch(() => route.path, () => {
     max-width: 90vw;
     max-height: 85vh;
     border-radius: 1rem;
-    box-shadow: 0 0 100px rgb(var(--wl-accent-rgb) / 0.1);
+    box-shadow: 0 0 100px rgba(67, 203, 156, 0.1);
     border: 1px solid rgba(255,255,255,0.1);
 }
 .lightbox-nav-button {
@@ -335,7 +335,7 @@ watch(() => route.path, () => {
     display: flex; align-items: center; justify-content: center;
     transition: all 0.3s;
 }
-.lightbox-nav-button:hover { background: var(--wl-accent); color: black; border-color: var(--wl-accent); transform: scale(1.1); }
+.lightbox-nav-button:hover { background: #43cb9c; color: black; border-color: #43cb9c; transform: scale(1.1); }
 
 @keyframes kenburns {
     0% { transform: scale(1); }

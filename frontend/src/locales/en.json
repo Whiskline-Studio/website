@@ -1,8 +1,4 @@
 {
-    "accentTest": {
-        "label": "Accent color",
-        "default": "Default"
-    },
     "loader": {
         "loading": "Loading..."
     },

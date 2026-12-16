@@ -18,7 +18,7 @@ defineProps<{
       </div>
 
       <div
-        class="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-accent to-[#36a880] transition-[width] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] w-0 group-hover:w-full opacity-80 shadow-[0_0_15px_rgb(var(--wl-accent-rgb))]">
+        class="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#43cb9c] to-[#36a880] transition-[width] duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] w-0 group-hover:w-full opacity-80 shadow-[0_0_15px_#43cb9c]">
       </div>
     </div>
   </div>

@@ -16,24 +16,24 @@ const { t } = useTranslations();
     >
       <!-- glow de fundo -->
       <div
-        class="pointer-events-none absolute -top-12 -left-12 w-40 h-40 rounded-full bg-accent/20 blur-3xl"
+        class="pointer-events-none absolute -top-12 -left-12 w-40 h-40 rounded-full bg-[#43cb9c]/20 blur-3xl"
       ></div>
       <!-- linha de acento -->
       <div
-        class="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-accent to-transparent opacity-80"
+        class="absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r from-[#43cb9c] to-transparent opacity-80"
       ></div>
 
       <div class="relative z-10 flex gap-4 items-start">
         <!-- cookie -->
         <div
-          class="cookie shrink-0 w-12 h-12 rounded-xl bg-accent/10 border border-accent/30 flex items-center justify-center shadow-[0_0_20px_rgb(var(--wl-accent-rgb)/0.25)]"
+          class="cookie shrink-0 w-12 h-12 rounded-xl bg-[#43cb9c]/10 border border-[#43cb9c]/30 flex items-center justify-center shadow-[0_0_20px_rgba(67,203,156,0.25)]"
           aria-hidden="true"
         >
           <svg viewBox="0 0 24 24" class="w-8 h-8" fill="none">
             <!-- corpo com mordida no canto superior direito -->
             <path
               d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5 3.5 3.5 0 0 1-3.6-3.4A3.5 3.5 0 0 1 14.6 5.4 3.4 3.4 0 0 1 12 2.5Z"
-              class="fill-accent"
+              fill="#43cb9c"
             />
             <!-- gotas de chocolate -->
             <circle cx="8.5" cy="9" r="1.3" fill="#07110d" />
@@ -57,7 +57,7 @@ const { t } = useTranslations();
         </button>
         <button
           type="button"
-          class="px-4 py-2 text-sm rounded-xl bg-accent text-[#07110d] font-semibold shadow-[0_0_18px_rgb(var(--wl-accent-rgb)/0.4)] hover:bg-[#36a880] hover:-translate-y-0.5 transition-all"
+          class="px-4 py-2 text-sm rounded-xl bg-[#43cb9c] text-[#07110d] font-semibold shadow-[0_0_18px_rgba(67,203,156,0.4)] hover:bg-[#36a880] hover:-translate-y-0.5 transition-all"
           @click="accept"
         >
           {{ t("consent.accept") }}

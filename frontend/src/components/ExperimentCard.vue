@@ -41,7 +41,7 @@ const handleMouseLeave = () => {
     <div class="card-container h-full group" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
         <div ref="cardRef" class="card-content relative overflow-hidden bg-white/[0.06]">
             <div
-                class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgb(var(--wl-accent-rgb)/0.15),transparent_80%)]">
+                class="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(67,203,156,0.15),transparent_80%)]">
             </div>
 
             <div class="relative rounded-2xl mb-6 overflow-hidden border border-white/10 shadow-2xl"
@@ -49,7 +49,7 @@ const handleMouseLeave = () => {
                 <img v-if="hasMedia" v-img-skeleton :src="experiment.media"
                     class="w-full h-48 object-cover transition-transform duration-700 group-hover:scale-110"
                     loading="lazy" />
-                <div v-else class="h-48 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgb(var(--wl-accent-rgb)/0.28),#0d1b15_75%)]">
+                <div v-else class="h-48 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.28),#0d1b15_75%)]">
                     <img src="@/assets/brand/mark.svg" alt="" class="w-20 opacity-90" />
                 </div>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60"></div>
@@ -67,21 +67,21 @@ const handleMouseLeave = () => {
 
                 <div class="flex flex-wrap gap-2 mt-auto pt-4 border-t border-white/5">
                     <span v-for="tag in experiment.tags" :key="tag"
-                        class="text-[10px] text-accent border border-accent/30 px-2.5 py-0.5 rounded-full font-semibold tracking-wide bg-accent/5">
+                        class="text-[10px] text-[#43cb9c] border border-[#43cb9c]/30 px-2.5 py-0.5 rounded-full font-semibold tracking-wide bg-[#43cb9c]/5">
                         {{ tag }}
                     </span>
                 </div>
 
                 <div v-if="experiment.link" class="mt-6" style="transform: translateZ(80px)">
                     <a :href="experiment.link" target="_blank" rel="noopener"
-                        class="w-full text-center block px-6 py-3 rounded-full bg-white text-black font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-300 hover:bg-accent hover:text-white hover:shadow-[0_0_20px_rgb(var(--wl-accent-rgb)/0.4)]">
+                        class="w-full text-center block px-6 py-3 rounded-full bg-white text-black font-bold uppercase text-[10px] tracking-[0.2em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:shadow-[0_0_20px_rgba(67,203,156,0.4)]">
                         {{ currentLocale ? experiment[currentLocale].button : "" }}
                     </a>
                 </div>
             </div>
 
             <div
-                class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_var(--x)_var(--y),rgb(var(--wl-accent-rgb)/0.1),transparent_80%)]">
+                class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_var(--x)_var(--y),rgba(67,203,156,0.1),transparent_80%)]">
             </div>
         </div>
     </div>
@@ -106,9 +106,9 @@ const handleMouseLeave = () => {
 }
 
 .card-container:hover .card-content {
-    border-color: rgb(var(--wl-accent-rgb) / 0.4);
+    border-color: rgba(67, 203, 156, 0.4);
     box-shadow:
         0 20px 40px rgba(0, 0, 0, 0.4),
-        inset 0 0 20px rgb(var(--wl-accent-rgb) / 0.05);
+        inset 0 0 20px rgba(67, 203, 156, 0.05);
 }
 </style>

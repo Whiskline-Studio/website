@@ -10,7 +10,7 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
             <img src="@/assets/brand/mark.svg" alt="" class="w-9 h-9 md:w-10 md:h-10 object-contain" />
             <img src="@/assets/brand/lettering.webp" loading="lazy" alt="Whiskline" class="h-8 md:h-9 object-contain" />
             <span
-                class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-accent/30 bg-accent/10 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-accent">
+                class="hidden sm:inline-flex px-2 py-0.5 rounded-full border border-[#43cb9c]/30 bg-[#43cb9c]/10 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[#43cb9c]">
                 {{ t('nav.community') }}
             </span>
         </router-link>
@@ -18,14 +18,14 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
         <nav class="hidden lg:flex items-center space-x-8 text-white font-medium" aria-label="Community">
             <router-link v-for="(item, index) in communityLinks" :key="item.href" :to="item.to!"
                 class="nav-link-pc group relative flex items-center gap-2" :class="{ active: isActive(item) }">
-                <span class="num font-mono text-[9px] text-accent/40 group-hover:text-accent transition-colors duration-300">
+                <span class="num font-mono text-[9px] text-[#43cb9c]/40 group-hover:text-accent transition-colors duration-300">
                     0{{ index + 1 }}
                 </span>
                 <span
                     class="label text-sm uppercase font-black italic tracking-widest transition-all duration-300 group-hover:skew-x-[-12deg] group-hover:text-accent">
                     {{ t(item.labelKey) }}
                 </span>
-                <div class="absolute -bottom-2 left-0 h-[2px] bg-accent shadow-[0_0_8px_rgb(var(--wl-accent-rgb))] transition-all duration-300 group-hover:w-full"
+                <div class="absolute -bottom-2 left-0 h-[2px] bg-[#43cb9c] shadow-[0_0_8px_#43cb9c] transition-all duration-300 group-hover:w-full"
                     :class="isActive(item) ? 'w-full' : 'w-0'"></div>
             </router-link>
         </nav>
@@ -59,7 +59,7 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
 
 .nav-link-pc.active .label {
     color: var(--wl-accent);
-    text-shadow: 0 0 15px rgb(var(--wl-accent-rgb) / 0.4);
+    text-shadow: 0 0 15px rgba(67, 203, 156, 0.4);
 }
 
 .nav-link-pc.active .num {

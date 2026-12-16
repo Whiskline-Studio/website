@@ -36,7 +36,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
 
                     <div class="relative group flex-shrink-0">
                         <div
-                            class="absolute inset-0 bg-accent/20 blur-[60px] rounded-full group-hover:bg-accent/40 transition-colors duration-700">
+                            class="absolute inset-0 bg-[#43cb9c]/20 blur-[60px] rounded-full group-hover:bg-accent/40 transition-colors duration-700">
                         </div>
                         <img src="@/assets/brand/icon-no-glow.webp" alt="Whiskline Icon" fetchpriority="high"
                             class="relative z-10 w-56 h-56 animate-float" />
@@ -66,7 +66,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                         <SectionKicker :index="3" />
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            {{ t('aboutPage.originTitle') }}<span class="text-accent">.</span>
+                            {{ t('aboutPage.originTitle') }}<span class="text-[#43cb9c]">.</span>
                         </h2>
                     </div>
 
@@ -82,7 +82,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                         <div class="flex gap-6">
                             <div class="relative group flex-1">
                                 <div
-                                    class="absolute -inset-2 bg-accent/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                                    class="absolute -inset-2 bg-[#43cb9c]/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity">
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
@@ -93,7 +93,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                             </div>
                             <div class="relative group flex-1 mt-12">
                                 <div
-                                    class="absolute -inset-2 bg-accent/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                                    class="absolute -inset-2 bg-[#43cb9c]/10 blur-xl opacity-0 group-hover:opacity-100 transition-opacity">
                                 </div>
                                 <div
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
@@ -111,7 +111,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                         <SectionKicker :index="4" />
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            {{ t('aboutPage.teamTitle') }}<span class="text-accent">.</span>
+                            {{ t('aboutPage.teamTitle') }}<span class="text-[#43cb9c]">.</span>
                         </h2>
                         <p class="text-gray-400 text-lg font-light mt-4">{{ t('aboutPage.teamSubtitle') }}</p>
                     </div>
@@ -146,7 +146,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
 
                     <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
                     <router-link :to="{ path: '/', hash: '#portfolio' }"
-                        class="group relative rounded-lg  inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-white hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgb(var(--wl-accent-rgb)/0.4)]">
+                        class="group relative rounded-lg  inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgba(67,203,156,0.4)]">
                         <span class="relative z-10">{{ t('aboutPage.ctaButton') }}</span>
                         <svg class="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor">

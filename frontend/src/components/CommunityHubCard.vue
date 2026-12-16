@@ -28,7 +28,7 @@ const icons = {
     <BaseCard>
       <!-- ícone grande esmaecido de fundo -->
       <svg
-        class="absolute -right-6 -bottom-6 w-44 h-44 text-accent/[0.06] group-hover:text-accent/[0.12] transition-colors duration-500 pointer-events-none"
+        class="absolute -right-6 -bottom-6 w-44 h-44 text-[#43cb9c]/[0.06] group-hover:text-accent/[0.12] transition-colors duration-500 pointer-events-none"
         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"
       >
         <path stroke-linecap="round" stroke-linejoin="round" :d="icons[section.icon]" />
@@ -36,15 +36,15 @@ const icons = {
 
       <div class="relative flex items-start justify-between mb-8">
         <div
-          class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center shadow-[0_0_20px_rgb(var(--wl-accent-rgb)/0.2)] group-hover:shadow-[0_0_28px_rgb(var(--wl-accent-rgb)/0.4)] transition-shadow duration-500"
+          class="w-14 h-14 rounded-2xl bg-[#43cb9c]/10 border border-[#43cb9c]/30 flex items-center justify-center shadow-[0_0_20px_rgba(67,203,156,0.2)] group-hover:shadow-[0_0_28px_rgba(67,203,156,0.4)] transition-shadow duration-500"
         >
-          <svg class="w-7 h-7 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <svg class="w-7 h-7 text-[#43cb9c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" :d="icons[section.icon]" />
           </svg>
         </div>
 
         <div class="flex items-center gap-3">
-          <span class="font-mono text-xs text-accent/60">0{{ index + 1 }}</span>
+          <span class="font-mono text-xs text-[#43cb9c]/60">0{{ index + 1 }}</span>
           <span
             v-if="!section.ready"
             class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[0.2em] text-white/60"
@@ -53,7 +53,7 @@ const icons = {
           </span>
           <span
             v-else
-            class="px-3 py-1 rounded-full bg-accent/10 border border-accent/25 text-[10px] font-bold uppercase tracking-[0.2em] text-accent"
+            class="px-3 py-1 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/25 text-[10px] font-bold uppercase tracking-[0.2em] text-[#43cb9c]"
           >
             {{ t("community.live") }}
           </span>
@@ -68,11 +68,11 @@ const icons = {
       </p>
 
       <p v-if="count" class="relative mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
-        <span class="text-lg font-black text-accent">{{ count }}</span> {{ t(`community.hub.${count === 1 ? 'unitsOne' : 'units'}.${section.id}`) }}
+        <span class="text-lg font-black text-[#43cb9c]">{{ count }}</span> {{ t(`community.hub.${count === 1 ? 'unitsOne' : 'units'}.${section.id}`) }}
       </p>
 
       <span
-        class="relative mt-auto inline-flex items-center gap-2 text-xs font-black uppercase italic tracking-widest text-accent"
+        class="relative mt-auto inline-flex items-center gap-2 text-xs font-black uppercase italic tracking-widest text-[#43cb9c]"
       >
         {{ t("community.open") }}
         <span class="arrow inline-block transition-transform duration-300 group-hover:translate-x-1.5">→</span>

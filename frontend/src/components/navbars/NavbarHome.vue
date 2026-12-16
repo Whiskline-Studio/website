@@ -42,7 +42,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
                     :class="{ 'active': activeSection === item.href }">
 
                     <span
-                        class="font-mono text-[9px] text-accent/40 group-hover:text-accent transition-colors duration-300">
+                        class="font-mono text-[9px] text-[#43cb9c]/40 group-hover:text-accent transition-colors duration-300">
                         0{{ index + 1 }}
                     </span>
 
@@ -52,11 +52,11 @@ const onLinkClick = (e: Event, item: NavLink) => {
                     </span>
 
                     <span v-if="item.badgeKey"
-                        class="px-1.5 py-0.5 rounded-full bg-[var(--wl-accent)] text-[#07110d] text-[8px] font-black tracking-wider leading-none">
+                        class="px-1.5 py-0.5 rounded-full bg-accent text-[#07110d] text-[8px] font-black tracking-wider leading-none">
                         {{ t(item.badgeKey) }}
                     </span>
 
-                    <div class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent shadow-[0_0_8px_rgb(var(--wl-accent-rgb))] transition-all duration-300 group-hover:w-full"
+                    <div class="absolute -bottom-2 left-0 w-0 h-[2px] bg-[#43cb9c] shadow-[0_0_8px_#43cb9c] transition-all duration-300 group-hover:w-full"
                         :class="{ 'w-full': activeSection === item.href }">
                     </div>
                 </component>
@@ -72,7 +72,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 
 .nav-link-pc.active span:last-child {
     color: var(--wl-accent);
-    text-shadow: 0 0 15px rgb(var(--wl-accent-rgb) / 0.4);
+    text-shadow: 0 0 15px rgba(67, 203, 156, 0.4);
 }
 
 .nav-link-pc span:last-child {

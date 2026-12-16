@@ -24,7 +24,7 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
                         <div class="timeline-item left" :class="arePillarsVisible ? 'is-visible' : ''">
                             <div class="timeline-icon">01</div>
                             <div class="timeline-content">
-                                <h3 class="text-xl font-black uppercase italic text-accent mb-2">{{
+                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
                                     t('aboutPage.pillar1Title') }}</h3>
                                 <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar1Text') }}</p>
                             </div>
@@ -33,7 +33,7 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
                         <div class="timeline-item right" :class="arePillarsVisible ? 'is-visible' : ''">
                             <div class="timeline-icon">02</div>
                             <div class="timeline-content text-left">
-                                <h3 class="text-xl font-black uppercase italic text-accent mb-2">{{
+                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
                                     t('aboutPage.pillar2Title') }}</h3>
                                 <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar2Text') }}</p>
                             </div>
@@ -42,7 +42,7 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
                         <div class="timeline-item left" :class="arePillarsVisible ? 'is-visible' : ''">
                             <div class="timeline-icon">03</div>
                             <div class="timeline-content">
-                                <h3 class="text-xl font-black uppercase italic text-accent mb-2">{{
+                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
                                     t('aboutPage.pillar3Title') }}</h3>
                                 <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar3Text') }}</p>
                             </div>
@@ -72,7 +72,7 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
     left: 50%;
     top: 0;
     width: 2px;
-    background: var(--wl-accent);
+    background: #43cb9c;
     transform: translateX(-50%);
     height: 0;
     transition: height 1.5s cubic-bezier(0.7, 0, 0.3, 1);
@@ -114,7 +114,7 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
     width: 40px;
     height: 40px;
     background: #050505;
-    border: 2px solid var(--wl-accent);
+    border: 2px solid #43cb9c;
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -122,8 +122,8 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
     z-index: 10;
     font-family: monospace;
     font-weight: bold;
-    color: var(--wl-accent);
-    box-shadow: 0 0 15px rgb(var(--wl-accent-rgb) / 0.3);
+    color: #43cb9c;
+    box-shadow: 0 0 15px rgba(67, 203, 156, 0.3);
 }
 
 .timeline-item.left .timeline-icon {
@@ -143,8 +143,8 @@ const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
 }
 
 .timeline-item:hover .timeline-content {
-    border-color: var(--wl-accent);
-    background: rgb(var(--wl-accent-rgb) / 0.03);
+    border-color: #43cb9c;
+    background: rgba(67, 203, 156, 0.03);
     transform: scale(1.02);
 }
 

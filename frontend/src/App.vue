@@ -10,9 +10,6 @@ const WhisklineCLI = defineAsyncComponent(() => import('./components/WhisklineCL
 import CustomCursor from './components/CustomCursor.vue';
 const BackToTop = defineAsyncComponent(() => import('./components/BackToTop.vue'));
 const MascotGuide = defineAsyncComponent(() => import('./components/MascotGuide.vue'));
-// seletor de cor de contraste (experimento): só em dev
-const showAccentPicker = import.meta.env.DEV;
-const AccentPicker = defineAsyncComponent(() => import('./components/AccentPicker.vue'));
 const ConsentBanner = defineAsyncComponent(() => import('./components/ConsentBanner.vue'));
 
 const isLoading = ref(true);
@@ -60,7 +57,6 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
     <FooterMain />
     <MascotGuide />
     <BackToTop />
-    <AccentPicker v-if="showAccentPicker" />
     <ConsentBanner v-if="!showLanguageModal" />
   </div>
 </template>

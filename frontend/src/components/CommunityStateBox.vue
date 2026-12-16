@@ -15,7 +15,7 @@ defineEmits<{ action: [] }>();
     <button
       v-if="actionLabel"
       type="button"
-      class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#43cb9c]"
       @click="$emit('action')"
     >
       {{ actionLabel }}

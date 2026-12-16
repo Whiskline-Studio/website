@@ -35,14 +35,14 @@ const { currentProject, t, currentLocale } = useNavbar();
                 </div>
 
                 <span
-                    class="absolute -right-8 font-mono text-[8px] text-accent/20 uppercase tracking-tighter hidden md:block">
+                    class="absolute -right-8 font-mono text-[8px] text-[#43cb9c]/20 uppercase tracking-tighter hidden md:block">
                     Status: Active
                 </span>
             </div>
         </div>
 
         <router-link :to="{ name: 'home' }" class="flex-shrink-0 group relative">
-            <div class="absolute inset-0 bg-accent/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity">
+            <div class="absolute inset-0 bg-[#43cb9c]/20 blur-lg opacity-0 group-hover:opacity-100 transition-opacity">
             </div>
             <img src="@/assets/brand/mark.svg" alt="Whiskline"
                 class="relative z-10 w-8 h-8 object-contain opacity-40 group-hover:opacity-100 transition-all" />
@@ -52,10 +52,10 @@ const { currentProject, t, currentLocale } = useNavbar();
 
 <style scoped>
 img {
-    filter: drop-shadow(0 0 10px rgb(var(--wl-accent-rgb) / 0.1));
+    filter: drop-shadow(0 0 10px rgba(67, 203, 156, 0.1));
 }
 
 .group\/project:hover img {
-    filter: drop-shadow(0 0 20px rgb(var(--wl-accent-rgb) / 0.3));
+    filter: drop-shadow(0 0 20px rgba(67, 203, 156, 0.3));
 }
 </style>
