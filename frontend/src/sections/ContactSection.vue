@@ -50,7 +50,7 @@ const setContactReason = (reason: ContactReason) => {
                     {{ t('contact.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>
                 </div>
-                <FolderFloat class="mt-24 self-start md:self-auto" :items="topics" :label="t('contact.folderLabel')" :sublabel="t('contact.folderSub')"
+                <FolderFloat class="max-md:!hidden mt-24 self-start md:self-auto" :items="topics" :label="t('contact.folderLabel')" :sublabel="t('contact.folderSub')"
                     folder-color="#1f3d33" front-color="#2d5f4c" paper-color="#d9f5ea" item-color="#43cb9c" item-text-color="#07110d" @select="pickTopic" />
             </div>
 
