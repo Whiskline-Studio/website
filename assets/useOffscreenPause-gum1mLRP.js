@@ -1,0 +1,1 @@
+import{d as r,f}from"./vue-CWwxOfKD.js";function c(s,o="200px"){let e=null;r(()=>{const n=s.value;!n||typeof IntersectionObserver>"u"||(e=new IntersectionObserver(([t])=>n.classList.toggle("is-offscreen",!t.isIntersecting),{rootMargin:o}),e.observe(n))}),f(()=>e==null?void 0:e.disconnect())}export{c as u};

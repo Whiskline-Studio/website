@@ -1,0 +1,1 @@
+import{u as r}from"./useOffscreenPause-gum1mLRP.js";import{l as e,r as a,x as s,p as t}from"./vue-CWwxOfKD.js";import{_ as c}from"./index-DyN9Mnwz.js";const n=e({__name:"AuroraBackground",setup(f){const o=a(null);return r(o),(_,p)=>(t(),s("div",{ref_key:"root",ref:o,class:"holo-effect"},null,512))}}),d=c(n,[["__scopeId","data-v-6fd2a004"]]);export{d as A};
