@@ -14,7 +14,7 @@ const { t } = useTranslations();
 const route = useRoute();
 const router = useRouter();
 
-useSeo({ title: () => `${t("community.vault.title")} | Community`, description: () => t("seo.community.vault.description") });
+useSeo({ title: () => `${t("community.vault.title")} | Community`, description: () => t("seo.community.vault.description"), breadcrumb: () => [{ name: t("community.title"), path: "/community" }, { name: t("community.vault.title") }] });
 
 // aba na URL (?aba=terminal): o link abre direto na área certa
 const tab = ref<Tab>(route.query.aba === "terminal" ? "terminal" : "mimos");

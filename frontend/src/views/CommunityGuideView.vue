@@ -77,7 +77,8 @@ const updatedAt = computed(() =>
     : "",
 );
 
-useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("seo.community.guide.description", { name: projectName.value }), image: () => (project.value ? ogImagePath('guia', project.value.id) : undefined) });
+useSeo({ title: () => `${pageTitle.value} | Community`, description: () => t("seo.community.guide.description", { name: projectName.value }), image: () => (project.value ? ogImagePath('guia', project.value.id) : undefined),
+  breadcrumb: () => [{ name: t("community.title"), path: "/community" }, { name: t("community.archives.title"), path: "/community/archives" }, { name: pageTitle.value }] });
 </script>
 
 <template>

@@ -19,7 +19,7 @@ const { isVisible: isOriginVisible } = useAnimateOnScroll(originRef);
 const { isVisible: isTeamVisible } = useAnimateOnScroll(teamRef);
 const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
 
-useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDescription') });
+useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDescription'), breadcrumb: () => [{ name: t('about.title') }] });
 </script>
 
 <template>

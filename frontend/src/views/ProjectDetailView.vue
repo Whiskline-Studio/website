@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useTranslations } from "../composables/useTranslations";
 import { useProjectStore } from '../stores/projectStore';
 import { projects } from '../data/projects';
-import { ogImagePath } from '../data/seo';
+import { ogImagePath, projectJsonLd } from '../data/seo';
 
 import playstoreIcon from "@/assets/playstore.png";
 import steamIcon from "@/assets/steam.svg";
@@ -113,10 +113,11 @@ onUnmounted(() => {
     window.removeEventListener('resize', handleResize);
 });
 
+const copy = computed(() => project.value?.[currentLocale.value ?? 'pt']);
 useSeo({
-    title: () => project.value ? project.value[currentLocale.value ?? 'pt'].title : t('seo.home.title'),
-    description: () => project.value ? project.value[currentLocale.value ?? 'pt'].shortDescription : t('seo.home.description'),
-    image: () => (project.value ? ogImagePath('projeto', project.value.id) : undefined),
+    title: () => copy.value?.title ?? t('seo.home.title'), description: () => copy.value?.shortDescription ?? t('seo.home.description'),
+    image: () => (project.value ? ogImagePath('projeto', project.value.id) : undefined), breadcrumb: () => (copy.value ? [{ name: copy.value.title }] : []),
+    jsonLd: () => (project.value ? projectJsonLd(project.value, currentLocale.value ?? 'pt') : undefined),
 })
 
 watch(() => route.path, () => {

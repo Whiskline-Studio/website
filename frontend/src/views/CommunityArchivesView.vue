@@ -30,7 +30,7 @@ const items = computed(() =>
   }),
 );
 
-useSeo({ title: () => `${t("community.archives.title")} | Community`, description: () => t("community.archives.subtitle") });
+useSeo({ title: () => `${t("community.archives.title")} | Community`, description: () => t("community.archives.subtitle"), breadcrumb: () => [{ name: t("community.title"), path: "/community" }, { name: t("community.archives.title") }] });
 </script>
 
 <template>

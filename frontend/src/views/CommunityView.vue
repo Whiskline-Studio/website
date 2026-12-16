@@ -12,7 +12,7 @@ import DevLogCard from '../components/DevLogCard.vue';
 import { useCommunityManifest } from '../composables/useCommunityManifest';
 
 const { t } = useTranslations();
-useSeo({ title: () => t('seo.community.hub.title'), description: () => t('seo.community.hub.description') });
+useSeo({ title: () => t('seo.community.hub.title'), description: () => t('seo.community.hub.description'), breadcrumb: () => [{ name: t('community.title') }] });
 const projectStore = useProjectStore();
 const { logs, loading, error, reload } = useCommunityManifest();
 const latestLogs = computed(() => logs.value.slice(0, 3));

@@ -40,7 +40,7 @@ const { notice, copyLink } = useLogShare();
 // destaque no lançamento mais recente, só quando o feed está completo (sem filtros)
 const latestId = computed(() => (hasFilters.value ? '' : (logs.value[0]?.id ?? '')));
 
-useSeo({ title: () => `${t('community.logs.title')} | Community`, description: () => t('seo.community.logs.description') });
+useSeo({ title: () => `${t('community.logs.title')} | Community`, description: () => t('seo.community.logs.description'), breadcrumb: () => [{ name: t('community.title'), path: '/community' }, { name: t('community.logs.title') }] });
 
 // entrada suave só no cabeçalho e na lista (nada animado por item, para o feed longo rolar leve)
 const headerRef = ref<HTMLElement | null>(null);
