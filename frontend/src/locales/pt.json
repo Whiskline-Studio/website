@@ -327,6 +327,8 @@
             "vault": "Wallpapers oficiais e um terminal para enviar bugs e sugestões."
         },
         "hub": {
+            "units": { "updates": "novidades", "archives": "guias", "vault": "wallpapers" },
+            "unitsOne": { "updates": "novidade", "archives": "guia", "vault": "wallpaper" },
             "featured": "Destaque",
             "library": "Biblioteca",
             "explore": "Explorar",
