@@ -52,7 +52,17 @@
         "formMessageProject": "Describe tu idea...",
         "formMessageBug": "Describe el problema en detalle...",
         "buttonSend": "Enviar Mensaje",
-        "buttonSending": "Enviando..."
+        "buttonSending": "Enviando...",
+        "folderLabel": "¿Qué necesitas?",
+        "folderSub": "Elige un tema",
+        "folderGames": "Juegos",
+        "folderSites": "Sitios web",
+        "folderApps": "Apps",
+        "folderDesign": "UI/UX",
+        "starterGames": "Quiero hablar sobre un juego: ",
+        "starterSites": "Quiero hablar sobre un sitio web: ",
+        "starterApps": "Quiero hablar sobre una aplicación: ",
+        "starterDesign": "Quiero hablar sobre un proyecto de UI/UX: "
     },
     "footer": {
         "description": "Creando experiencias digitales únicas que conectan personas e ideas a través de juegos, sitios web y aplicaciones.",

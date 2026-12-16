@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 import { useTranslations } from "../composables/useTranslations";
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 
+const GradientASCII = defineAsyncComponent(() => import('../components/vue-bits/GradientASCII.vue'));
+// rampa Carbono/Neo-Mint (brand-kit cores.css)
+const asciiColors = ['#07110d', '#36a880', '#43cb9c', '#6ae5bb'];
 const { t } = useTranslations();
 const sectionRef = ref(null);
 const { isVisible } = useAnimateOnScroll(sectionRef);
@@ -14,6 +17,9 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
         <div class="absolute inset-0 z-0 shapes-container">
             <div v-for="n in 8" :key="n" class="shape" :class="`shape-${n}`"></div>
         </div>
+        <!-- espelho do fundo do Contato: o ASCII atravessa a divisa entre as duas seções (os glifos são simétricos na vertical) -->
+        <GradientASCII class="!absolute inset-x-0 bottom-0 z-0 h-[45%] -scale-y-100 opacity-40 [mask-image:radial-gradient(ellipse_60%_100%_at_50%_0%,#000_20%,transparent_72%)]"
+            :colors="asciiColors" :cell-size="14" :density="0.6" :glyph-opacity="0.7" :grain="0" :mouse-interaction="false" :click-effect="'none'" />
 
         <div class="relative z-10 max-w-6xl mx-auto transition-all duration-700 ease-out"
             :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">

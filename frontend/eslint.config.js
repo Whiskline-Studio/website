@@ -6,7 +6,8 @@ import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'node_modules/**', 'public/**'] },
+  // vue-bits: componentes de terceiros copiados como estão (MIT + Commons Clause), não seguem o limite de linhas
+  { ignores: ['dist/**', 'node_modules/**', 'public/**', 'src/components/vue-bits/**'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,

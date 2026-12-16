@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, defineAsyncComponent, ref, watch } from 'vue';
 import { celebrateMascot } from '../composables/useMascot';
 import { useTranslations } from "../composables/useTranslations";
 import { useContactForm } from '../composables/useContactForm';
 import FullScreenLoader from '../components/FullScreenLoader.vue';
 import GlowBackground from '../components/anims/GlowBackground.vue';
+// componentes do Vue Bits, carregados sob demanda (a seção fica no fim da página)
+const GradientASCII = defineAsyncComponent(() => import('../components/vue-bits/GradientASCII.vue'));
+const FolderFloat = defineAsyncComponent(() => import('../components/vue-bits/FolderFloat.vue'));
+// rampa Carbono/Neo-Mint (brand-kit cores.css)
+const asciiColors = ['#07110d', '#36a880', '#43cb9c', '#6ae5bb'];
 
 const { t } = useTranslations();
 
@@ -15,6 +20,14 @@ watch(() => status.value.type, (v) => { if (v === 'success') celebrateMascot(); 
 type ContactReason = 'project' | 'bug';
 const contactReason = ref<ContactReason>('project');
 
+// pasta de assuntos: escolher um item preenche o começo da mensagem (sem sobrescrever o que a pessoa já digitou)
+const topics = computed(() => ['Games', 'Sites', 'Apps', 'Design'].map((key) => ({ label: t(`contact.folder${key}`), value: t(`contact.starter${key}`) })));
+let lastStarter = '';
+const pickTopic = (value: string) => {
+    if (message.value && message.value !== lastStarter) return;
+    message.value = lastStarter = value;
+};
+
 const setContactReason = (reason: ContactReason) => {
     contactReason.value = reason;
     status.value = { type: null, message: '' };
@@ -24,15 +37,21 @@ const setContactReason = (reason: ContactReason) => {
 <template>
     <FullScreenLoader :show="sending" />
 
-    <section id="contato" class="marginTop relative py-24 overflow-hidden bg-[#07110d] min-h-screen flex items-center">
+    <section id="contato" class="relative pb-24 pt-48 md:pt-64 -scroll-mt-24 md:-scroll-mt-40 overflow-hidden bg-[#07110d] min-h-screen flex items-center">
         <GlowBackground />
+        <GradientASCII class="!absolute inset-x-0 top-0 z-0 h-[70%] opacity-40 [mask-image:radial-gradient(ellipse_60%_100%_at_50%_0%,#000_20%,transparent_72%)]"
+            :colors="asciiColors" :cell-size="14" :density="0.6" :glyph-opacity="0.7" :grain="0" :click-effect="'none'" />
 
         <div class="max-w-4xl mx-auto px-6 relative z-10 w-full">
-            <div class="mb-16 text-left">
+            <div class="mb-16 flex flex-col gap-12 text-left md:flex-row md:items-end md:justify-between">
+                <div>
                 <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.contact') }}</span></div>
                 <h2 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
                     {{ t('contact.title') }}<span class="text-[#43cb9c]">.</span>
                 </h2>
+                </div>
+                <FolderFloat class="mt-24 self-start md:self-auto" :items="topics" :label="t('contact.folderLabel')" :sublabel="t('contact.folderSub')"
+                    folder-color="#1f3d33" front-color="#2d5f4c" paper-color="#d9f5ea" item-color="#43cb9c" item-text-color="#07110d" @select="pickTopic" />
             </div>
 
             <form @submit.prevent="handleSubmit" class="space-y-10 relative">
@@ -123,16 +142,6 @@ input:-webkit-autofill:focus {
     -webkit-text-fill-color: white;
     -webkit-box-shadow: 0 0 0px 1000px transparent inset;
     transition: background-color 5000s ease-in-out 0s;
-}
-
-.marginTop {
-    margin-top: 10rem !important;
-}
-
-@media (max-width: 768px) {
-    .marginTop {
-        margin-top: 6rem !important;
-    }
 }
 
 form::after {
