@@ -95,6 +95,16 @@ Automações do GitHub (`.github/workflows/`) movem os cards do Project "Website
 - Loops de `requestAnimationFrame` devem dormir quando não há nada a animar (ver `CustomCursor`) e listeners de scroll/mouse usam `{ passive: true }`.
 - Não adicionar animações pesadas sem lazy-load.
 
+## Skills e bibliotecas de UI
+
+- **Skills globais** (instaladas em `~/.claude/skills` com `npx skills add -g`, valem para qualquer projeto): `design-taste-frontend` (Taste Skill, direção de design), `transitions-dev`, `transitions-polish` e `transitions-ui-generation` (transitions.dev, motion). Atualizar: `npx skills update -g`.
+  - Elas orientam, não mandam: a paleta Carbono/Neo-Mint, o brand-kit e as regras de Performance acima têm prioridade sobre qualquer sugestão de skill.
+  - Motion via skill deve respeitar `prefers-reduced-motion` e usar CSS/`requestAnimationFrame`, sem lib nova só para uma transição.
+- **Vue Bits** (https://vue-bits.dev): não é pacote npm. Os componentes são copiados para o projeto, um a um, e cada um traz suas dependências (gsap, ogl, three...). Licença MIT + Commons Clause: pode usar no site, **não** pode redistribuir os componentes.
+  - Adicionar só sob demanda: `npx shadcn@latest add https://vue-bits.dev/r/<Componente>.json` (ou `npx jsrepo add ...`), em uma branch/card próprio.
+  - **Perguntar antes**, pois cada componente pode adicionar dependências. Conferir o peso no bundle, carregar com `defineAsyncComponent`, pausar fora da tela (`useOffscreenPause`) e respeitar `prefers-reduced-motion`. Backgrounds com shader/canvas (ogl, three) são pesados: usar com cautela.
+  - Textos visíveis continuam vindo dos locales (nunca hardcoded no componente copiado).
+
 ## Easter eggs / interações ocultas
 
 O site tem uma camada de interação por comandos (CLI: `WhisklineCLI.vue`) para explorar os "Labs", além do mascote (`MascotCat`, `MascotGuide`, `useMascot`) e do cursor customizado (`CustomCursor`). São recursos intencionais: não remover nem quebrar ao refatorar, e manter funcionando ao mexer em rotas, navbar ou transições.
