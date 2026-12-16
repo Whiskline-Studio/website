@@ -46,5 +46,8 @@ jobs:
       - name: Type-check
         run: npx vue-tsc --noEmit
 
+      - name: Testes unitários (Vitest)
+        run: npm test
+
       - name: Build de produção
         run: npm run build

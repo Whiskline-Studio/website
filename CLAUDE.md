@@ -12,12 +12,13 @@ Dentro de `frontend/src/`: `components/`, `sections/`, `views/`, `composables/`,
 
 ## Comandos
 
-Atalhos na raiz (`package.json`): `npm run frontend` (dev server), `build`, `deploy`, `typecheck`, `install:all`.
+Atalhos na raiz (`package.json`): `npm run frontend` (dev server), `build`, `deploy`, `typecheck`, `test`, `install:all`.
 
 Frontend (`cd frontend`):
 
 - `npm install` — instala dependências
 - `npm run dev` — servidor de desenvolvimento (Vite)
+- `npm test` — testes unitários (Vitest) dos composables, em `src/composables/__tests__/`. Passam no CI.
 - `npm run build` — build de produção em `frontend/dist`
 - `npm run preview` — serve o build localmente
 - `npm run deploy` — build + publica na branch `gh-pages`. **Só rodar se o usuário pedir.**
