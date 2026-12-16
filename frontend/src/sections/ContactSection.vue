@@ -12,6 +12,7 @@ const FolderFloat = defineAsyncComponent(() => import('../components/vue-bits/Fo
 const asciiColors = ['#07110d', '#36a880', '#43cb9c', '#6ae5bb'];
 
 const { t } = useTranslations();
+const CONTACT_EMAIL = 'whisklinestudio@gmail.com';
 
 const { name, email, message, status, sending, handleSubmit } = useContactForm();
 
@@ -125,6 +126,11 @@ const setContactReason = (reason: ContactReason) => {
                     </transition>
                 </div>
             </form>
+
+            <p class="mt-12 text-sm font-light text-gray-400">
+                {{ t('contact.orEmail') }}
+                <a :href="`mailto:${CONTACT_EMAIL}`" class="font-semibold text-[#43cb9c] underline decoration-[#43cb9c]/30 underline-offset-4 transition-colors hover:text-[#6ae5bb]">{{ CONTACT_EMAIL }}</a>
+            </p>
         </div>
 
         </section>

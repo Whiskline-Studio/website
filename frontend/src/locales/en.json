@@ -36,7 +36,12 @@
         "card2Text": "Websites with sophisticated design, high performance, and a focus on the best user experience.",
         "card3Title": "Efficient Apps",
         "card3Text": "Intuitive and functional applications, combining technology and design for practical and engaging solutions.",
-        "seeMore": "Learn More About Us"
+        "seeMore": "Learn More About Us",
+        "stats": {
+            "projects": "projects",
+            "experiments": "experiments",
+            "languages": "languages"
+        }
     },
     "portfolio": {
         "title": "Portfolio",
@@ -62,7 +67,8 @@
         "starterGames": "I'd like to talk about a game: ",
         "starterSites": "I'd like to talk about a website: ",
         "starterApps": "I'd like to talk about an app: ",
-        "starterDesign": "I'd like to talk about a UI/UX project: "
+        "starterDesign": "I'd like to talk about a UI/UX project: ",
+        "orEmail": "Prefer email? Write to"
     },
     "footer": {
         "description": "Creating unique digital experiences that connect people and ideas through games, websites, and applications.",

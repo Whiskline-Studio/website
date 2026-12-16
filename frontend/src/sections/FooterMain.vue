@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { defineAsyncComponent } from 'vue';
 import { useScroll } from '../composables/useScroll';
 import { navLinks, type NavLink } from '../data/config';
 import { useTranslations } from "../composables/useTranslations";
 import LanguageSwitcher from '../components/LanguageSwitcher.vue';
+
+const Aurora = defineAsyncComponent(() => import('../components/vue-bits/Aurora.vue'));
+const auroraStops = ['#36a880', '#43cb9c', '#6ae5bb']; // rampa Carbono/Neo-Mint (brand-kit cores.css)
 
 const routeList = navLinks;
 
@@ -16,26 +19,6 @@ const onLinkClick = (e: Event, item: NavLink) => {
   e.preventDefault();
   scrollToSection(item.href);
 };
-
-const footerRef = ref<HTMLElement | null>(null);
-const isFooterVisible = ref(false);
-
-let observer: IntersectionObserver;
-
-onMounted(() => {
-  if (!footerRef.value) return;
-
-  observer = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      isFooterVisible.value = true;
-      observer.unobserve(entry.target);
-    }
-  }, {
-    threshold: 0.1
-  });
-
-  observer.observe(footerRef.value);
-});
 
 const socialLinks = [
   {
@@ -69,17 +52,13 @@ const socialLinks = [
   }
 ];
 
-onUnmounted(() => {
-  if (observer) {
-    observer.disconnect();
-  }
-});
 </script>
 
 <template>
-  <footer ref="footerRef"
-    class="relative bg-[#07110d]/90 text-gray-500 py-20 px-6 border-t border-white/10 rounded-t-[3rem] bg-gradient-to-b from-white/[0.04] to-transparent transition-all duration-1000 ease-out overflow-hidden"
-    :class="isFooterVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+  <footer class="relative bg-[#07110d]/90 text-gray-500 pt-20 pb-40 md:pb-56 px-6 border-t border-white/10 rounded-t-[3rem] bg-gradient-to-b from-white/[0.04] to-transparent overflow-hidden">
+    <Aurora class="!absolute inset-x-0 bottom-0 z-0 h-[70%] pointer-events-none" direction="bottom" :color-stops="auroraStops"
+      :height="0.3" :brightness="0.6" :glow="0.3" :opacity="0.55" :mouse-interaction="false" />
+    <span aria-hidden="true" class="footer-mark">Whiskline</span>
 
     <div class="max-w-7xl mx-auto relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -94,7 +73,7 @@ onUnmounted(() => {
         </div>
 
         <div class="lg:col-span-3 text-center md:text-left">
-          <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">Navigation</h3>
+          <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">{{ t('footer.navigation') }}</h3>
           <ul class="space-y-4">
             <li v-for="(item, index) in routeList" :key="item.labelKey">
               <component :is="item.to ? 'router-link' : 'a'"
@@ -109,7 +88,7 @@ onUnmounted(() => {
 
         <div class="lg:col-span-4 flex flex-col items-center md:items-end space-y-10">
           <div class="text-center md:text-right w-full">
-            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">Network</h3>
+            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">{{ t('footer.followUs') }}</h3>
             <div class="flex justify-center md:justify-end gap-6">
               <div class="flex justify-center md:justify-end gap-6">
                 <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank"
@@ -152,12 +131,32 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <div class="absolute bottom-6 left-6 w-8 h-8 border-b border-l border-white/5 pointer-events-none"></div>
-    <div class="absolute top-6 right-6 w-8 h-8 border-t border-r border-white/5 pointer-events-none"></div>
+    <div class="absolute bottom-6 left-6 w-8 h-8 border-b border-l border-white/15 pointer-events-none"></div>
+    <div class="absolute top-6 right-6 w-8 h-8 border-t border-r border-white/15 pointer-events-none"></div>
   </footer>
 </template>
 
 <style scoped>
+/* marca gigante em contorno, cortada pela base do footer */
+.footer-mark {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 0;
+  transform: translate(-50%, 18%);
+  font-size: clamp(4.5rem, 19vw, 17rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(67, 203, 156, 0.5);
+  pointer-events: none;
+  user-select: none;
+}
+
 .nav-link {
   position: relative;
   transition: color 0.3s ease;
@@ -177,7 +176,7 @@ onUnmounted(() => {
   left: 0;
   transform: scaleX(0);
   transform-origin: bottom right;
-  transition: transform 0.3s ease-out;
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
 }
 
 .nav-link:hover::after {
@@ -187,7 +186,7 @@ onUnmounted(() => {
 
 .social-icon {
   color: #9ca3af;
-  transition: color 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+  transition: color var(--duration-fast) var(--ease-smooth-out), transform var(--duration-fast) var(--ease-smooth-out), filter var(--duration-fast) var(--ease-smooth-out);
 }
 
 .social-icon:hover {

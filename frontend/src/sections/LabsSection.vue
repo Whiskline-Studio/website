@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { defineAsyncComponent, ref } from 'vue';
+import { defineAsyncComponent } from 'vue';
 import { useTranslations } from "../composables/useTranslations";
-import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 
 const GradientASCII = defineAsyncComponent(() => import('../components/vue-bits/GradientASCII.vue'));
 // rampa Carbono/Neo-Mint (brand-kit cores.css)
 const asciiColors = ['#07110d', '#36a880', '#43cb9c', '#6ae5bb'];
 const { t } = useTranslations();
-const sectionRef = ref(null);
-const { isVisible } = useAnimateOnScroll(sectionRef);
 </script>
 
 <template>
-    <section id="labs" ref="sectionRef"
+    <section id="labs"
         class="relative w-full h-screen snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
         <div class="absolute inset-0 z-0 shapes-container">
             <div v-for="n in 8" :key="n" class="shape" :class="`shape-${n}`"></div>
@@ -21,21 +18,10 @@ const { isVisible } = useAnimateOnScroll(sectionRef);
         <GradientASCII class="!absolute inset-x-0 bottom-0 z-0 h-[45%] -scale-y-100 opacity-40 [mask-image:radial-gradient(ellipse_60%_100%_at_50%_0%,#000_20%,transparent_72%)]"
             :colors="asciiColors" :cell-size="14" :density="0.6" :glyph-opacity="0.7" :grain="0" :mouse-interaction="false" :click-effect="'none'" />
 
-        <div class="relative z-10 max-w-6xl mx-auto transition-all duration-700 ease-out"
-            :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'">
+        <div class="relative z-10 max-w-6xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
                 <div class="text-center lg:text-left">
-                    <div
-                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/20 mb-8 text-[11px] font-bold tracking-[0.2em] uppercase text-[#43cb9c]">
-                        <span class="relative flex h-2 w-2">
-                            <span
-                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#43cb9c] opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#43cb9c]"></span>
-                        </span>
-                        {{ t('labs.experimental') }}
-                    </div>
-
                     <div class="mb-10">
                         <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
                         <h2

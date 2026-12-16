@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { useTranslations } from "../composables/useTranslations";
 import BaseCard from '../components/BaseCard.vue';
+import AboutStats from '../components/AboutStats.vue';
+import TechMarquee from '../components/TechMarquee.vue';
+import GlowBackground from '../components/anims/GlowBackground.vue';
 import LedBar from '../components/LedBar.vue';
-import { ref } from 'vue';
-import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
-
-const sectionRef = ref(null);
-const { isVisible } = useAnimateOnScroll(sectionRef);
 const { t } = useTranslations();
 </script>
 
 <template>
-    <section ref="sectionRef" id="sobre"
-        class="sobre-section relative w-full overflow-hidden transition-all duration-1000 ease-out"
-        :class="isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'">
-        
+    <section id="sobre" class="sobre-section relative w-full overflow-hidden">
+        <GlowBackground />
         <div class="relative z-10 max-w-6xl mx-auto px-6">
             <header class="mb-24 text-left">
                 <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.about') }}</span></div>
@@ -32,6 +28,8 @@ const { t } = useTranslations();
                     {{ t('about.description').split('{studioName}')[1] }}
                 </p>
             </header>
+
+            <AboutStats />
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-left w-full mb-20">
                 <BaseCard moduleId="01">
@@ -62,6 +60,8 @@ const { t } = useTranslations();
                 </BaseCard>
             </div>
 
+            <TechMarquee />
+
             <div class="text-left">
                 <router-link to="/sobre"
                     class="group relative inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-6deg] rounded-lg shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
@@ -81,50 +81,11 @@ const { t } = useTranslations();
     min-height: 100vh;
     padding: 10rem 0;
     background-color: #07110d;
-    position: relative;
-}
-
-.sobre-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('https://i.imgur.com/nc1zrSA.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    filter: brightness(0.25) saturate(0.2);
-    z-index: 0;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sobre-section:hover::before {
-    transform: scale(1.03);
-}
-
-.sobre-section::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 50%, transparent 0%, #050505 100%),
-        url("https://grainy-gradients.vercel.app/noise.svg");
-    opacity: 0.4;
-    z-index: 1;
-    mix-blend-mode: multiply;
 }
 
 @media (max-width: 768px) {
     .sobre-section {
         padding: 6rem 0;
-    }
-
-    .sobre-section::before {
-        background-attachment: scroll;
-        filter: brightness(0.3) blur(2px);
-    }
-
-    .sobre-section::after {
-        background: linear-gradient(to bottom, #050505, rgba(5, 5, 5, 0.8), #050505);
     }
 }
 </style>

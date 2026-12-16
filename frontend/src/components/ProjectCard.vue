@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import type { Project } from '../data/projects';
 import { useTranslations } from "../composables/useTranslations";
 
 const { t, currentLocale } = useTranslations();
-const props = defineProps<{ project: Project; index: number }>();
+defineProps<{ project: Project; index: number }>();
 
 const cardRef = ref<HTMLElement | null>(null);
 const spotlightStyle = ref({ opacity: 0, left: '0px', top: '0px' });
@@ -12,23 +12,11 @@ const spotlightStyle = ref({ opacity: 0, left: '0px', top: '0px' });
 const handleMouseMove = (event: MouseEvent) => {
     if (!cardRef.value) return;
     const rect = cardRef.value.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-
-    spotlightStyle.value = { opacity: 1, left: `${x}px`, top: `${y}px` };
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = (y - centerY) / centerY * -8;
-    const rotateY = (x - centerX) / centerX * 8;
-
-    cardRef.value.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+    spotlightStyle.value = { opacity: 1, left: `${event.clientX - rect.left}px`, top: `${event.clientY - rect.top}px` };
 };
 
 const handleMouseLeave = () => {
-    if (!cardRef.value) return;
     spotlightStyle.value.opacity = 0;
-    cardRef.value.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
 };
 </script>
 
@@ -36,15 +24,14 @@ const handleMouseLeave = () => {
     <router-link :to="{ name: 'projectDetail', params: { id: project.id } }"
         class="card-container group h-full block relative" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
         <div ref="cardRef"
-            class="card-content bg-white/[0.06] border border-white/10 overflow-hidden shadow-2xl transition-all duration-300 ease-out group-hover:border-[#43cb9c]/40">
+            class="card-content bg-white/[0.06] border border-white/10 overflow-hidden shadow-2xl transition-[transform,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:-translate-y-0.5 group-hover:border-[#43cb9c]/40">
 
             <div class="pointer-events-none absolute -inset-px z-30 transition-opacity duration-300" :style="{
                 background: `radial-gradient(400px circle at ${spotlightStyle.left} ${spotlightStyle.top}, rgba(67, 203, 156, 0.1), transparent 80%)`,
                 opacity: spotlightStyle.opacity
             }"></div>
 
-            <div class="relative z-10 overflow-hidden rounded-xl mb-6 border border-white/5 bg-black shadow-2xl"
-                style="transform: translateZ(40px)">
+            <div class="relative z-10 overflow-hidden rounded-xl mb-6 border border-white/5 bg-black shadow-2xl">
                 <img v-if="project.image" v-img-skeleton :src="project.image" loading="lazy" decoding="async"
                     :alt="currentLocale ? project[currentLocale].title : 'Projeto Whiskline'" width="400" height="208"
                     class="w-full h-52 object-cover transition-transform duration-700 group-hover:scale-110 grayscale-[0.3] group-hover:grayscale-0" />
@@ -52,7 +39,7 @@ const handleMouseLeave = () => {
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
             </div>
 
-            <div class="relative z-20 flex flex-col flex-grow" style="transform: translateZ(60px)">
+            <div class="relative z-20 flex flex-col flex-grow">
                 <h3
                     class="text-2xl font-black uppercase italic tracking-tighter text-white mb-2 group-hover:text-[#43cb9c] transition-colors leading-none">
                     {{ currentLocale ? project[currentLocale].title : '' }}
@@ -62,8 +49,7 @@ const handleMouseLeave = () => {
                     {{ currentLocale ? project[currentLocale].shortDescription : '' }}
                 </p>
 
-                <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between"
-                    style="transform: translateZ(70px)">
+                <div class="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
                     <span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.2em]">{{ String(index + 1).padStart(2, '0') }}</span>
 
                     <div class="relative group/btn">
@@ -96,7 +82,6 @@ const handleMouseLeave = () => {
     flex-direction: column;
     padding: 2rem;
     border-radius: 1.5rem;
-    transform-style: preserve-3d;
     height: 100%;
     will-change: transform;
 }
@@ -105,15 +90,14 @@ const handleMouseLeave = () => {
     content: "";
     position: absolute;
     inset: 0;
-    background: #43cb9c;
-    filter: blur(80px);
+    background: radial-gradient(circle at 50% 50%, rgba(67, 203, 156, 0.35), transparent 70%);
     opacity: 0;
-    transition: opacity 0.5s;
+    transition: opacity var(--duration-slow) var(--ease-smooth-out);
     z-index: -2;
     border-radius: 1.5rem;
 }
 
 .card-container:hover::after {
-    opacity: 0.08;
+    opacity: 0.25;
 }
 </style>
