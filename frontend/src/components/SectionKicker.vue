@@ -5,8 +5,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <template>
-    <div class="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-[#43cb9c]">
-        <span>{{ pad(index) }}<span class="text-[#43cb9c]/40"> / {{ pad(total ?? 5) }}</span></span>
-        <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
+    <div class="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+        <span>{{ pad(index) }}<span class="text-accent/40"> / {{ pad(total ?? 5) }}</span></span>
+        <div class="h-[1px] w-12 bg-accent/30"></div>
     </div>
 </template>

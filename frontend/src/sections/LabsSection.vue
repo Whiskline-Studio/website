@@ -23,10 +23,10 @@ const { t } = useTranslations();
 
                 <div class="text-center lg:text-left">
                     <div class="mb-10">
-                        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span><span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
+                        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/[0.08] border border-white/10"><span class="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))]"></span><span class="text-[11px] font-bold text-accent uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span></div>
                         <h2
                             class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter text-white leading-none">
-                            {{ t('labs.title') }}<span class="text-[#43cb9c]">.</span>
+                            {{ t('labs.title') }}<span class="text-accent">.</span>
                         </h2>
                     </div>
 
@@ -36,7 +36,7 @@ const { t } = useTranslations();
                     </p>
 
                     <router-link to="/labs"
-                        class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-4 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgba(67,203,156,0.3)]">
+                        class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-4 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-white hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgb(var(--wl-accent-rgb)/0.3)]">
                         <span>{{ t('labs.button') }}</span>
                         <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor">
@@ -47,15 +47,15 @@ const { t } = useTranslations();
                 </div>
 
                 <div class="preview-card group/card relative">
-                    <div class="max-lg:hidden absolute -top-4  w-12 h-12 border-t-2 border-l-2 border-[#43cb9c]/30 z-20"
+                    <div class="max-lg:hidden absolute -top-4  w-12 h-12 border-t-2 border-l-2 border-accent/30 z-20"
                         style="left: -1rem;"></div>
-                    <div class="max-lg:hidden absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-[#43cb9c]/30 z-20">
+                    <div class="max-lg:hidden absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-accent/30 z-20">
                     </div>
 
                     <div
-                        class="preview-content lg:bg-[#0a0a0a] lg:border lg:border-white/5 lg:p-4 lg:rounded-3xl overflow-hidden lg:backdrop-blur-xl lg:shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
+                        class="preview-content lg:bg-[#0a0a0a] lg:border lg:border-white/5 lg:p-4 lg:rounded-3xl overflow-hidden lg:backdrop-blur-xl lg:shadow-2xl transition-all duration-500 group-hover/card:border-accent/40 group-hover/card:-translate-y-2">
                         <div class="relative rounded-lg overflow-hidden">
-                            <div class="flex items-center justify-center py-4 lg:py-10 bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),transparent_70%)] lg:bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),#0d1b15_70%)]">
+                            <div class="flex items-center justify-center py-4 lg:py-10 bg-[radial-gradient(circle_at_50%_40%,rgb(var(--wl-accent-rgb)/0.18),transparent_70%)] lg:bg-[radial-gradient(circle_at_50%_40%,rgb(var(--wl-accent-rgb)/0.18),#0d1b15_70%)]">
                                 <img src="@/assets/brand/labs.webp" alt="Whiskline Labs"
                                     class="w-3/5 object-contain opacity-90 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-700" />
                             </div>
@@ -80,9 +80,9 @@ const { t } = useTranslations();
 
 .shape {
     position: absolute;
-    background-color: rgba(67, 203, 156, 0.03);
-    border: 1px solid rgba(67, 203, 156, 0.2);
-    box-shadow: 0 0 20px rgba(67, 203, 156, 0.05);
+    background-color: rgb(var(--wl-accent-rgb) / 0.03);
+    border: 1px solid rgb(var(--wl-accent-rgb) / 0.2);
+    box-shadow: 0 0 20px rgb(var(--wl-accent-rgb) / 0.05);
     backdrop-filter: blur(10px);
     will-change: transform;
     clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
@@ -209,7 +209,7 @@ const { t } = useTranslations();
     right: 0;
     font-family: monospace;
     font-size: 10px;
-    color: #43cb9c;
+    color: var(--wl-accent);
     letter-spacing: 2px;
     animation: blink 1s infinite;
 }

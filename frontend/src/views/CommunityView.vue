@@ -42,21 +42,21 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
             <section class="mb-16 relative max-w-6xl mx-auto">
                 <!-- barra de status -->
                 <div class="inline-flex items-center gap-3 px-4 py-2 mb-8 rounded-2xl md:rounded-full bg-white/[0.08] border border-white/10 max-w-full">
-                    <span class="status-dot w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c] shrink-0"></span>
-                    <span class="font-mono text-[10px] md:text-[11px] font-bold text-[#43cb9c] tracking-[0.15em] break-words">
+                    <span class="status-dot w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))] shrink-0"></span>
+                    <span class="font-mono text-[10px] md:text-[11px] font-bold text-accent tracking-[0.15em] break-words">
                         {{ t('community.statusBar') }}
                     </span>
                 </div>
 
                 <h1 class="text-5xl md:text-8xl font-black uppercase italic tracking-tighter text-white leading-[0.9] mb-6">
-                    {{ t('community.title') }}<span class="text-[#43cb9c]">.</span>
+                    {{ t('community.title') }}<span class="text-accent">.</span>
                 </h1>
                 <p class="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed">
                     {{ t('community.subtitle') }}
                 </p>
                 <ul v-if="loaded" class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
                     <li v-for="item in stats" :key="item.key">
-                        <span class="text-base font-black text-[#43cb9c]">{{ item.value }}</span> {{ item.label }}
+                        <span class="text-base font-black text-accent">{{ item.value }}</span> {{ item.label }}
                     </li>
                 </ul>
             </section>
@@ -69,7 +69,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
                 <!-- biblioteca: demais projetos com conteúdo na Community -->
                 <section v-if="library.length">
-                    <h2 class="section-title"><span class="text-[#43cb9c]/40">01 / 03 · </span>{{ t('community.hub.library') }}</h2>
+                    <h2 class="section-title"><span class="text-accent/40">01 / 03 · </span>{{ t('community.hub.library') }}</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                         <CommunityLibraryCard v-for="item in library" :key="item.project.id" :project="item.project" :entry="item.entry" />
                     </div>
@@ -77,7 +77,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
                 <!-- seções do módulo -->
                 <section>
-                    <h2 class="section-title"><span class="text-[#43cb9c]/40">02 / 03 · </span>{{ t('community.hub.explore') }}</h2>
+                    <h2 class="section-title"><span class="text-accent/40">02 / 03 · </span>{{ t('community.hub.explore') }}</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         <CommunityHubCard v-for="(section, index) in communitySections" :key="section.id"
                             :section="section" :index="index" :count="loaded ? hubCounts[section.id] : 0" />
@@ -86,7 +86,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
                 <!-- últimas novidades (feed completo na página de novidades, issue #3) -->
                 <section>
-                    <h2 class="section-title"><span class="text-[#43cb9c]/40">03 / 03 · </span>{{ t('community.hub.latest') }}</h2>
+                    <h2 class="section-title"><span class="text-accent/40">03 / 03 · </span>{{ t('community.hub.latest') }}</h2>
 
                     <div v-if="loading && !latestLogs.length" class="space-y-6" aria-busy="true">
                         <div v-for="n in 2" :key="n" class="h-40 rounded-2xl border border-white/10 bg-white/[0.03] animate-pulse"></div>
@@ -94,7 +94,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
                     <div v-else-if="error" class="rounded-2xl border border-white/15 bg-white/[0.03] px-8 py-10 text-center">
                         <p class="text-gray-300 mb-5">{{ t('community.hub.latestError') }}</p>
-                        <button type="button" class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-[#43cb9c]/50 hover:text-[#43cb9c] transition-colors" @click="reload()">
+                        <button type="button" class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors" @click="reload()">
                             {{ t('community.hub.retry') }}
                         </button>
                     </div>
@@ -120,7 +120,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.3em;
-    color: #43cb9c;
+    color: var(--wl-accent);
 }
 
 .page-enter {

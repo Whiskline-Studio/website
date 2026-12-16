@@ -81,13 +81,13 @@ const socialLinks = [
         </div>
 
         <div class="lg:col-span-3 text-center md:text-left">
-          <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">{{ t('footer.navigation') }}</h3>
+          <h3 class="text-[10px] uppercase tracking-[0.5em] text-accent font-bold mb-8">{{ t('footer.navigation') }}</h3>
           <ul class="space-y-4">
             <li v-for="(item, index) in routeList" :key="item.labelKey">
               <component :is="item.to ? 'router-link' : 'a'"
                 v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
                 @click="onLinkClick($event, item)"
-                class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-[#43cb9c] transition-all duration-300">
+                class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-accent transition-all duration-300">
                 <span class="group-hover:translate-x-2 transition-transform">{{ t(item.labelKey) }}</span>
               </component>
             </li>
@@ -96,13 +96,13 @@ const socialLinks = [
 
         <div class="lg:col-span-4 flex flex-col items-center md:items-end space-y-10">
           <div class="text-center md:text-right w-full">
-            <h3 class="text-[10px] uppercase tracking-[0.5em] text-[#43cb9c] font-bold mb-8">{{ t('footer.followUs') }}</h3>
+            <h3 class="text-[10px] uppercase tracking-[0.5em] text-accent font-bold mb-8">{{ t('footer.followUs') }}</h3>
             <div class="flex justify-center md:justify-end gap-6">
               <div class="flex justify-center md:justify-end gap-6">
                 <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank"
                   :aria-label="link.label" class="social-icon group">
                   <div
-                    class="p-3 rounded-full bg-white/5 border border-white/10 group-hover:border-[#43cb9c]/50 group-hover:bg-[#43cb9c]/10 transition-all duration-300">
+                    class="p-3 rounded-full bg-white/5 border border-white/10 group-hover:border-accent/50 group-hover:bg-accent/10 transition-all duration-300">
                     <svg :viewBox="link.viewBox" width="24" height="24" class="transition-colors duration-300">
                       <g fill="currentColor">
                         <path :d="link.path"></path>
@@ -125,16 +125,16 @@ const socialLinks = [
 
       <div
         class="flex flex-col md:flex-row justify-between items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60">
-        <p class="text-[#43cb9c]">{{ t('footer.rights') }}</p>
+        <p class="text-accent">{{ t('footer.rights') }}</p>
         <div class="flex items-center gap-4">
-          <span class="text-[#43cb9c]">{{ t('footer.madeBy') }}</span>
+          <span class="text-accent">{{ t('footer.madeBy') }}</span>
           <a href="https://github.com/joseminelli" target="_blank"
-            class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">José Minelli</a>
+            class="text-white hover:text-accent transition-colors underline decoration-accent/30">José Minelli</a>
           <span class="opacity-40">|</span>
-          <router-link to="/brand" class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">Brand</router-link>
+          <router-link to="/brand" class="text-white hover:text-accent transition-colors underline decoration-accent/30">Brand</router-link>
           <span class="opacity-40">|</span>
           <a href="https://www.linkedin.com/in/joseminelli" target="_blank"
-            class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">LinkedIn</a>
+            class="text-white hover:text-accent transition-colors underline decoration-accent/30">LinkedIn</a>
         </div>
       </div>
     </div>
@@ -160,7 +160,7 @@ const socialLinks = [
   text-transform: uppercase;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(67, 203, 156, 0.5);
+  -webkit-text-stroke: 1.5px rgb(var(--wl-accent-rgb) / 0.5);
   pointer-events: none;
   user-select: none;
 }
@@ -198,7 +198,7 @@ const socialLinks = [
 }
 
 .nav-link:hover {
-  color: #43cb9c;
+  color: var(--wl-accent);
 }
 
 .nav-link::after {
@@ -206,7 +206,7 @@ const socialLinks = [
   position: absolute;
   width: 100%;
   height: 2px;
-  background-color: #43cb9c;
+  background-color: var(--wl-accent);
   bottom: -4px;
   left: 0;
   transform: scaleX(0);
@@ -227,7 +227,7 @@ const socialLinks = [
 .social-icon:hover {
   color: #ffffff;
   transform: scale(1.1) translateY(-2px);
-  filter: drop-shadow(0 0 5px #43cb9c);
+  filter: drop-shadow(0 0 5px var(--wl-accent));
 }
 
 .led-bar {
@@ -237,25 +237,25 @@ const socialLinks = [
   transform: translateX(-50%);
   width: 30%;
   height: 2px;
-  background: #43cb9c;
-  box-shadow: 0 0 10px #43cb9c, 0 0 20px #43cb9c;
+  background: var(--wl-accent);
+  box-shadow: 0 0 10px var(--wl-accent), 0 0 20px var(--wl-accent);
   animation: led-pulse 2.5s infinite ease-in-out;
 }
 
 @keyframes led-pulse {
   0% {
     opacity: 0.7;
-    box-shadow: 0 0 8px #43cb9c, 0 0 16px #43cb9c;
+    box-shadow: 0 0 8px var(--wl-accent), 0 0 16px var(--wl-accent);
   }
 
   50% {
     opacity: 1;
-    box-shadow: 0 0 12px #43cb9c, 0 0 24px #43cb9c;
+    box-shadow: 0 0 12px var(--wl-accent), 0 0 24px var(--wl-accent);
   }
 
   100% {
     opacity: 0.7;
-    box-shadow: 0 0 8px #43cb9c, 0 0 16px #43cb9c;
+    box-shadow: 0 0 8px var(--wl-accent), 0 0 16px var(--wl-accent);
   }
 }
 </style>

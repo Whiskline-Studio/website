@@ -1,4 +1,8 @@
 {
+    "accentTest": {
+        "label": "Cor de destaque",
+        "default": "Padrão"
+    },
     "loader": {
         "loading": "Carregando..."
     },

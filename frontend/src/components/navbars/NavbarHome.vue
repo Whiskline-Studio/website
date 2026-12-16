@@ -42,21 +42,21 @@ const onLinkClick = (e: Event, item: NavLink) => {
                     :class="{ 'active': activeSection === item.href }">
 
                     <span
-                        class="font-mono text-[9px] text-[#43cb9c]/40 group-hover:text-[#43cb9c] transition-colors duration-300">
+                        class="font-mono text-[9px] text-accent/40 group-hover:text-accent transition-colors duration-300">
                         0{{ index + 1 }}
                     </span>
 
                     <span
-                        class="text-sm uppercase font-black italic tracking-widest transition-all duration-300 group-hover:skew-x-[-12deg] group-hover:text-[#43cb9c]">
+                        class="text-sm uppercase font-black italic tracking-widest transition-all duration-300 group-hover:skew-x-[-12deg] group-hover:text-accent">
                         {{ t(item.labelKey) }}
                     </span>
 
                     <span v-if="item.badgeKey"
-                        class="px-1.5 py-0.5 rounded-full bg-[#43cb9c] text-[#07110d] text-[8px] font-black tracking-wider leading-none">
+                        class="px-1.5 py-0.5 rounded-full bg-[var(--wl-accent)] text-[#07110d] text-[8px] font-black tracking-wider leading-none">
                         {{ t(item.badgeKey) }}
                     </span>
 
-                    <div class="absolute -bottom-2 left-0 w-0 h-[2px] bg-[#43cb9c] shadow-[0_0_8px_#43cb9c] transition-all duration-300 group-hover:w-full"
+                    <div class="absolute -bottom-2 left-0 w-0 h-[2px] bg-accent shadow-[0_0_8px_rgb(var(--wl-accent-rgb))] transition-all duration-300 group-hover:w-full"
                         :class="{ 'w-full': activeSection === item.href }">
                     </div>
                 </component>
@@ -71,8 +71,8 @@ const onLinkClick = (e: Event, item: NavLink) => {
 }
 
 .nav-link-pc.active span:last-child {
-    color: #43cb9c;
-    text-shadow: 0 0 15px rgba(67, 203, 156, 0.4);
+    color: var(--wl-accent);
+    text-shadow: 0 0 15px rgb(var(--wl-accent-rgb) / 0.4);
 }
 
 .nav-link-pc span:last-child {
@@ -80,7 +80,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 }
 
 .nav-link-pc.active span:first-child {
-    color: #43cb9c;
+    color: var(--wl-accent);
     opacity: 1;
     animation: pulse-opacity 2s infinite;
 }
@@ -104,7 +104,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 }
 
 .nav-link:hover {
-    color: #43cb9c;
+    color: var(--wl-accent);
 }
 
 .nav-link::after {
@@ -112,7 +112,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
     position: absolute;
     width: 100%;
     height: 2px;
-    background-color: #43cb9c;
+    background-color: var(--wl-accent);
     bottom: -6px;
     left: 0;
     transform: scaleX(0);
@@ -127,6 +127,6 @@ const onLinkClick = (e: Event, item: NavLink) => {
 }
 
 .nav-link.active {
-    color: #43cb9c;
+    color: var(--wl-accent);
 }
 </style>

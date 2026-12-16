@@ -49,7 +49,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 
       <div class="absolute bottom-8 left-8 right-8 flex items-center justify-between z-10 foot">
         <span class="text-[11px] uppercase tracking-[0.35em] text-white/50 font-semibold">Whiskline Studio</span>
-        <span class="text-[11px] text-[#43cb9c] font-bold tracking-widest">2026</span>
+        <span class="text-[11px] text-accent font-bold tracking-widest">2026</span>
       </div>
     </div>
   </transition>
@@ -61,7 +61,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
   position: fixed; inset: 0; z-index: 1100; overflow: hidden;
   /* brilho estático (o GlowBackground animado pesava na hora de abrir e travava a animação) */
   background:
-    radial-gradient(42rem 42rem at -10% -5%, rgba(67, 203, 156, .22), transparent 70%),
+    radial-gradient(42rem 42rem at -10% -5%, rgb(var(--wl-accent-rgb) / .22), transparent 70%),
     radial-gradient(36rem 36rem at 110% 35%, rgba(54, 168, 128, .18), transparent 70%),
     radial-gradient(30rem 30rem at 40% 105%, rgba(106, 229, 187, .12), transparent 70%),
     #07110d;
@@ -71,13 +71,13 @@ const onLinkClick = (e: Event, item: NavLink) => {
   color: rgba(255, 255, 255, .55); text-decoration: none; border: 1px solid transparent;
   transition: background .3s, color .3s, border-color .3s;
 }
-.nav-link .num { font-size: .75rem; font-weight: 700; color: rgba(67, 203, 156, .6); width: 1.6rem; }
+.nav-link .num { font-size: .75rem; font-weight: 700; color: rgb(var(--wl-accent-rgb) / .6); width: 1.6rem; }
 .nav-link .label { font-size: clamp(1.9rem, 7.5vw, 2.6rem); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
-.nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: #43cb9c; color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
-.nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px #43cb9c; opacity: 0; transition: opacity .3s; }
+.nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: var(--wl-accent); color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
+.nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: var(--wl-accent); box-shadow: 0 0 12px var(--wl-accent); opacity: 0; transition: opacity .3s; }
 .nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
 .nav-link.active .dot { opacity: 1; }
-.nav-link:active { background: rgba(67, 203, 156, .12); }
+.nav-link:active { background: rgb(var(--wl-accent-rgb) / .12); }
 
 /* abertura: circulo que cresce a partir do botao + itens entrando em cascata */
 /* o clip-path só existe durante a animação: com o menu aberto não sobra máscara na tela inteira */

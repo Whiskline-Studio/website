@@ -19,16 +19,16 @@ useSeo({ title: () => t('labsPage.title'), description: () => t('seo.labs.descri
             <section class="mb-20 relative max-w-6xl mx-auto">
                 <div class="flex flex-wrap items-center gap-3 mb-8">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#43cb9c] shadow-[0_0_10px_#43cb9c]"></span>
-                        <span class="text-[11px] font-bold text-[#43cb9c] uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_10px_rgb(var(--wl-accent-rgb))]"></span>
+                        <span class="text-[11px] font-bold text-accent uppercase tracking-[0.25em]">{{ t('nav.labs') }}</span>
                     </div>
-                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#43cb9c]/10 border border-[#43cb9c]/25 text-[11px] font-bold uppercase tracking-[0.2em] text-[#43cb9c]">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
                         {{ experimentList.length }} {{ t('labsPage.activeExperiments') }}
                     </div>
                 </div>
 
                 <h2 class="text-6xl md:text-8xl font-black uppercase italic tracking-tighter text-white leading-[0.9] mb-6">
-                    {{ t('labsPage.title') }}<span class="text-[#43cb9c]">.</span>
+                    {{ t('labsPage.title') }}<span class="text-accent">.</span>
                 </h2>
                 <p class="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed">
                     {{ t('labsPage.subtitle') }}

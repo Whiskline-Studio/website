@@ -81,7 +81,7 @@ const { isVisible: listVisible } = useAnimateOnScroll(listRef);
                     <p class="text-gray-300 mb-6">{{ t('community.logs.error') }}</p>
                     <button
                         type="button"
-                        class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-[#43cb9c]/50 hover:text-[#43cb9c] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#43cb9c]"
+                        class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
                         @click="reload()"
                     >
                         {{ t('community.logs.retry') }}

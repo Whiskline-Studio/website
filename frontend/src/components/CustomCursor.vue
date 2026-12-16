@@ -77,20 +77,20 @@ onUnmounted(() => {
 .pos { position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none; will-change: transform; }
 
 .dot, .star { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px rgba(67, 203, 156, .8); }
-.star { width: 22px; height: 22px; opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-45deg); filter: drop-shadow(0 0 6px rgba(67, 203, 156, .9)); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wl-accent); box-shadow: 0 0 12px rgb(var(--wl-accent-rgb) / .8); }
+.star { width: 22px; height: 22px; opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-45deg); filter: drop-shadow(0 0 6px rgb(var(--wl-accent-rgb) / .9)); }
 
 .c-ring {
     position: absolute; left: 0; top: 0; width: 34px; height: 34px; transform: translate(-50%, -50%);
-    border-radius: 50%; border: 1.5px solid rgba(67, 203, 156, .55);
+    border-radius: 50%; border: 1.5px solid rgb(var(--wl-accent-rgb) / .55);
     background: rgba(255, 255, 255, .03); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
     transition: width .35s cubic-bezier(.34, 1.4, .64, 1), height .35s cubic-bezier(.34, 1.4, .64, 1), background .3s, border-color .3s;
 }
 
-.hover .c-ring { width: 56px; height: 56px; background: rgba(67, 203, 156, .16); border-color: rgba(67, 203, 156, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hover .c-ring { width: 56px; height: 56px; background: rgb(var(--wl-accent-rgb) / .16); border-color: rgb(var(--wl-accent-rgb) / .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .hover .dot { transform: translate(-50%, -50%) scale(0); }
 .hover .star { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-.down .c-ring { width: 24px; height: 24px; background: rgba(67, 203, 156, .3); }
+.down .c-ring { width: 24px; height: 24px; background: rgb(var(--wl-accent-rgb) / .3); }
 .down.hover .c-ring { width: 44px; height: 44px; }
 
 @media (prefers-reduced-motion: reduce) { .c-ring, .dot, .star { transition: none; } }

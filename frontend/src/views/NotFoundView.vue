@@ -78,7 +78,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
             </div>
 
             <h1 class="text-4xl md:text-6xl font-black uppercase italic text-white mt-8 mb-4 leading-none tracking-tighter">
-                {{ t('notFound.title') }}<span class="text-[#43cb9c]">.</span>
+                {{ t('notFound.title') }}<span class="text-accent">.</span>
             </h1>
             
             <p class="text-gray-400 max-w-md mb-12 font-light text-lg leading-relaxed">
@@ -87,7 +87,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
             </p>
 
             <router-link to="/"
-                class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-white hover:skew-x-[-10deg] shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 <span class="relative z-10">{{ t('notFound.buttonBack') }}</span>
                 <svg class="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -96,26 +96,26 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
 
             <div class="mt-10 w-full flex flex-col items-center">
                 <button v-if="!playing && !finished" type="button" @click="start"
-                    class="font-mono text-[11px] uppercase tracking-[0.3em] text-[#43cb9c] border border-[#43cb9c]/40 rounded-xl px-8 py-4 hover:bg-[#43cb9c]/10 transition-colors">
+                    class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent border border-accent/40 rounded-xl px-8 py-4 hover:bg-accent/10 transition-colors">
                     <span class="text-red-500">●</span> {{ t('game.play') }}
                 </button>
 
                 <div v-if="playing || finished" class="w-[min(92vw,640px)]">
-                    <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] mb-3">
+                    <div class="flex justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-accent mb-3">
                         <span>{{ t('game.score') }}: {{ score }}</span>
                         <span class="text-white/40">{{ t('game.best') }}: {{ best }}</span>
                         <span>{{ timeLeft }}s</span>
                     </div>
-                    <div ref="arena" class="arena relative h-[300px] rounded-2xl border border-dashed border-[#43cb9c]/40 bg-[#07110d]/80 overflow-hidden"
+                    <div ref="arena" class="arena relative h-[300px] rounded-2xl border border-dashed border-accent/40 bg-[#07110d]/80 overflow-hidden"
                         :class="{ 'cursor-crosshair': playing }">
                         <div ref="catEl" class="absolute bottom-[-18px] left-1/2 -translate-x-1/2 w-24 pointer-events-none"><MascotCat mood="wide" :look-x="look.x" :look-y="look.y" :burst="burst" /></div>
                         <button v-if="playing" type="button" class="dot" :style="{ transform: `translate(${dot.x - 16}px, ${dot.y - 16}px)` }"
                             aria-label="laser" @pointerdown.prevent="hit"></button>
                         <div v-if="finished" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
                             <div class="text-3xl font-black italic uppercase text-white">{{ score }} {{ t('game.points') }}</div>
-                            <div v-if="newRecord" class="font-mono text-[11px] tracking-[0.3em] text-[#43cb9c] uppercase">{{ t('game.record') }}</div>
+                            <div v-if="newRecord" class="font-mono text-[11px] tracking-[0.3em] text-accent uppercase">{{ t('game.record') }}</div>
                             <button type="button" @click="start"
-                                class="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-black bg-white rounded-xl px-8 py-3 hover:bg-[#43cb9c] transition-colors">{{ t('game.again') }}</button>
+                                class="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-black bg-white rounded-xl px-8 py-3 hover:bg-accent transition-colors">{{ t('game.again') }}</button>
                         </div>
                     </div>
                     <p v-if="playing" class="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-white/30">{{ t('game.hint') }}</p>
@@ -177,7 +177,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
 
 .glitch::before {
     left: 4px;
-    text-shadow: -3px 0 #43cb9c;
+    text-shadow: -3px 0 var(--wl-accent);
     clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
     animation: glitch-anim-1 2s infinite linear alternate-reverse;
     opacity: 0.8;

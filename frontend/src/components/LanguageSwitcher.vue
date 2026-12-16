@@ -35,8 +35,8 @@ onClickOutside(switcherRef, () => {
     <button
       type="button"
       @click.stop="isOpen = !isOpen"
-      class="w-full flex items-center justify-between px-4 py-2 bg-white/5 border border-white/10 text-white transition-all duration-300 hover:bg-[#43cb9c] hover:text-black group select-none"
-      :class="{ 'bg-[#43cb9c] text-black skew-x-[-6deg]': isOpen }"
+      class="w-full flex items-center justify-between px-4 py-2 bg-white/5 border border-white/10 text-white transition-all duration-300 hover:bg-accent hover:text-black group select-none"
+      :class="{ 'bg-accent text-black skew-x-[-6deg]': isOpen }"
     >
       <div class="flex flex-col items-start leading-none pointer-events-none">
         <span class="font-mono text-[8px] uppercase tracking-widest opacity-50">System_Lang</span>
@@ -58,15 +58,15 @@ onClickOutside(switcherRef, () => {
 
     <transition name="dropdown-glitch">
       <div v-if="isOpen" class="rounded-xl absolute bottom-full mb-2 w-full z-[110]">
-        <ul class="bg-[#0a0a0a] border border-[#43cb9c]/30 shadow-[0_0_20px_rgba(67,203,156,0.15)] overflow-hidden">
+        <ul class="bg-[#0a0a0a] border border-accent/30 shadow-[0_0_20px_rgb(var(--wl-accent-rgb)/0.15)] overflow-hidden">
           <li v-for="lang in languages" :key="lang.code" class="list-none">
             <button
               type="button"
               @click="setLanguage(lang.code)"
-              class="w-full flex flex-col items-start px-4 py-3 text-white transition-all duration-200 hover:bg-[#43cb9c]/10 group/item relative overflow-hidden text-left"
-              :class="{ 'border-l-4 border-[#43cb9c] bg-[#43cb9c]/5': currentLocale === lang.code }"
+              class="w-full flex flex-col items-start px-4 py-3 text-white transition-all duration-200 hover:bg-accent/10 group/item relative overflow-hidden text-left"
+              :class="{ 'border-l-4 border-accent bg-accent/5': currentLocale === lang.code }"
             >
-              <span class="font-mono text-[7px] text-[#43cb9c] tracking-[0.3em] mb-1">{{ lang.label }}</span>
+              <span class="font-mono text-[7px] text-accent tracking-[0.3em] mb-1">{{ lang.label }}</span>
               <div class="flex items-center justify-between w-full">
                   <span class="font-black uppercase italic tracking-tighter text-sm group-hover/item:translate-x-1 transition-transform">
                     {{ lang.name }}
