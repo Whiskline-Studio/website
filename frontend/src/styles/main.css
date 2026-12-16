@@ -48,9 +48,14 @@ html {
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
 .nav-vt { view-transition-name: nav; }
 ::view-transition-old(root) { animation: pt-out var(--duration-fast) var(--ease-smooth-out) both; }
-::view-transition-new(root) { animation: pt-in var(--duration-slow) var(--ease-smooth-out) both; }
+::view-transition-new(root) {
+    animation: pt-in 500ms var(--ease-smooth-out) both;
+    /* revelacao circular com borda esfumada a partir do clique (--vt-x/--vt-y, ver usePageTransition) */
+    mask-image: radial-gradient(circle at var(--vt-x, 50%) var(--vt-y, 50%), #000 calc(var(--vt-r) - 35%), transparent var(--vt-r));
+}
+@property --vt-r { syntax: '<percentage>'; inherits: false; initial-value: 150%; }
 @keyframes pt-out { to { opacity: 0; filter: blur(4px); } }
-@keyframes pt-in { from { opacity: 0; filter: blur(4px); transform: translateY(10px); } }
+@keyframes pt-in { from { opacity: 0; filter: blur(4px); --vt-r: 0%; } to { --vt-r: 150%; } }
 
 /* skeleton de imagem (v-img-skeleton): shimmer na própria <img> até ela carregar */
 .img-skeleton {

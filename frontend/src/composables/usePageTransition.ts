@@ -7,6 +7,23 @@ type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => Promise<v
 
 let finish: (() => void) | null = null;
 
+// guarda o ponto do clique (ou o centro do link, se foi pelo teclado): a pagina nova se revela a partir dele
+if (typeof window !== 'undefined') {
+    document.addEventListener('click', (e) => {
+        let x = e.clientX;
+        let y = e.clientY;
+        const link = (e.target as Element | null)?.closest?.('a');
+        if (link && x === 0 && y === 0) {
+            const r = link.getBoundingClientRect();
+            x = r.left + r.width / 2;
+            y = r.top + r.height / 2;
+        }
+        const style = document.documentElement.style;
+        style.setProperty('--vt-x', `${Math.round(x)}px`);
+        style.setProperty('--vt-y', `${Math.round(y)}px`);
+    }, { capture: true, passive: true });
+}
+
 const supported = () =>
     typeof (document as ViewTransitionDoc).startViewTransition === 'function' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
