@@ -40,7 +40,17 @@ html {
 
 /* durante a cobertura da transicao, congela as animacoes da pagina para liberar a GPU */
 .is-offscreen, .is-offscreen *, .is-offscreen *::before, .is-offscreen *::after { animation-play-state: paused !important; }
-html.pt-cover main *, html.pt-cover main *::before, html.pt-cover main *::after { animation-play-state: paused !important; }
+
+/* transicao de pagina (View Transitions, ver usePageTransition): usa so a "foto" da viewport (leve);
+   a navbar tem nome proprio para ficar parada */
+/* fundo entre as duas "fotos": verde da marca com um brilho mint (antes aparecia branco) */
+::view-transition { background: radial-gradient(70% 60% at 50% 100%, rgba(67, 203, 156, .22), transparent 70%), #07110d; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+.nav-vt { view-transition-name: nav; }
+::view-transition-old(root) { animation: pt-out var(--duration-fast) var(--ease-smooth-out) both; }
+::view-transition-new(root) { animation: pt-in var(--duration-slow) var(--ease-smooth-out) both; }
+@keyframes pt-out { to { opacity: 0; filter: blur(4px); } }
+@keyframes pt-in { from { opacity: 0; filter: blur(4px); transform: translateY(10px); } }
 
 /* skeleton de imagem (v-img-skeleton): shimmer na própria <img> até ela carregar */
 .img-skeleton {

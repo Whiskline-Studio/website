@@ -1,30 +1,36 @@
-import { ref } from 'vue';
+import { nextTick } from 'vue';
 
-type TransitionPhase = 'idle' | 'in' | 'out';
-export const transitionPhase = ref<TransitionPhase>('idle');
-export const transitionDir = ref<'forward' | 'back'>('forward');
+// Transicao de pagina com a View Transitions API: o navegador guarda uma "foto" da pagina atual,
+// monta a nova por baixo e faz o crossfade, sem nunca mostrar tela vazia.
+// Sem suporte (ou com prefers-reduced-motion) a troca e instantanea.
+type ViewTransitionDoc = Document & { startViewTransition?: (cb: () => Promise<void> | void) => unknown };
 
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer = 0;
+let finish: (() => void) | null = null;
 
-// cobre a tela (o gato corre) e resolve quando ela estiver coberta
-export function coverScreen(dir: 'forward' | 'back' = 'forward'): Promise<void> {
-    if (reduced()) return Promise.resolve();
-    transitionDir.value = dir;
-    // pausa as animacoes pesadas da pagina enquanto cobre, para a transicao rodar a 60fps
-    document.documentElement.classList.add('pt-cover');
-    clearTimeout(timer);
-    transitionPhase.value = 'in';
-    return new Promise((r) => setTimeout(r, 650));
+const supported = () =>
+    typeof (document as ViewTransitionDoc).startViewTransition === 'function' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// resolve quando o navegador ja guardou a foto da pagina atual; a navegacao segue depois disso
+export function coverScreen(): Promise<void> {
+    if (!supported()) return Promise.resolve();
+    return new Promise((resolve) => {
+        (document as ViewTransitionDoc).startViewTransition!(() => {
+            resolve();
+            // mantem a foto antiga ate a pagina nova montar (revealScreen)
+            return new Promise<void>((done) => {
+                finish = done;
+                setTimeout(revealScreen, 1500); // seguranca: nunca deixa a tela presa
+            });
+        });
+    });
 }
 
-// revela a nova pagina (o gato sai pelo outro lado)
+// a pagina nova ja esta montada: libera o crossfade
 export function revealScreen() {
-    if (transitionPhase.value !== 'in') return;
-    // espera a nova pagina montar (2 frames + folga) antes de iniciar a saida, senao trava
-    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
-        document.documentElement.classList.remove('pt-cover');
-        transitionPhase.value = 'out';
-        timer = window.setTimeout(() => (transitionPhase.value = 'idle'), 1150);
-    }, 160)));
+    if (!finish) return;
+    const done = finish;
+    finish = null;
+    // nao usar requestAnimationFrame aqui: com a renderizacao suspensa pela transicao ele nunca dispara
+    nextTick(done);
 }

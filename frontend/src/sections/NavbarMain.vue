@@ -21,7 +21,7 @@ watch(isOpen, (val) => {
 <template>
   <div>
     <header
-      class="fixed left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] z-50 flex items-center border header-enter-animation"
+      class="fixed left-1/2 -translate-x-1/2 w-[92%] md:w-[90%] z-50 flex items-center border header-enter-animation nav-vt"
       :class="[
         shrunk ? 'top-3 lg:max-w-4xl rounded-full px-3 py-1.5' : 'top-5 max-w-7xl rounded-2xl p-2 md:p-3',
         isScrolled || route.name !== 'home' ? 'bg-[#07110d]/90 shadow-2xl' : 'bg-white/[0.08] border-white/10'
