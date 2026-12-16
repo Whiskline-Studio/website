@@ -53,7 +53,7 @@ const chipBase =
         <li v-for="item in items" :key="item.key" class="mb-6 break-inside-avoid">
           <button
             type="button"
-            class="group block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] text-left transition-colors duration-300 hover:border-[var(--wl-mint)]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--wl-mint)]"
+            class="group block w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] text-left transition-[border-color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-[var(--wl-mint)]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--wl-mint)]"
             :aria-label="t('community.vault.view', { title: item.title, format: t(`community.vault.format.${item.format}`) })"
             @click="selected = item"
           >
@@ -65,7 +65,7 @@ const chipBase =
               :height="item.height"
               loading="lazy"
               decoding="async"
-              class="h-auto w-full"
+              class="h-auto w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-smooth-out)] motion-reduce:transition-none group-hover:scale-[1.03]"
               :class="item.format === 'mobile' ? 'mx-auto max-w-[16rem]' : ''"
             />
             <span class="flex items-center justify-between gap-3 px-4 py-3">

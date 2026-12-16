@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watchEffect } from "vue";
 import { useTranslations } from "../composables/useTranslations";
+import CodeSlots from "./vue-bits/CodeSlots.vue";
 import { PIN_MAX, PIN_MIN, useStudioAuth } from "../composables/useStudioAuth";
 
 const { t } = useTranslations();
@@ -25,11 +26,6 @@ watchEffect(() => {
   }
 });
 onBeforeUnmount(() => window.clearInterval(timer));
-
-const digitsOnly = (event: Event, target: "pin" | "confirm") => {
-  const value = (event.target as HTMLInputElement).value.replace(/\D/g, "").slice(0, PIN_MAX);
-  (target === "pin" ? pin : confirm).value = value;
-};
 
 async function submit() {
   error.value = "";
@@ -62,8 +58,8 @@ const reset = () => {
   error.value = "";
 };
 
-const input =
-  "w-full rounded-xl border border-white/15 bg-black/30 px-4 py-3 font-mono text-lg tracking-[0.4em] text-white placeholder:text-white/30 focus:border-[var(--wl-mint)] focus:outline-none";
+// casas do PIN (Code Slots, Vue Bits) nas cores Carbono/Neo-Mint
+const slotProps = { length: PIN_MAX, mask: true, slotSize: 40, gap: 6, slotColor: "rgba(255,255,255,0.08)", accentColor: "#43cb9c", digitColor: "#07110d", inkColor: "#ffffff", dangerColor: "#fbbf24" } as const;
 </script>
 
 <template>
@@ -75,16 +71,16 @@ const input =
       {{ t("community.studio.setupHint", { min: PIN_MIN, max: PIN_MAX }) }}
     </p>
 
-    <label class="mb-2 block font-mono text-[11px] uppercase tracking-widest text-[var(--wl-mint)]" for="studio-pin">
+    <p class="mb-2 block font-mono text-[11px] uppercase tracking-widest text-[var(--wl-mint)]">
       {{ t("community.studio.pinLabel") }}
-    </label>
-    <input id="studio-pin" :value="pin" type="password" inputmode="numeric" autocomplete="off" :disabled="busy || locked" :class="input" @input="digitsOnly($event, 'pin')" />
+    </p>
+    <CodeSlots v-bind="slotProps" :value="pin" :status="error ? 'error' : 'idle'" :disabled="busy || locked" :aria-label="t('community.studio.pinLabel')" @change="pin = $event" />
 
     <template v-if="!auth.configured.value">
-      <label class="mb-2 mt-4 block font-mono text-[11px] uppercase tracking-widest text-[var(--wl-mint)]" for="studio-pin-confirm">
+      <p class="mb-2 mt-4 block font-mono text-[11px] uppercase tracking-widest text-[var(--wl-mint)]">
         {{ t("community.studio.confirmLabel") }}
-      </label>
-      <input id="studio-pin-confirm" :value="confirm" type="password" inputmode="numeric" autocomplete="off" :disabled="busy" :class="input" @input="digitsOnly($event, 'confirm')" />
+      </p>
+      <CodeSlots v-bind="slotProps" :value="confirm" :disabled="busy" :aria-label="t('community.studio.confirmLabel')" @change="confirm = $event" />
     </template>
 
     <p v-if="locked" role="alert" class="mt-4 text-sm text-amber-300">{{ t("community.studio.errLocked", { s: secondsLeft }) }}</p>

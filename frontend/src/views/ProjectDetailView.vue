@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useTranslations } from "../composables/useTranslations";
 import { useProjectStore } from '../stores/projectStore';
 import { projects } from '../data/projects';
+import SectionKicker from '../components/SectionKicker.vue';
 import { ogImagePath, projectJsonLd } from '../data/seo';
 
 import playstoreIcon from "@/assets/playstore.png";
@@ -33,6 +34,13 @@ onMounted(() => {
 });
 watch(() => route.params.id, () => {
     checkProjectExists();
+});
+
+// destaque da galeria: 2x2 colunas quando sobram 5 miniaturas (6 imagens), largura toda quando a grade fecha sozinha
+const featuredClass = computed(() => {
+    const rest = (project.value?.gallery.length ?? 0) - 1;
+    if (rest < 3) return '';
+    return rest % 3 === 2 ? 'gallery-featured gallery-block' : rest % 3 === 0 ? 'gallery-featured' : '';
 });
 
 const currentIndex = computed(() => project.value ? projects.findIndex(p => p.id === project.value?.id) : -1);
@@ -159,11 +167,11 @@ watch(() => route.path, () => {
                         
                         <div class="space-y-8 relative z-10">
                             <div v-if="currentLocale && project[currentLocale].client">
-                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">.Client</h3>
+                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">{{ t('projectPage.client') }}</h3>
                                 <p class="text-xl font-black italic text-white uppercase">{{ project[currentLocale].client }}</p>
                             </div>
                             <div>
-                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">.Platform</h3>
+                                <h3 class="text-[10px] uppercase tracking-[0.3em] text-[#43cb9c] font-bold mb-1">{{ t('projectPage.platform') }}</h3>
                                 <p class="text-xl font-black italic text-white uppercase">{{ project.platform }}</p>
                             </div>
 
@@ -179,10 +187,7 @@ watch(() => route.path, () => {
                 </aside>
 
                 <div class="lg:col-span-2">
-                    <div class="flex items-center gap-3 mb-4">
-                        <span class="font-mono text-xs text-[#43cb9c] opacity-50 tracking-tighter">PROJECT_FILE</span>
-                        <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
-                    </div>
+                    <SectionKicker :index="1" :total="2" />
                     <h2 class="text-3xl font-black uppercase italic tracking-tighter text-white mb-6 leading-none">
                         {{ t('projectPage.aboutProject') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
@@ -198,12 +203,13 @@ watch(() => route.path, () => {
                         </cite>
                     </div>
 
-                    <h2 v-if="project.gallery.length > 0" class="text-3xl font-black uppercase italic tracking-tighter text-white mt-16 mb-8 leading-none">
+                    <SectionKicker v-if="project.gallery.length > 0" :index="2" :total="2" class="mt-16" />
+                    <h2 v-if="project.gallery.length > 0" class="text-3xl font-black uppercase italic tracking-tighter text-white mb-8 leading-none">
                         {{ t('projectPage.gallery') }}<span class="text-[#43cb9c]">.</span>
                     </h2>
                     <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
                         <img v-for="(img, index) in project.gallery" v-img-skeleton loading="lazy" :key="img" :src="img"
-                            class="gallery-image shadow-2xl" @click="openImage(index)" />
+                            class="gallery-image shadow-2xl" :class="index === 0 ? featuredClass : ''" @click="openImage(index)" />
                     </div>
                 </div>
             </div>
@@ -296,8 +302,11 @@ watch(() => route.path, () => {
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* a primeira imagem ocupa a largura toda e vira o destaque da galeria */
+.gallery-featured { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+@media (min-width: 768px) { .gallery-block { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; height: 100%; } }
 .gallery-image:hover {
-    transform: scale(1.03) translateY(-10px);
+    transform: translateY(-2px);
     border-color: #43cb9c;
     box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 20px rgba(67, 203, 156, 0.2);
 }
@@ -308,10 +317,7 @@ watch(() => route.path, () => {
     background: rgba(5,5,5,0.98);
     backdrop-filter: blur(15px);
     z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: zoom-out;
+    display: flex; align-items: center; justify-content: center; cursor: zoom-out;
 }
 .lightbox-image {
     max-width: 90vw;
@@ -325,12 +331,8 @@ watch(() => route.path, () => {
     color: white;
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.1);
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
     transition: all 0.3s;
 }
 .lightbox-nav-button:hover { background: #43cb9c; color: black; border-color: #43cb9c; transform: scale(1.1); }

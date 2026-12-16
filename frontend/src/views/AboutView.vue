@@ -1,23 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useSeo } from '../composables/useSeo';
 import { useTranslations } from "../composables/useTranslations";
-import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import AuroraBackground from '../components/anims/AuroraBackground.vue';
+import PillarsTimeline from '../components/PillarsTimeline.vue';
+import SectionKicker from '../components/SectionKicker.vue';
+import PlatformsStrip from '../components/PlatformsStrip.vue';
+import AboutStats from '../components/AboutStats.vue';
+import TechMarquee from '../components/TechMarquee.vue';
 import { team } from '../data/team';
 
 const { t } = useTranslations();
-
-const missionRef = ref(null);
-const originRef = ref(null);
-const teamRef = ref(null);
-const pillarsRef = ref(null);
-const ctaRef = ref(null);
-
-const { isVisible: isMissionVisible } = useAnimateOnScroll(missionRef);
-const { isVisible: isOriginVisible } = useAnimateOnScroll(originRef);
-const { isVisible: isTeamVisible } = useAnimateOnScroll(teamRef);
-const { isVisible: arePillarsVisible } = useAnimateOnScroll(pillarsRef);
 
 useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDescription'), breadcrumb: () => [{ name: t('about.title') }] });
 </script>
@@ -30,10 +22,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
             <div class="max-w-6xl mx-auto">
 
                 <section class="mb-32 text-left max-w-4xl">
-                    <div class="flex items-center gap-3 mb-4">
-                        
-                        <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
-                    </div>
+                    <SectionKicker :index="1" />
                     <h1 class="text-5xl md:text-7xl font-black uppercase italic tracking-tighter mb-8 leading-[0.85]"
                         v-html="t('aboutPage.title').replace('Ideias', '<span class=\'text-transparent bg-clip-text bg-gradient-to-r from-[#43cb9c] to-[#36a880] drop-shadow-[0_0_25px_rgba(67,203,156,0.3)]\'>Ideias</span>')">
                     </h1>
@@ -43,9 +32,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                     </p>
                 </section>
 
-                <section ref="missionRef"
-                    class="flex flex-col md:flex-row items-center gap-16 mb-40 transition-all duration-1000 ease-out"
-                    :class="isMissionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'">
+                <section class="flex flex-col md:flex-row items-center gap-16 mb-24">
 
                     <div class="relative group flex-shrink-0">
                         <div
@@ -56,10 +43,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                     </div>
 
                     <div class="text-left">
-                        <div class="flex items-center gap-3 mb-2">
-                            
-                            <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
-                        </div>
+                        <SectionKicker :index="2" />
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white mb-6 leading-none">
                             {{ t('aboutPage.missionTitle') }}
@@ -67,17 +51,19 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                         <p class="text-gray-400 text-lg font-light leading-relaxed max-w-xl">
                             {{ t('aboutPage.missionText') }}
                         </p>
+                        <PlatformsStrip />
                     </div>
                 </section>
 
-                <section ref="originRef" class="mb-40 transition-all duration-1000 ease-out"
-                    :class="isOriginVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'">
+                <section class="mb-40">
+                    <AboutStats />
+                    <TechMarquee />
+                </section>
+
+                <section class="mb-40">
 
                     <div class="mb-12 text-left">
-                        <div class="flex items-center gap-3 mb-2">
-                            
-                            <div class="h-[1px] w-12 bg-[#43cb9c]/30"></div>
-                        </div>
+                        <SectionKicker :index="3" />
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
                             {{ t('aboutPage.originTitle') }}<span class="text-[#43cb9c]">.</span>
@@ -91,10 +77,6 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                 {{ t('aboutPage.originText') }}
                             </p>
 
-                            <div
-                                class="p-6 bg-white/5 border-l-2 border-[#43cb9c] font-mono text-[10px] uppercase tracking-[0.3em] text-[#43cb9c]/60 backdrop-blur-sm">
-                                Data_Reference: Felis catus // Whiskers_Tactile_Module
-                            </div>
                         </div>
 
                         <div class="flex gap-6">
@@ -106,11 +88,8 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
                                     <img v-img-skeleton loading="lazy" decoding="async" src="@/assets/cat1.webp" alt="Ollie"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
-                                    <div
-                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                                        <span class="font-mono text-[10px] text-white/50 uppercase">{{ t('aboutPage.cat1Note') }}</span>
-                                    </div>
                                 </div>
+                                <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{{ t('aboutPage.cat1Note') }}</p>
                             </div>
                             <div class="relative group flex-1 mt-12">
                                 <div
@@ -120,19 +99,16 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                     class="relative overflow-hidden rounded-xl border border-white/10 bg-black aspect-[3/4] shadow-2xl">
                                     <img v-img-skeleton loading="lazy" decoding="async" src="@/assets/cat2.webp" alt="Smoke"
                                         class="w-full h-full object-cover grayscale-2 group-hover:grayscale-0 transition-all duration-700 scale-110 group-hover:scale-100" />
-                                    <div
-                                        class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent">
-                                        <span class="font-mono text-[10px] text-white/50 uppercase">{{ t('aboutPage.cat2Note') }}</span>
-                                    </div>
                                 </div>
+                                <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">{{ t('aboutPage.cat2Note') }}</p>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <section ref="teamRef" class="mb-40 transition-all duration-1000 ease-out"
-                    :class="isTeamVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'">
+                <section class="mb-40">
                     <div class="mb-12 text-left">
+                        <SectionKicker :index="4" />
                         <h2
                             class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white leading-none">
                             {{ t('aboutPage.teamTitle') }}<span class="text-[#43cb9c]">.</span>
@@ -160,44 +136,7 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                     </div>
                 </section>
 
-                <section ref="pillarsRef" class="mb-40">
-                    <div class="mb-20 text-center">
-                        <h2 class="text-4xl md:text-7xl font-black uppercase italic tracking-tighter text-white">{{
-                            t('aboutPage.pillarsTitle') }}</h2>
-                    </div>
-
-                    <div class="relative timeline-container max-w-3xl mx-auto">
-                        <div class="timeline-line-bg"></div>
-                        <div class="timeline-line-animated" :class="arePillarsVisible ? 'is-visible' : ''"></div>
-
-                        <div class="timeline-item left" :class="arePillarsVisible ? 'is-visible' : ''">
-                            <div class="timeline-icon">01</div>
-                            <div class="timeline-content">
-                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
-                                    t('aboutPage.pillar1Title') }}</h3>
-                                <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar1Text') }}</p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item right" :class="arePillarsVisible ? 'is-visible' : ''">
-                            <div class="timeline-icon">02</div>
-                            <div class="timeline-content text-left">
-                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
-                                    t('aboutPage.pillar2Title') }}</h3>
-                                <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar2Text') }}</p>
-                            </div>
-                        </div>
-
-                        <div class="timeline-item left" :class="arePillarsVisible ? 'is-visible' : ''">
-                            <div class="timeline-icon">03</div>
-                            <div class="timeline-content">
-                                <h3 class="text-xl font-black uppercase italic text-[#43cb9c] mb-2">{{
-                                    t('aboutPage.pillar3Title') }}</h3>
-                                <p class="text-gray-400 font-light text-sm">{{ t('aboutPage.pillar3Text') }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                <PillarsTimeline />
 
                 <section class="text-center py-20 border-t border-white/5">
                     <h2 class="text-4xl md:text-6xl font-black uppercase italic tracking-tighter text-white mb-6">{{
@@ -205,7 +144,8 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                     <p class="text-gray-500 text-lg mb-12 font-light max-w-xl mx-auto">{{ t('aboutPage.ctaSubtitle') }}
                     </p>
 
-                    <router-link to="/projeto/tales-of-bloomrise"
+                    <div class="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                    <router-link :to="{ path: '/', hash: '#portfolio' }"
                         class="group relative rounded-lg  inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgba(67,203,156,0.4)]">
                         <span class="relative z-10">{{ t('aboutPage.ctaButton') }}</span>
                         <svg class="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" fill="none"
@@ -214,6 +154,11 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
                                 d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
                     </router-link>
+                    <router-link :to="{ path: '/', hash: '#contato' }"
+                        class="inline-flex items-center gap-4 rounded-lg border border-white/15 px-12 py-5 text-xs font-black uppercase italic tracking-widest text-white transition-all duration-[var(--duration-fast)] hover:border-[#43cb9c] hover:text-[#43cb9c]">
+                        {{ t('aboutPage.ctaContact') }}
+                    </router-link>
+                </div>
                 </section>
             </div>
         </div>
@@ -291,128 +236,5 @@ useSeo({ title: () => t('about.title'), description: () => t('aboutPage.metaDesc
 .grayscale-2 {
     --tw-grayscale: grayscale(60%);
     filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
-}
-
-.timeline-container {
-    position: relative;
-    padding: 40px 0;
-}
-
-.timeline-line-bg {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateX(-50%);
-}
-
-.timeline-line-animated {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    width: 2px;
-    background: #43cb9c;
-    transform: translateX(-50%);
-    height: 0;
-    transition: height 1.5s cubic-bezier(0.7, 0, 0.3, 1);
-}
-
-.timeline-line-animated.is-visible {
-    height: 100%;
-}
-
-.timeline-item {
-    position: relative;
-    width: 50%;
-    margin-bottom: 80px;
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
-}
-
-.timeline-item.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.timeline-item.left {
-    left: 0;
-    padding-right: 60px;
-    text-align: right;
-}
-
-.timeline-item.right {
-    left: 50%;
-    padding-left: 60px;
-    text-align: left;
-}
-
-.timeline-icon {
-    position: absolute;
-    top: 0;
-    width: 40px;
-    height: 40px;
-    background: #050505;
-    border: 2px solid #43cb9c;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    font-family: monospace;
-    font-weight: bold;
-    color: #43cb9c;
-    box-shadow: 0 0 15px rgba(67, 203, 156, 0.3);
-}
-
-.timeline-item.left .timeline-icon {
-    right: -20px;
-}
-
-.timeline-item.right .timeline-icon {
-    left: -20px;
-}
-
-.timeline-content {
-    padding: 30px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 1rem;
-    transition: all 0.4s;
-}
-
-.timeline-item:hover .timeline-content {
-    border-color: #43cb9c;
-    background: rgba(67, 203, 156, 0.03);
-    transform: scale(1.02);
-}
-
-@media (max-width: 768px) {
-
-    .timeline-line-bg,
-    .timeline-line-animated {
-        left: 20px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        padding-left: 50px;
-        padding-right: 0;
-        text-align: left;
-    }
-
-    .timeline-item.right {
-        left: 0;
-    }
-
-    .timeline-icon {
-        left: 0;
-    }
-
-    .timeline-item.left .timeline-icon {
-        left: 0;
-    }
 }
 </style>

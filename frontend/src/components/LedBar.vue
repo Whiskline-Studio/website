@@ -12,8 +12,7 @@
 
 .led-bar {
     bottom: 0rem;
-    width: 64rem;
-    max-width: 90%;
+    width: 100%;
     height: 0.25rem;
     background-color: #43cb9c;
     box-shadow: 0 0 10px #43cb9c, 0 0 20px #43cb9c;

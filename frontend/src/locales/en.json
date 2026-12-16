@@ -36,7 +36,12 @@
         "card2Text": "Websites with sophisticated design, high performance, and a focus on the best user experience.",
         "card3Title": "Efficient Apps",
         "card3Text": "Intuitive and functional applications, combining technology and design for practical and engaging solutions.",
-        "seeMore": "Learn More About Us"
+        "seeMore": "Learn More About Us",
+        "stats": {
+            "projects": "projects",
+            "experiments": "experiments",
+            "languages": "languages"
+        }
     },
     "portfolio": {
         "title": "Portfolio",
@@ -52,7 +57,18 @@
         "formMessageProject": "Describe your idea...",
         "formMessageBug": "Describe the issue in detail...",
         "buttonSend": "Send Message",
-        "buttonSending": "Sending..."
+        "buttonSending": "Sending...",
+        "folderLabel": "What do you need?",
+        "folderSub": "Pick a topic",
+        "folderGames": "Games",
+        "folderSites": "Websites",
+        "folderApps": "Apps",
+        "folderDesign": "UI/UX",
+        "starterGames": "I'd like to talk about a game: ",
+        "starterSites": "I'd like to talk about a website: ",
+        "starterApps": "I'd like to talk about an app: ",
+        "starterDesign": "I'd like to talk about a UI/UX project: ",
+        "orEmail": "Prefer email? Write to"
     },
     "footer": {
         "description": "Creating unique digital experiences that connect people and ideas through games, websites, and applications.",
@@ -114,6 +130,8 @@
         "ctaTitle": "Like our philosophy?",
         "ctaSubtitle": "Explore the worlds we've created and see our passion in action.",
         "ctaButton": "See Our Projects",
+        "ctaContact": "Talk to us",
+        "platformsLabel": "Published on",
         "metaDescription": "At Whiskline Studio, we believe that games and applications are more than just code; they are forms of art. Our philosophy is simple: to create fair and polished digital experiences, where every detail is carefully designed to surprise and respect the time of those who play and use our products.",
         "originTitle": "The Cats Behind the Name",
         "originText": "Ollie and Smoke are the cats that inspired the studio's name and identity. Whiskline comes from the fusion of Whiskers and Line: a tribute to the precision of feline senses applied to software development. The little cat in our icon was born from that inspiration.",
@@ -309,6 +327,8 @@
             "vault": "Official wallpapers and a terminal to send bugs and suggestions."
         },
         "hub": {
+            "units": { "updates": "updates", "archives": "guides", "vault": "wallpapers" },
+            "unitsOne": { "updates": "update", "archives": "guide", "vault": "wallpaper" },
             "featured": "Featured",
             "library": "Library",
             "explore": "Explore",

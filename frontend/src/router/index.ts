@@ -50,16 +50,16 @@ const router = createRouter({
     },
 });
 
-let lastPos: number | undefined = history.state?.position;
 router.beforeEach(async (to, from) => {
     if (from === START_LOCATION || to.path === from.path) return;
-    const pos: number | undefined = history.state?.position;
-    // ao voltar (botao voltar do navegador), o estado do historico ja aponta para uma posicao anterior
-    const back = pos !== undefined && lastPos !== undefined && pos < lastPos;
-    await coverScreen(back ? 'back' : 'forward');
+    // carrega a pagina nova enquanto a tela e coberta, em vez de esperar a cobertura acabar
+    const loads = to.matched.map((r) => {
+        const c = r.components?.default;
+        return typeof c === 'function' ? (c as () => Promise<unknown>)().catch(() => undefined) : undefined;
+    });
+    await Promise.all([coverScreen(), ...loads]);
 });
 router.afterEach(() => {
-    lastPos = history.state?.position;
     revealScreen();
 });
 router.onError(() => revealScreen());

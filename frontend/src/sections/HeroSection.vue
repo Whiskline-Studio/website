@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { useTranslations } from "../composables/useTranslations";
-import { ref } from 'vue';
+import { defineAsyncComponent, ref } from 'vue';
 import { useAnimateOnScroll } from '../composables/useAnimateOnScroll';
 import GlowBackground from '../components/anims/GlowBackground.vue';
+const Aurora = defineAsyncComponent(() => import('../components/vue-bits/Aurora.vue'));
+// rampa Carbono/Neo-Mint (brand-kit cores.css)
+const auroraStops = ['#36a880', '#43cb9c', '#6ae5bb'];
 const sectionRef = ref(null);
 const { isVisible } = useAnimateOnScroll(sectionRef);
 
@@ -69,12 +72,8 @@ const scrollToSection = (id: string) => {
       </a>
     </div>
 
-    <div
-      class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full max-w-screen-lg h-96 rounded-full pointer-events-none">
-      <div
-        class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-[#43cb9c]/60 via-[#36a880]/40 to-transparent rounded-full blur-3xl animate-pulse-halo">
-      </div>
-    </div>
+    <Aurora class="!absolute inset-x-0 bottom-0 z-0 h-[50%] pointer-events-none" direction="bottom" :color-stops="auroraStops"
+      :height="0.35" :brightness="0.7" :glow="0.3" :opacity="0.6" :mouse-interaction="false" />
     <div
       class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 animate-bounce">
       <span class="text-[10px] uppercase tracking-[0.2em] text-white">Scroll</span>
@@ -204,21 +203,4 @@ const scrollToSection = (id: string) => {
   }
 }
 
-@keyframes pulse-halo {
-
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scaleX(1) scaleY(0.9);
-  }
-
-  50% {
-    opacity: 0.7;
-    transform: scaleX(1) scaleY(1.1);
-  }
-}
-
-.animate-pulse-halo {
-  animation: pulse-halo 2s infinite;
-}
 </style>

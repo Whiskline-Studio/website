@@ -36,7 +36,12 @@
         "card2Text": "Websites com design sofisticado, alta performance e foco na melhor experiência do usuário.",
         "card3Title": "Apps Eficientes",
         "card3Text": "Aplicativos intuitivos e funcionais, combinando tecnologia e design para soluções práticas e envolventes.",
-        "seeMore": "Saiba Mais Sobre Nós"
+        "seeMore": "Saiba Mais Sobre Nós",
+        "stats": {
+            "projects": "projetos",
+            "experiments": "experimentos",
+            "languages": "idiomas"
+        }
     },
     "portfolio": {
         "title": "Portfólio",
@@ -52,7 +57,18 @@
         "formMessageProject": "Descreva sua ideia...",
         "formMessageBug": "Descreva o problema em detalhes...",
         "buttonSend": "Enviar Mensagem",
-        "buttonSending": "Enviando..."
+        "buttonSending": "Enviando...",
+        "folderLabel": "Do que você precisa?",
+        "folderSub": "Escolha um assunto",
+        "folderGames": "Jogos",
+        "folderSites": "Sites",
+        "folderApps": "Apps",
+        "folderDesign": "UI/UX",
+        "starterGames": "Quero conversar sobre um jogo: ",
+        "starterSites": "Quero conversar sobre um site: ",
+        "starterApps": "Quero conversar sobre um aplicativo: ",
+        "starterDesign": "Quero conversar sobre um projeto de UI/UX: ",
+        "orEmail": "Prefere e-mail? Escreva para"
     },
     "footer": {
         "description": "Criando experiências digitais únicas que conectam pessoas e ideias através de jogos, sites e aplicativos.",
@@ -114,6 +130,8 @@
         "ctaTitle": "Gostou da nossa filosofia?",
         "ctaSubtitle": "Explore os mundos que criámos e veja a nossa paixão em ação.",
         "ctaButton": "Veja Nossos Projetos",
+        "ctaContact": "Fale com a gente",
+        "platformsLabel": "Publicado em",
         "metaDescription": "Na Whiskline Studio, transformamos ideias em experiências digitais únicas. Desenvolvemos jogos, sites e aplicativos com foco em design moderno, performance otimizada e interações que encantam e envolvem os usuários.",
         "originTitle": "Os gatos por trás do nome",
         "originText": "Ollie e Smoke são os gatos que inspiraram o nome e a identidade do estúdio. Whiskline nasce da fusão entre Whiskers (bigodes) e Line (linha): uma homenagem à precisão dos sentidos felinos aplicada ao desenvolvimento. O gatinho do nosso ícone nasceu dessa inspiração.",
@@ -309,6 +327,8 @@
             "vault": "Wallpapers oficiais e um terminal para enviar bugs e sugestões."
         },
         "hub": {
+            "units": { "updates": "novidades", "archives": "guias", "vault": "wallpapers" },
+            "unitsOne": { "updates": "novidade", "archives": "guia", "vault": "wallpaper" },
             "featured": "Destaque",
             "library": "Biblioteca",
             "explore": "Explorar",

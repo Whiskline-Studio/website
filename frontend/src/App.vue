@@ -8,7 +8,6 @@ const LanguageModal = defineAsyncComponent(() => import('./components/LanguageMo
 import { useTranslations } from './composables/useTranslations';
 const WhisklineCLI = defineAsyncComponent(() => import('./components/WhisklineCLI.vue'));
 import CustomCursor from './components/CustomCursor.vue';
-import PageTransition from './components/PageTransition.vue';
 const BackToTop = defineAsyncComponent(() => import('./components/BackToTop.vue'));
 const MascotGuide = defineAsyncComponent(() => import('./components/MascotGuide.vue'));
 const ConsentBanner = defineAsyncComponent(() => import('./components/ConsentBanner.vue'));
@@ -44,7 +43,6 @@ const handleLanguageSelect = (lang: "pt" | "en"| "es") => {
   
     <WhisklineCLI />
     <CustomCursor />
-    <PageTransition />
   <LanguageModal
   v-if="showLanguageModal"
   @selectLanguage="handleLanguageSelect"

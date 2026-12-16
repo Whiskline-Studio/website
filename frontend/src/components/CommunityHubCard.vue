@@ -6,6 +6,7 @@ import BaseCard from "./BaseCard.vue";
 defineProps<{
   section: CommunitySection;
   index: number;
+  count?: number;
 }>();
 
 const { t } = useTranslations();
@@ -62,8 +63,12 @@ const icons = {
       <h2 class="relative text-3xl font-black uppercase italic tracking-tighter leading-none mb-4">
         {{ t(section.titleKey) }}
       </h2>
-      <p class="relative text-gray-300 leading-relaxed mb-8">
+      <p class="relative text-gray-300 leading-relaxed mb-6">
         {{ t(section.descKey) }}
+      </p>
+
+      <p v-if="count" class="relative mb-6 font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
+        <span class="text-lg font-black text-[#43cb9c]">{{ count }}</span> {{ t(`community.hub.${count === 1 ? 'unitsOne' : 'units'}.${section.id}`) }}
       </p>
 
       <span
