@@ -10,7 +10,7 @@ const { t } = useTranslations();
 
 <template>
     <section id="labs"
-        class="relative w-full h-screen snap-start flex flex-col justify-center items-center text-center p-6 overflow-hidden">
+        class="relative w-full min-h-screen lg:h-screen snap-start flex flex-col justify-center items-center text-center px-6 py-24 lg:py-6 overflow-hidden">
         <div class="absolute inset-0 z-0 shapes-container">
             <div v-for="n in 8" :key="n" class="shape" :class="`shape-${n}`"></div>
         </div>
@@ -19,7 +19,7 @@ const { t } = useTranslations();
             :colors="asciiColors" :cell-size="14" :density="0.6" :glyph-opacity="0.7" :grain="0" :mouse-interaction="false" :click-effect="'none'" />
 
         <div class="relative z-10 max-w-6xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
                 <div class="text-center lg:text-left">
                     <div class="mb-10">
@@ -47,21 +47,21 @@ const { t } = useTranslations();
                 </div>
 
                 <div class="preview-card group/card relative">
-                    <div class="absolute -top-4  w-12 h-12 border-t-2 border-l-2 border-[#43cb9c]/30 z-20"
+                    <div class="max-lg:hidden absolute -top-4  w-12 h-12 border-t-2 border-l-2 border-[#43cb9c]/30 z-20"
                         style="left: -1rem;"></div>
-                    <div class="absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-[#43cb9c]/30 z-20">
+                    <div class="max-lg:hidden absolute -bottom-4 -right-4 w-12 h-12 border-b-2 border-r-2 border-[#43cb9c]/30 z-20">
                     </div>
 
                     <div
-                        class="preview-content bg-[#0a0a0a] border border-white/5 p-4 rounded-3xl overflow-hidden backdrop-blur-xl shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
+                        class="preview-content lg:bg-[#0a0a0a] lg:border lg:border-white/5 lg:p-4 lg:rounded-3xl overflow-hidden lg:backdrop-blur-xl lg:shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
                         <div class="relative rounded-lg overflow-hidden">
-                            <div class="flex items-center justify-center py-10 bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),#0d1b15_70%)]">
+                            <div class="flex items-center justify-center py-4 lg:py-10 bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),transparent_70%)] lg:bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),#0d1b15_70%)]">
                                 <img src="@/assets/brand/labs.webp" alt="Whiskline Labs"
                                     class="w-3/5 object-contain opacity-90 group-hover/card:opacity-100 group-hover/card:scale-105 transition-all duration-700" />
                             </div>
 
                             <div
-                                class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_4px] pointer-events-none">
+                                class="max-lg:hidden absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.1)_50%)] bg-[length:100%_4px] pointer-events-none">
                             </div>
                         </div>
 
