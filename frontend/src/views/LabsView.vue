@@ -8,7 +8,7 @@ import ExperimentCard from '../components/ExperimentCard.vue';
 
 const { t, currentLocale } = useTranslations();
 const experimentList = ref(experiments);
-useSeo({ title: () => t('labsPage.title'), description: () => t('seo.labs.description') });
+useSeo({ title: () => t('labsPage.title'), description: () => t('seo.labs.description'), breadcrumb: () => [{ name: t('labsPage.title') }] });
 </script>
 
 <template>

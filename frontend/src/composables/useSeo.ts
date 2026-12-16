@@ -2,7 +2,7 @@ import { computed, toValue, type MaybeRefOrGetter } from "vue";
 import { useRoute } from "vue-router";
 import { useHead } from "@vueuse/head";
 import { useTranslations } from "./useTranslations";
-import { SITE_NAME, SITE_URL, OG_IMAGE, OG_PAGES, ogImagePath } from "../data/seo";
+import { SITE_NAME, SITE_URL, OG_IMAGE, OG_PAGES, ogImagePath, breadcrumbJsonLd, type BreadcrumbItem } from "../data/seo";
 
 const OG_LOCALES = { pt: "pt_BR", en: "en_US", es: "es_ES" } as const;
 
@@ -16,7 +16,14 @@ interface SeoOptions {
   image?: MaybeRefOrGetter<string | undefined>;
   /** Páginas que não devem aparecer no Google (404 etc.). */
   noindex?: boolean;
+  /** Trilha depois de "Início", virando o BreadcrumbList. O item sem `path` é a página atual. Omitir = sem breadcrumb. */
+  breadcrumb?: MaybeRefOrGetter<Array<Omit<BreadcrumbItem, "path"> & { path?: string }>>;
+  /** Dados estruturados extras da página (ex.: o VideoGame do projeto). */
+  jsonLd?: MaybeRefOrGetter<Record<string, unknown> | undefined>;
 }
+
+// "<" escapado: o JSON nunca consegue fechar a tag <script>
+const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
 /**
  * Título, descrição, canonical, Open Graph e Twitter por página.
@@ -24,7 +31,7 @@ interface SeoOptions {
  */
 export function useSeo(options: SeoOptions) {
   const route = useRoute();
-  const { currentLocale } = useTranslations();
+  const { t, currentLocale } = useTranslations();
 
   const title = computed(() => {
     const value = toValue(options.title);
@@ -41,7 +48,21 @@ export function useSeo(options: SeoOptions) {
   });
   const locale = computed(() => OG_LOCALES[currentLocale.value ?? "pt"]);
 
+  const scripts = computed(() => {
+    const list: string[] = [];
+    const trail = toValue(options.breadcrumb);
+    if (trail) {
+      const currentPath = url.value.slice(SITE_URL.length) || "/";
+      const items = trail.map((item) => ({ name: item.name, path: item.path ?? currentPath }));
+      list.push(serialize(breadcrumbJsonLd([{ name: t("nav.home"), path: "/" }, ...items])));
+    }
+    const extra = toValue(options.jsonLd);
+    if (extra) list.push(serialize(extra));
+    return list.map((json, index) => ({ type: "application/ld+json", key: `ld-${index}`, innerHTML: json }));
+  });
+
   useHead({
+    script: scripts,
     title,
     link: [{ rel: "canonical", href: url }],
     meta: [

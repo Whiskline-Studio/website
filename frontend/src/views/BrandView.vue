@@ -11,7 +11,7 @@ import BrandRules from "../components/brand/BrandRules.vue";
 
 const { t } = useTranslations();
 
-useSeo({ title: () => t("brand.seoTitle"), description: () => t("brand.seoDescription") });
+useSeo({ title: () => t("brand.seoTitle"), description: () => t("brand.seoDescription"), breadcrumb: () => [{ name: t("brand.seoTitle") }] });
 
 const logosRef = ref<HTMLElement | null>(null);
 const paletteRef = ref<HTMLElement | null>(null);
