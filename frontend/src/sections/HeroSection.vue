@@ -33,12 +33,12 @@ const scrollToSection = (id: string) => {
     </div>
 
     <div data-animate="badge"
-      class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/[0.08] transition-all duration-500 hover:border-[#43cb9c]/50">
+      class="relative group mb-10 px-4 py-2 rounded-full border border-white/10 overflow-hidden bg-white/[0.08] transition-all duration-500 hover:border-accent/50">
 
       <div class="relative z-20 flex items-center gap-4 text-[11px] font-semibold tracking-[0.18em]">
         <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-          <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-[#43cb9c]"></span>
-          <span class="relative inline-flex h-2 w-2 rounded-full bg-[#43cb9c]"></span>
+          <span class="status-ping absolute inline-flex h-full w-full rounded-full bg-accent"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
         </span>
         <span class="text-white/70 uppercase">{{ t('hero.badge') }}</span>
       </div>
@@ -62,12 +62,12 @@ const scrollToSection = (id: string) => {
 
     <div data-animate="buttons" class="flex flex-col sm:flex-row justify-center gap-6 mb-16">
       <a href="#portfolio" @click.prevent="scrollToSection('portfolio')"
-        class="group relative overflow-hidden px-10 py-4 rounded-full bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:-translate-y-1 shadow-[0_12px_30px_-12px_rgba(67,203,156,0.6)]">
+        class="group relative overflow-hidden px-10 py-4 rounded-full bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:-translate-y-1 shadow-[0_12px_30px_-12px_rgba(67,203,156,0.6)]">
         <span class="relative z-10">{{ t('hero.buttonStart') }}</span>
       </a>
 
       <a href="#contato" @click.prevent="scrollToSection('contato')"
-        class="group px-10 py-4 rounded-full border border-white/15 bg-white/[0.08] text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-[#43cb9c] hover:bg-[#43cb9c]/10 hover:-translate-y-1">
+        class="group px-10 py-4 rounded-full border border-white/15 bg-white/[0.08] text-white font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:-translate-y-1">
         {{ t('hero.buttonContact') }}
       </a>
     </div>

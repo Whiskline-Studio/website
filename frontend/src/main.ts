@@ -6,9 +6,11 @@ import { createHead } from '@vueuse/head'
 import { createPinia } from 'pinia' 
 import { initConsent } from "./composables/useConsent";
 import { vImgSkeleton } from "./composables/useImgSkeleton";
+import { initAccentTest } from "./composables/useAccentTest";
 import './styles/palette.css';
 import './styles/main.css';
 
+initAccentTest();
 const app = createApp(App);
 const head = createHead()
 const pinia = createPinia()

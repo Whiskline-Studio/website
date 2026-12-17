@@ -36,7 +36,7 @@ const { t } = useTranslations();
                     </p>
 
                     <router-link to="/labs"
-                        class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-4 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgba(67,203,156,0.3)]">
+                        class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-4 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:skew-x-[-6deg] hover:shadow-[0_0_30px_rgba(67,203,156,0.3)]">
                         <span>{{ t('labs.button') }}</span>
                         <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none"
                             viewBox="0 0 24 24" stroke="currentColor">
@@ -53,7 +53,7 @@ const { t } = useTranslations();
                     </div>
 
                     <div
-                        class="preview-content lg:bg-[#0a0a0a] lg:border lg:border-white/5 lg:p-4 lg:rounded-3xl overflow-hidden lg:backdrop-blur-xl lg:shadow-2xl transition-all duration-500 group-hover/card:border-[#43cb9c]/40 group-hover/card:-translate-y-2">
+                        class="preview-content lg:bg-[#0a0a0a] lg:border lg:border-white/5 lg:p-4 lg:rounded-3xl overflow-hidden lg:backdrop-blur-xl lg:shadow-2xl transition-all duration-500 group-hover/card:border-accent/40 group-hover/card:-translate-y-2">
                         <div class="relative rounded-lg overflow-hidden">
                             <div class="flex items-center justify-center py-4 lg:py-10 bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),transparent_70%)] lg:bg-[radial-gradient(circle_at_50%_40%,rgba(67,203,156,0.18),#0d1b15_70%)]">
                                 <img src="@/assets/brand/labs.webp" alt="Whiskline Labs"

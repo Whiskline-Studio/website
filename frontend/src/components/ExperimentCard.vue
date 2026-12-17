@@ -57,7 +57,7 @@ const handleMouseLeave = () => {
 
             <div class="flex flex-col flex-grow text-left" style="transform: translateZ(60px)">
                 <h3
-                    class="text-xl font-black text-white mb-2 group-hover:text-[#43cb9c] transition-colors duration-300">
+                    class="text-xl font-black text-white mb-2 group-hover:text-accent transition-colors duration-300">
                     {{ currentLocale ? experiment[currentLocale].title : "" }}
                 </h3>
 

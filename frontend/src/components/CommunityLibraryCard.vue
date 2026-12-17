@@ -13,13 +13,13 @@ const projectRoute = computed(() => ({ name: "projectDetail", params: { id: prop
 
 // Classes dos atalhos: ativo (rota existe) ou apagado ("em breve")
 const btn = "px-3 py-1.5 rounded-lg border text-[10px] font-black uppercase italic tracking-widest transition-colors";
-const btnOn = `${btn} bg-white/10 border-white/15 hover:border-[#43cb9c]/50 hover:text-[#43cb9c]`;
+const btnOn = `${btn} bg-white/10 border-white/15 hover:border-accent/50 hover:text-accent`;
 const btnOff = `${btn} bg-white/5 border-white/10 text-white/35 cursor-not-allowed`;
 </script>
 
 <template>
   <article
-    class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] transition-all duration-500 hover:border-[#43cb9c]/40 hover:-translate-y-2"
+    class="group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] transition-all duration-500 hover:border-accent/40 hover:-translate-y-2"
     :style="{ '--accent': project.accentColor }"
   >
     <router-link :to="projectRoute" class="block relative aspect-[16/10] overflow-hidden bg-black" :aria-label="text?.title">
@@ -36,7 +36,7 @@ const btnOff = `${btn} bg-white/5 border-white/10 text-white/35 cursor-not-allow
 
     <div class="p-5">
       <h3 class="text-xl font-black uppercase italic tracking-tighter leading-none mb-4">
-        <router-link :to="projectRoute" class="hover:text-[#43cb9c] transition-colors">{{ text?.title }}</router-link>
+        <router-link :to="projectRoute" class="hover:text-accent transition-colors">{{ text?.title }}</router-link>
       </h3>
 
       <!-- atalhos rápidos, como no destaque -->

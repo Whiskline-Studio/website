@@ -87,7 +87,7 @@ const socialLinks = [
               <component :is="item.to ? 'router-link' : 'a'"
                 v-bind="item.to ? { to: item.to } : { href: `#${item.href}` }"
                 @click="onLinkClick($event, item)"
-                class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-[#43cb9c] transition-all duration-300">
+                class="group flex items-center gap-3 text-2xl font-black italic uppercase tracking-tighter text-white hover:text-accent transition-all duration-300">
                 <span class="group-hover:translate-x-2 transition-transform">{{ t(item.labelKey) }}</span>
               </component>
             </li>
@@ -102,7 +102,7 @@ const socialLinks = [
                 <a v-for="link in socialLinks" :key="link.label" :href="link.url" target="_blank"
                   :aria-label="link.label" class="social-icon group">
                   <div
-                    class="p-3 rounded-full bg-white/5 border border-white/10 group-hover:border-[#43cb9c]/50 group-hover:bg-[#43cb9c]/10 transition-all duration-300">
+                    class="p-3 rounded-full bg-white/5 border border-white/10 group-hover:border-accent/50 group-hover:bg-accent/10 transition-all duration-300">
                     <svg :viewBox="link.viewBox" width="24" height="24" class="transition-colors duration-300">
                       <g fill="currentColor">
                         <path :d="link.path"></path>
@@ -129,12 +129,12 @@ const socialLinks = [
         <div class="flex items-center gap-4">
           <span class="text-[#43cb9c]">{{ t('footer.madeBy') }}</span>
           <a href="https://github.com/joseminelli" target="_blank"
-            class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">José Minelli</a>
+            class="text-white hover:text-accent transition-colors underline decoration-[#43cb9c]/30">José Minelli</a>
           <span class="opacity-40">|</span>
-          <router-link to="/brand" class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">Brand</router-link>
+          <router-link to="/brand" class="text-white hover:text-accent transition-colors underline decoration-[#43cb9c]/30">Brand</router-link>
           <span class="opacity-40">|</span>
           <a href="https://www.linkedin.com/in/joseminelli" target="_blank"
-            class="text-white hover:text-[#43cb9c] transition-colors underline decoration-[#43cb9c]/30">LinkedIn</a>
+            class="text-white hover:text-accent transition-colors underline decoration-[#43cb9c]/30">LinkedIn</a>
         </div>
       </div>
     </div>

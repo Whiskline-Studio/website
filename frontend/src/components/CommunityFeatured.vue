@@ -63,7 +63,7 @@ const text = computed(() => (currentLocale.value ? props.project[currentLocale.v
         <router-link
           v-if="entry.hasUpdates"
           :to="`/community/logs?projeto=${project.id}`"
-          class="px-6 py-3 rounded-xl bg-white/10 border border-white/15 text-sm font-black uppercase italic tracking-widest hover:border-[#43cb9c]/50 hover:text-[#43cb9c] transition-colors"
+          class="px-6 py-3 rounded-xl bg-white/10 border border-white/15 text-sm font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors"
         >
           {{ t("community.nav.updates") }}
         </router-link>

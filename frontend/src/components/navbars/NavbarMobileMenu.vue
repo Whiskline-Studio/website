@@ -49,7 +49,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 
       <div class="absolute bottom-8 left-8 right-8 flex items-center justify-between z-10 foot">
         <span class="text-[11px] uppercase tracking-[0.35em] text-white/50 font-semibold">Whiskline Studio</span>
-        <span class="text-[11px] text-[#43cb9c] font-bold tracking-widest">2026</span>
+        <span class="text-[11px] text-[#43cb9c] font-bold tracking-widest">2027</span>
       </div>
     </div>
   </transition>
@@ -73,7 +73,7 @@ const onLinkClick = (e: Event, item: NavLink) => {
 }
 .nav-link .num { font-size: .75rem; font-weight: 700; color: rgba(67, 203, 156, .6); width: 1.6rem; }
 .nav-link .label { font-size: clamp(1.9rem, 7.5vw, 2.6rem); font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -.04em; line-height: 1.1; }
-.nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: #43cb9c; color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
+.nav-link .badge { padding: .15rem .5rem; border-radius: 9999px; background: var(--wl-accent); color: #07110d; font-size: .65rem; font-weight: 900; letter-spacing: .08em; flex-shrink: 0; }
 .nav-link .dot { margin-left: auto; width: .5rem; height: .5rem; border-radius: 50%; background: #43cb9c; box-shadow: 0 0 12px #43cb9c; opacity: 0; transition: opacity .3s; }
 .nav-link.active { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
 .nav-link.active .dot { opacity: 1; }

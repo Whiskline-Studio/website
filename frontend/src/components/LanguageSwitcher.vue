@@ -35,7 +35,7 @@ onClickOutside(switcherRef, () => {
     <button
       type="button"
       @click.stop="isOpen = !isOpen"
-      class="w-full flex items-center justify-between px-4 py-2 bg-white/5 border border-white/10 text-white transition-all duration-300 hover:bg-[#43cb9c] hover:text-black group select-none"
+      class="w-full flex items-center justify-between px-4 py-2 bg-white/5 border border-white/10 text-white transition-all duration-300 hover:bg-accent hover:text-black group select-none"
       :class="{ 'bg-[#43cb9c] text-black skew-x-[-6deg]': isOpen }"
     >
       <div class="flex flex-col items-start leading-none pointer-events-none">
@@ -63,7 +63,7 @@ onClickOutside(switcherRef, () => {
             <button
               type="button"
               @click="setLanguage(lang.code)"
-              class="w-full flex flex-col items-start px-4 py-3 text-white transition-all duration-200 hover:bg-[#43cb9c]/10 group/item relative overflow-hidden text-left"
+              class="w-full flex flex-col items-start px-4 py-3 text-white transition-all duration-200 hover:bg-accent/10 group/item relative overflow-hidden text-left"
               :class="{ 'border-l-4 border-[#43cb9c] bg-[#43cb9c]/5': currentLocale === lang.code }"
             >
               <span class="font-mono text-[7px] text-[#43cb9c] tracking-[0.3em] mb-1">{{ lang.label }}</span>

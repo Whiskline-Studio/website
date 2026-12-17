@@ -24,7 +24,7 @@ const handleMouseLeave = () => {
     <router-link :to="{ name: 'projectDetail', params: { id: project.id } }"
         class="card-container group h-full block relative" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
         <div ref="cardRef"
-            class="card-content bg-white/[0.06] border border-white/10 overflow-hidden shadow-2xl transition-[transform,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:-translate-y-0.5 group-hover:border-[#43cb9c]/40">
+            class="card-content bg-white/[0.06] border border-white/10 overflow-hidden shadow-2xl transition-[transform,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:-translate-y-0.5 group-hover:border-accent/40">
 
             <div class="pointer-events-none absolute -inset-px z-30 transition-opacity duration-300" :style="{
                 background: `radial-gradient(400px circle at ${spotlightStyle.left} ${spotlightStyle.top}, rgba(67, 203, 156, 0.1), transparent 80%)`,
@@ -41,7 +41,7 @@ const handleMouseLeave = () => {
 
             <div class="relative z-20 flex flex-col flex-grow">
                 <h3
-                    class="text-2xl font-black uppercase italic tracking-tighter text-white mb-2 group-hover:text-[#43cb9c] transition-colors leading-none">
+                    class="text-2xl font-black uppercase italic tracking-tighter text-white mb-2 group-hover:text-accent transition-colors leading-none">
                     {{ currentLocale ? project[currentLocale].title : '' }}
                 </h3>
 

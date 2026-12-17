@@ -5,7 +5,12 @@ export default {
     "./src/**/*.{vue,js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        // acento de contraste (ver styles/palette.css e composables/useAccentTest.ts)
+        accent: "rgb(var(--wl-accent-rgb) / <alpha-value>)",
+      },
+    },
   },
   plugins: [],
 }

@@ -18,11 +18,11 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
         <nav class="hidden lg:flex items-center space-x-8 text-white font-medium" aria-label="Community">
             <router-link v-for="(item, index) in communityLinks" :key="item.href" :to="item.to!"
                 class="nav-link-pc group relative flex items-center gap-2" :class="{ active: isActive(item) }">
-                <span class="num font-mono text-[9px] text-[#43cb9c]/40 group-hover:text-[#43cb9c] transition-colors duration-300">
+                <span class="num font-mono text-[9px] text-[#43cb9c]/40 group-hover:text-accent transition-colors duration-300">
                     0{{ index + 1 }}
                 </span>
                 <span
-                    class="label text-sm uppercase font-black italic tracking-widest transition-all duration-300 group-hover:skew-x-[-12deg] group-hover:text-[#43cb9c]">
+                    class="label text-sm uppercase font-black italic tracking-widest transition-all duration-300 group-hover:skew-x-[-12deg] group-hover:text-accent">
                     {{ t(item.labelKey) }}
                 </span>
                 <div class="absolute -bottom-2 left-0 h-[2px] bg-[#43cb9c] shadow-[0_0_8px_#43cb9c] transition-all duration-300 group-hover:w-full"
@@ -33,7 +33,7 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
         <div class="flex items-center gap-2 shrink-0">
             <!-- volta ao site principal -->
             <router-link :to="{ name: 'home' }"
-                class="hidden sm:inline-flex items-center gap-2 text-white font-black uppercase italic text-[10px] tracking-widest px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-[#43cb9c] hover:text-black transition-all duration-300">
+                class="hidden sm:inline-flex items-center gap-2 text-white font-black uppercase italic text-[10px] tracking-widest px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:bg-accent hover:text-black transition-all duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
@@ -58,12 +58,12 @@ const { t, communityLinks, isActive, isOpen } = useNavbar();
 }
 
 .nav-link-pc.active .label {
-    color: #43cb9c;
+    color: var(--wl-accent);
     text-shadow: 0 0 15px rgba(67, 203, 156, 0.4);
 }
 
 .nav-link-pc.active .num {
-    color: #43cb9c;
+    color: var(--wl-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -87,7 +87,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
             </p>
 
             <router-link to="/"
-                class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                class="group relative rounded-xl inline-flex items-center gap-4 px-12 py-5 bg-white text-black font-black uppercase italic tracking-widest text-xs transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:skew-x-[-10deg] shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
                 <span class="relative z-10">{{ t('notFound.buttonBack') }}</span>
                 <svg class="w-4 h-4 relative z-10 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -96,7 +96,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
 
             <div class="mt-10 w-full flex flex-col items-center">
                 <button v-if="!playing && !finished" type="button" @click="start"
-                    class="font-mono text-[11px] uppercase tracking-[0.3em] text-[#43cb9c] border border-[#43cb9c]/40 rounded-xl px-8 py-4 hover:bg-[#43cb9c]/10 transition-colors">
+                    class="font-mono text-[11px] uppercase tracking-[0.3em] text-[#43cb9c] border border-[#43cb9c]/40 rounded-xl px-8 py-4 hover:bg-accent/10 transition-colors">
                     <span class="text-red-500">●</span> {{ t('game.play') }}
                 </button>
 
@@ -115,7 +115,7 @@ onBeforeUnmount(() => { clearTimeout(hop); clearInterval(tick); });
                             <div class="text-3xl font-black italic uppercase text-white">{{ score }} {{ t('game.points') }}</div>
                             <div v-if="newRecord" class="font-mono text-[11px] tracking-[0.3em] text-[#43cb9c] uppercase">{{ t('game.record') }}</div>
                             <button type="button" @click="start"
-                                class="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-black bg-white rounded-xl px-8 py-3 hover:bg-[#43cb9c] transition-colors">{{ t('game.again') }}</button>
+                                class="mt-2 font-mono text-[11px] uppercase tracking-[0.3em] text-black bg-white rounded-xl px-8 py-3 hover:bg-accent transition-colors">{{ t('game.again') }}</button>
                         </div>
                     </div>
                     <p v-if="playing" class="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-white/30">{{ t('game.hint') }}</p>

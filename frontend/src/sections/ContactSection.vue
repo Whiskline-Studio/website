@@ -65,7 +65,7 @@ const setContactReason = (reason: ContactReason) => {
                         <div class="relative">
                             
                             <input v-model="name" type="text" :placeholder="t('contact.formName')" required
-                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-accent/40 focus:bg-accent/5 placeholder:text-white/10" />
                         </div>
                     </div>
 
@@ -77,7 +77,7 @@ const setContactReason = (reason: ContactReason) => {
                         <div class="relative">
                             
                             <input v-model="email" type="email" placeholder="email@exemplo.com" required
-                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 placeholder:text-white/10" />
+                                class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-accent/40 focus:bg-accent/5 placeholder:text-white/10" />
                         </div>
                     </div>
                 </div>
@@ -89,13 +89,13 @@ const setContactReason = (reason: ContactReason) => {
                     <div class="relative">
                         
                         <textarea v-model="message" rows="4" :placeholder="t('contact.formPlaceholder')" required
-                            class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-[#43cb9c]/40 focus:bg-[#43cb9c]/5 resize-none placeholder:text-white/10"></textarea>
+                            class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white text-sm transition-all duration-300 focus:outline-none focus:border-accent/40 focus:bg-accent/5 resize-none placeholder:text-white/10"></textarea>
                     </div>
                 </div>
 
                 <div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-4">
                     <button type="submit" data-mascot-target :disabled="sending"
-                        class="group rounded-2xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-[#43cb9c] hover:text-white hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
+                        class="group rounded-2xl relative px-12 py-5 bg-white text-black font-black uppercase italic text-[11px] tracking-[0.3em] transition-all duration-300 hover:bg-accent hover:text-[#07110d] hover:skew-x-[-10deg] disabled:opacity-50 overflow-hidden">
                         <div
                             class="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
                         </div>

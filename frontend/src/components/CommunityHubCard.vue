@@ -28,7 +28,7 @@ const icons = {
     <BaseCard>
       <!-- ícone grande esmaecido de fundo -->
       <svg
-        class="absolute -right-6 -bottom-6 w-44 h-44 text-[#43cb9c]/[0.06] group-hover:text-[#43cb9c]/[0.12] transition-colors duration-500 pointer-events-none"
+        class="absolute -right-6 -bottom-6 w-44 h-44 text-[#43cb9c]/[0.06] group-hover:text-accent/[0.12] transition-colors duration-500 pointer-events-none"
         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"
       >
         <path stroke-linecap="round" stroke-linejoin="round" :d="icons[section.icon]" />

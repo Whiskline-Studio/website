@@ -7,7 +7,7 @@ defineProps<{
 <template>
   <div class="card-wrapper group h-full">
     <div
-      class="relative overflow-hidden bg-white/[0.06] border border-white/10 p-8 md:p-10 rounded-3xl transition-[transform,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:border-[#43cb9c]/40 group-hover:-translate-y-2 h-full flex flex-col shadow-2xl">
+      class="relative overflow-hidden bg-white/[0.06] border border-white/10 p-8 md:p-10 rounded-3xl transition-[transform,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:border-accent/40 group-hover:-translate-y-2 h-full flex flex-col shadow-2xl">
 
       
 

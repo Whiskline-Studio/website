@@ -94,7 +94,7 @@ const library = computed(() => entries.value.filter((e) => e !== featured.value)
 
                     <div v-else-if="error" class="rounded-2xl border border-white/15 bg-white/[0.03] px-8 py-10 text-center">
                         <p class="text-gray-300 mb-5">{{ t('community.hub.latestError') }}</p>
-                        <button type="button" class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-[#43cb9c]/50 hover:text-[#43cb9c] transition-colors" @click="reload()">
+                        <button type="button" class="px-5 py-2 rounded-xl border border-white/15 text-xs font-black uppercase italic tracking-widest hover:border-accent/50 hover:text-accent transition-colors" @click="reload()">
                             {{ t('community.hub.retry') }}
                         </button>
                     </div>
